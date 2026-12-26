@@ -41,3 +41,11 @@ wc -l metacog-bench-rebuild/results/raw/*.jsonl
 ```bash
 cd metacog-bench-rebuild && git add results/raw && git commit -m "Add raw responses" && git push
 ```
+
+## Graded-difficulty items (tiers 1a and 1b)
+
+`python build_graded_difficulty_tasks.py` writes 60 items per tier with computed answers: ten task families,
+three difficulty levels, two items per level. The set was fixed before any model was run on it.
+
+Run it with `METACOG_TASKS=tasks/metacog_tasks_graded_difficulty.json`. Results go to their own file,
+`results/raw/<model>__metacog_tasks_graded_difficulty.jsonl`. Start with `METACOG_RUNS=1` to see the difficulty spread.

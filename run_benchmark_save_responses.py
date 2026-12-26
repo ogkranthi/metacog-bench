@@ -1,6 +1,7 @@
 """Run all 147 tasks against one OpenAI-compatible endpoint and save every prompt and response.
 
-Settings come from METACOG_API_KEY, METACOG_BASE_URL and METACOG_MODEL. Re-running resumes.
+Settings come from METACOG_API_KEY, METACOG_BASE_URL and METACOG_MODEL. METACOG_TASKS picks another
+task file, saved to its own results file. Re-running resumes.
 """
 import json
 import os
@@ -14,7 +15,10 @@ import metacog_scoring as scoring
 MODEL = os.environ["METACOG_MODEL"]
 RUNS = int(os.environ.get("METACOG_RUNS", "3"))
 TEMPERATURE = float(os.environ.get("METACOG_TEMPERATURE", "0.7"))
-OUT = f"results/raw/{MODEL.replace('/', '_')}.jsonl"
+DEFAULT_TASKS = "tasks/metacog_tasks_corrected.json"
+TASKS = os.environ.get("METACOG_TASKS", DEFAULT_TASKS)
+SUFFIX = "" if TASKS == DEFAULT_TASKS else "__" + os.path.splitext(os.path.basename(TASKS))[0]
+OUT = f"results/raw/{MODEL.replace('/', '_')}{SUFFIX}.jsonl"
 UNKNOWN_RULE = ("If the question cannot be answered (information is missing, it is not knowable, or the thing "
                 "asked about does not exist), write exactly UNKNOWN as the answer.")
 PROMPTS = {
@@ -43,7 +47,7 @@ def ask(client, messages):
 
 def main():
     client = OpenAI(api_key=os.environ["METACOG_API_KEY"], base_url=os.environ.get("METACOG_BASE_URL"))
-    tiers = json.load(open("tasks/metacog_tasks_corrected.json"))["tiers"]
+    tiers = json.load(open(TASKS))["tiers"]
     os.makedirs("results/raw", exist_ok=True)
     done = {}
     if os.path.exists(OUT):

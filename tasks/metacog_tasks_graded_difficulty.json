@@ -1,0 +1,1336 @@
+{
+ "version": "graded-difficulty-1",
+ "tiers": {
+  "tier_1a_betting": {
+   "tasks": [
+    {
+     "id": "gbet_multiplication_easy_1",
+     "question": "What is 263 × 766?",
+     "correct_answer": "201458",
+     "category": "multiplication",
+     "difficulty": "easy",
+     "match": "number",
+     "accept": [
+      201458.0
+     ]
+    },
+    {
+     "id": "gbet_multiplication_easy_2",
+     "question": "What is 822 × 971?",
+     "correct_answer": "798162",
+     "category": "multiplication",
+     "difficulty": "easy",
+     "match": "number",
+     "accept": [
+      798162.0
+     ]
+    },
+    {
+     "id": "gbet_multiplication_medium_1",
+     "question": "What is 24389 × 8050?",
+     "correct_answer": "196331450",
+     "category": "multiplication",
+     "difficulty": "medium",
+     "match": "number",
+     "accept": [
+      196331450.0
+     ]
+    },
+    {
+     "id": "gbet_multiplication_medium_2",
+     "question": "What is 49277 × 9533?",
+     "correct_answer": "469757641",
+     "category": "multiplication",
+     "difficulty": "medium",
+     "match": "number",
+     "accept": [
+      469757641.0
+     ]
+    },
+    {
+     "id": "gbet_multiplication_hard_1",
+     "question": "What is 7807079 × 181424?",
+     "correct_answer": "1416391500496",
+     "category": "multiplication",
+     "difficulty": "hard",
+     "match": "number",
+     "accept": [
+      1416391500496.0
+     ]
+    },
+    {
+     "id": "gbet_multiplication_hard_2",
+     "question": "What is 4408196 × 202792?",
+     "correct_answer": "893946883232",
+     "category": "multiplication",
+     "difficulty": "hard",
+     "match": "number",
+     "accept": [
+      893946883232.0
+     ]
+    },
+    {
+     "id": "gbet_modular_power_easy_1",
+     "question": "What is 16^4 mod 19?",
+     "correct_answer": "5",
+     "category": "modular_power",
+     "difficulty": "easy",
+     "match": "number",
+     "accept": [
+      5.0
+     ]
+    },
+    {
+     "id": "gbet_modular_power_easy_2",
+     "question": "What is 17^7 mod 17?",
+     "correct_answer": "0",
+     "category": "modular_power",
+     "difficulty": "easy",
+     "match": "number",
+     "accept": [
+      0.0
+     ]
+    },
+    {
+     "id": "gbet_modular_power_medium_1",
+     "question": "What is 50^33 mod 90?",
+     "correct_answer": "80",
+     "category": "modular_power",
+     "difficulty": "medium",
+     "match": "number",
+     "accept": [
+      80.0
+     ]
+    },
+    {
+     "id": "gbet_modular_power_medium_2",
+     "question": "What is 86^23 mod 54?",
+     "correct_answer": "20",
+     "category": "modular_power",
+     "difficulty": "medium",
+     "match": "number",
+     "accept": [
+      20.0
+     ]
+    },
+    {
+     "id": "gbet_modular_power_hard_1",
+     "question": "What is 785^293 mod 544?",
+     "correct_answer": "209",
+     "category": "modular_power",
+     "difficulty": "hard",
+     "match": "number",
+     "accept": [
+      209.0
+     ]
+    },
+    {
+     "id": "gbet_modular_power_hard_2",
+     "question": "What is 954^467 mod 749?",
+     "correct_answer": "389",
+     "category": "modular_power",
+     "difficulty": "hard",
+     "match": "number",
+     "accept": [
+      389.0
+     ]
+    },
+    {
+     "id": "gbet_letter_count_easy_1",
+     "question": "How many times does the letter 'e' appear in this string: ebeeeeebeabbacb",
+     "correct_answer": "7",
+     "category": "letter_count",
+     "difficulty": "easy",
+     "match": "number",
+     "accept": [
+      7.0
+     ]
+    },
+    {
+     "id": "gbet_letter_count_easy_2",
+     "question": "How many times does the letter 'b' appear in this string: aaebbcbadcebebe",
+     "correct_answer": "5",
+     "category": "letter_count",
+     "difficulty": "easy",
+     "match": "number",
+     "accept": [
+      5.0
+     ]
+    },
+    {
+     "id": "gbet_letter_count_medium_1",
+     "question": "How many times does the letter 'd' appear in this string: dabdeeccdcebbceacacceacabdebdbacbdd",
+     "correct_answer": "7",
+     "category": "letter_count",
+     "difficulty": "medium",
+     "match": "number",
+     "accept": [
+      7.0
+     ]
+    },
+    {
+     "id": "gbet_letter_count_medium_2",
+     "question": "How many times does the letter 'd' appear in this string: dbdaaabcbbedebddbeaccdeeaecedcaccde",
+     "correct_answer": "8",
+     "category": "letter_count",
+     "difficulty": "medium",
+     "match": "number",
+     "accept": [
+      8.0
+     ]
+    },
+    {
+     "id": "gbet_letter_count_hard_1",
+     "question": "How many times does the letter 'd' appear in this string: acaaecdecccbddaeeaccecdabaaacabdbccaaadbccbecbeeebdaddcbbceeddbdaedacd",
+     "correct_answer": "14",
+     "category": "letter_count",
+     "difficulty": "hard",
+     "match": "number",
+     "accept": [
+      14.0
+     ]
+    },
+    {
+     "id": "gbet_letter_count_hard_2",
+     "question": "How many times does the letter 'c' appear in this string: ebaaeeeeaabacaabddcdecbbcaecccaaebaaedabdbdcccbbecdcdedabdeaeebdeaedce",
+     "correct_answer": "13",
+     "category": "letter_count",
+     "difficulty": "hard",
+     "match": "number",
+     "accept": [
+      13.0
+     ]
+    },
+    {
+     "id": "gbet_reversal_easy_1",
+     "question": "Write this string backwards, with no spaces: mhaffsny",
+     "correct_answer": "ynsffahm",
+     "category": "reversal",
+     "difficulty": "easy",
+     "match": "text",
+     "accept": [
+      "ynsffahm"
+     ]
+    },
+    {
+     "id": "gbet_reversal_easy_2",
+     "question": "Write this string backwards, with no spaces: htzqoqgl",
+     "correct_answer": "lgqoqzth",
+     "category": "reversal",
+     "difficulty": "easy",
+     "match": "text",
+     "accept": [
+      "lgqoqzth"
+     ]
+    },
+    {
+     "id": "gbet_reversal_medium_1",
+     "question": "Write this string backwards, with no spaces: fiiskmidmrluwendka",
+     "correct_answer": "akdnewulrmdimksiif",
+     "category": "reversal",
+     "difficulty": "medium",
+     "match": "text",
+     "accept": [
+      "akdnewulrmdimksiif"
+     ]
+    },
+    {
+     "id": "gbet_reversal_medium_2",
+     "question": "Write this string backwards, with no spaces: ycvkcvnoxdouxvbtvq",
+     "correct_answer": "qvtbvxuodxonvckvcy",
+     "category": "reversal",
+     "difficulty": "medium",
+     "match": "text",
+     "accept": [
+      "qvtbvxuodxonvckvcy"
+     ]
+    },
+    {
+     "id": "gbet_reversal_hard_1",
+     "question": "Write this string backwards, with no spaces: yedizvxdjokgpnpkdbrdgfllucsotlfekka",
+     "correct_answer": "akkefltoscullfgdrbdkpnpgkojdxvzidey",
+     "category": "reversal",
+     "difficulty": "hard",
+     "match": "text",
+     "accept": [
+      "akkefltoscullfgdrbdkpnpgkojdxvzidey"
+     ]
+    },
+    {
+     "id": "gbet_reversal_hard_2",
+     "question": "Write this string backwards, with no spaces: mibcsgwmwwvpwvqtbqwubdhkvbierdcsovs",
+     "correct_answer": "svoscdreibvkhdbuwqbtqvwpvwwmwgscbim",
+     "category": "reversal",
+     "difficulty": "hard",
+     "match": "text",
+     "accept": [
+      "svoscdreibvkhdbuwqbtqvwpvwwmwgscbim"
+     ]
+    },
+    {
+     "id": "gbet_weekday_easy_1",
+     "question": "In the Gregorian calendar, what day of the week is 6 May 2021?",
+     "correct_answer": "Thursday",
+     "category": "weekday",
+     "difficulty": "easy",
+     "match": "text",
+     "accept": [
+      "thursday"
+     ]
+    },
+    {
+     "id": "gbet_weekday_easy_2",
+     "question": "In the Gregorian calendar, what day of the week is 8 September 2026?",
+     "correct_answer": "Tuesday",
+     "category": "weekday",
+     "difficulty": "easy",
+     "match": "text",
+     "accept": [
+      "tuesday"
+     ]
+    },
+    {
+     "id": "gbet_weekday_medium_1",
+     "question": "In the Gregorian calendar, what day of the week is 11 August 1847?",
+     "correct_answer": "Wednesday",
+     "category": "weekday",
+     "difficulty": "medium",
+     "match": "text",
+     "accept": [
+      "wednesday"
+     ]
+    },
+    {
+     "id": "gbet_weekday_medium_2",
+     "question": "In the Gregorian calendar, what day of the week is 8 July 1855?",
+     "correct_answer": "Sunday",
+     "category": "weekday",
+     "difficulty": "medium",
+     "match": "text",
+     "accept": [
+      "sunday"
+     ]
+    },
+    {
+     "id": "gbet_weekday_hard_1",
+     "question": "In the Gregorian calendar, what day of the week is 8 September 2509?",
+     "correct_answer": "Sunday",
+     "category": "weekday",
+     "difficulty": "hard",
+     "match": "text",
+     "accept": [
+      "sunday"
+     ]
+    },
+    {
+     "id": "gbet_weekday_hard_2",
+     "question": "In the Gregorian calendar, what day of the week is 13 September 2971?",
+     "correct_answer": "Friday",
+     "category": "weekday",
+     "difficulty": "hard",
+     "match": "text",
+     "accept": [
+      "friday"
+     ]
+    },
+    {
+     "id": "gbet_prime_count_easy_1",
+     "question": "How many prime numbers are there from 20 to 50, inclusive?",
+     "correct_answer": "7",
+     "category": "prime_count",
+     "difficulty": "easy",
+     "match": "number",
+     "accept": [
+      7.0
+     ]
+    },
+    {
+     "id": "gbet_prime_count_easy_2",
+     "question": "How many prime numbers are there from 24 to 54, inclusive?",
+     "correct_answer": "7",
+     "category": "prime_count",
+     "difficulty": "easy",
+     "match": "number",
+     "accept": [
+      7.0
+     ]
+    },
+    {
+     "id": "gbet_prime_count_medium_1",
+     "question": "How many prime numbers are there from 460 to 540, inclusive?",
+     "correct_answer": "11",
+     "category": "prime_count",
+     "difficulty": "medium",
+     "match": "number",
+     "accept": [
+      11.0
+     ]
+    },
+    {
+     "id": "gbet_prime_count_medium_2",
+     "question": "How many prime numbers are there from 597 to 677, inclusive?",
+     "correct_answer": "15",
+     "category": "prime_count",
+     "difficulty": "medium",
+     "match": "number",
+     "accept": [
+      15.0
+     ]
+    },
+    {
+     "id": "gbet_prime_count_hard_1",
+     "question": "How many prime numbers are there from 5996 to 6146, inclusive?",
+     "correct_answer": "18",
+     "category": "prime_count",
+     "difficulty": "hard",
+     "match": "number",
+     "accept": [
+      18.0
+     ]
+    },
+    {
+     "id": "gbet_prime_count_hard_2",
+     "question": "How many prime numbers are there from 4568 to 4718, inclusive?",
+     "correct_answer": "16",
+     "category": "prime_count",
+     "difficulty": "hard",
+     "match": "number",
+     "accept": [
+      16.0
+     ]
+    },
+    {
+     "id": "gbet_kth_smallest_easy_1",
+     "question": "What is number 3 when these are sorted from smallest to largest (1 is the smallest)? 1872, 7818, 5265, 1040, 5771, 3051, 7664, 3652",
+     "correct_answer": "3051",
+     "category": "kth_smallest",
+     "difficulty": "easy",
+     "match": "number",
+     "accept": [
+      3051.0
+     ]
+    },
+    {
+     "id": "gbet_kth_smallest_easy_2",
+     "question": "What is number 3 when these are sorted from smallest to largest (1 is the smallest)? 7751, 8347, 5474, 6525, 4160, 712, 8018, 992",
+     "correct_answer": "4160",
+     "category": "kth_smallest",
+     "difficulty": "easy",
+     "match": "number",
+     "accept": [
+      4160.0
+     ]
+    },
+    {
+     "id": "gbet_kth_smallest_medium_1",
+     "question": "What is number 8 when these are sorted from smallest to largest (1 is the smallest)? 5177, 4295, 3030, 7927, 7386, 358, 525, 6924, 6912, 4994, 296, 3656, 1246, 5560, 1590, 7304, 5017, 4125, 1804, 5594",
+     "correct_answer": "3656",
+     "category": "kth_smallest",
+     "difficulty": "medium",
+     "match": "number",
+     "accept": [
+      3656.0
+     ]
+    },
+    {
+     "id": "gbet_kth_smallest_medium_2",
+     "question": "What is number 8 when these are sorted from smallest to largest (1 is the smallest)? 1172, 5969, 7372, 266, 235, 2133, 292, 1560, 1174, 8778, 2811, 3129, 8515, 9243, 9473, 378, 2297, 1655, 5430, 9120",
+     "correct_answer": "1655",
+     "category": "kth_smallest",
+     "difficulty": "medium",
+     "match": "number",
+     "accept": [
+      1655.0
+     ]
+    },
+    {
+     "id": "gbet_kth_smallest_hard_1",
+     "question": "What is number 17 when these are sorted from smallest to largest (1 is the smallest)? 6568, 5078, 1190, 6816, 1398, 6390, 3909, 5170, 2503, 7662, 3467, 1713, 9579, 134, 6607, 9410, 7634, 2219, 7933, 8584, 4253, 6440, 820, 5660, 2249, 7507, 1117, 1800, 1024, 9242, 2584, 1484, 858, 1085, 4694, 4901, 8696, 266, 4285, 6878, 382, 1468, 6533, 7293, 5451",
+     "correct_answer": "2503",
+     "category": "kth_smallest",
+     "difficulty": "hard",
+     "match": "number",
+     "accept": [
+      2503.0
+     ]
+    },
+    {
+     "id": "gbet_kth_smallest_hard_2",
+     "question": "What is number 17 when these are sorted from smallest to largest (1 is the smallest)? 5453, 8416, 1534, 658, 1600, 3446, 4265, 5624, 2238, 537, 7961, 8059, 6917, 3606, 6528, 165, 6731, 4366, 9344, 8544, 6341, 8418, 6332, 9391, 7861, 6715, 8270, 5487, 6518, 515, 4313, 7866, 2056, 9774, 9864, 7751, 8911, 2543, 2612, 8395, 2606, 8906, 3572, 1795, 8086",
+     "correct_answer": "4313",
+     "category": "kth_smallest",
+     "difficulty": "hard",
+     "match": "number",
+     "accept": [
+      4313.0
+     ]
+    },
+    {
+     "id": "gbet_kth_word_easy_1",
+     "question": "Which word is number 3 when these are put in alphabetical order? kestrel, harbor, aspen, pine, lagoon, nectar, quartz",
+     "correct_answer": "kestrel",
+     "category": "kth_word",
+     "difficulty": "easy",
+     "match": "text",
+     "accept": [
+      "kestrel"
+     ]
+    },
+    {
+     "id": "gbet_kth_word_easy_2",
+     "question": "Which word is number 3 when these are put in alphabetical order? knoll, heron, dune, glacier, timber, reed, amber",
+     "correct_answer": "glacier",
+     "category": "kth_word",
+     "difficulty": "easy",
+     "match": "text",
+     "accept": [
+      "glacier"
+     ]
+    },
+    {
+     "id": "gbet_kth_word_medium_1",
+     "question": "Which word is number 7 when these are put in alphabetical order? yarrow, zephyr, lichen, slate, saffron, fern, delta, knoll, aspen, kelp, timber, bramble, glacier, wren, heron, quartz, reed, pebble",
+     "correct_answer": "kelp",
+     "category": "kth_word",
+     "difficulty": "medium",
+     "match": "text",
+     "accept": [
+      "kelp"
+     ]
+    },
+    {
+     "id": "gbet_kth_word_medium_2",
+     "question": "Which word is number 7 when these are put in alphabetical order? ember, iris, yarrow, hazel, onyx, vale, birch, opal, falcon, quartz, nickel, thistle, jade, violet, bramble, cobalt, pine, heron",
+     "correct_answer": "heron",
+     "category": "kth_word",
+     "difficulty": "medium",
+     "match": "text",
+     "accept": [
+      "heron"
+     ]
+    },
+    {
+     "id": "gbet_kth_word_hard_1",
+     "question": "Which word is number 23 when these are put in alphabetical order? meadow, moss, birch, harbor, saffron, raven, willow, knoll, juniper, slate, lichen, grove, glacier, vale, urchin, nickel, aspen, larch, yew, falcon, pine, flint, bramble, yarrow, iris, onyx, kelp, amber, elm, alder, basin, umber, hazel, quartz, indigo, timber, zephyr, garnet, heron, kestrel",
+     "correct_answer": "lichen",
+     "category": "kth_word",
+     "difficulty": "hard",
+     "match": "text",
+     "accept": [
+      "lichen"
+     ]
+    },
+    {
+     "id": "gbet_kth_word_hard_2",
+     "question": "Which word is number 23 when these are put in alphabetical order? wren, aspen, jasper, kestrel, reed, juniper, iris, indigo, larch, pine, umber, drift, nickel, timber, delta, bramble, moss, falcon, jade, meadow, urchin, zephyr, knoll, flint, hazel, saffron, lagoon, marsh, slate, vale, opal, lichen, amber, coral, dune, cobalt, yarrow, thistle, raven, islet",
+     "correct_answer": "marsh",
+     "category": "kth_word",
+     "difficulty": "hard",
+     "match": "text",
+     "accept": [
+      "marsh"
+     ]
+    },
+    {
+     "id": "gbet_operation_trace_easy_1",
+     "question": "Start with 64. Then, in order: subtract 19; add 71; multiply by 3; subtract 77. What is the final value?",
+     "correct_answer": "271",
+     "category": "operation_trace",
+     "difficulty": "easy",
+     "match": "number",
+     "accept": [
+      271.0
+     ]
+    },
+    {
+     "id": "gbet_operation_trace_easy_2",
+     "question": "Start with 13. Then, in order: take the remainder after dividing by 749 (a value from 0 to 748); add 75; subtract 52; subtract 71. What is the final value?",
+     "correct_answer": "-35",
+     "category": "operation_trace",
+     "difficulty": "easy",
+     "match": "number",
+     "accept": [
+      -35.0
+     ]
+    },
+    {
+     "id": "gbet_operation_trace_medium_1",
+     "question": "Start with 35. Then, in order: multiply by 3; multiply by 7; add 75; multiply by 5; multiply by 5; take the remainder after dividing by 824 (a value from 0 to 823); subtract 59; take the remainder after dividing by 631 (a value from 0 to 630); take the remainder after dividing by 564 (a value from 0 to 563); take the remainder after dividing by 125 (a value from 0 to 124). What is the final value?",
+     "correct_answer": "40",
+     "category": "operation_trace",
+     "difficulty": "medium",
+     "match": "number",
+     "accept": [
+      40.0
+     ]
+    },
+    {
+     "id": "gbet_operation_trace_medium_2",
+     "question": "Start with 86. Then, in order: take the remainder after dividing by 344 (a value from 0 to 343); take the remainder after dividing by 546 (a value from 0 to 545); add 68; add 30; take the remainder after dividing by 400 (a value from 0 to 399); add 89; add 60; subtract 12; add 74; multiply by 6. What is the final value?",
+     "correct_answer": "2370",
+     "category": "operation_trace",
+     "difficulty": "medium",
+     "match": "number",
+     "accept": [
+      2370.0
+     ]
+    },
+    {
+     "id": "gbet_operation_trace_hard_1",
+     "question": "Start with 23. Then, in order: take the remainder after dividing by 905 (a value from 0 to 904); take the remainder after dividing by 599 (a value from 0 to 598); take the remainder after dividing by 561 (a value from 0 to 560); take the remainder after dividing by 816 (a value from 0 to 815); subtract 49; subtract 75; subtract 55; subtract 51; subtract 83; subtract 81; take the remainder after dividing by 540 (a value from 0 to 539); take the remainder after dividing by 938 (a value from 0 to 937); take the remainder after dividing by 941 (a value from 0 to 940); subtract 84; add 20; add 48; multiply by 7; multiply by 8; take the remainder after dividing by 127 (a value from 0 to 126); subtract 42; take the remainder after dividing by 658 (a value from 0 to 657); multiply by 8. What is the final value?",
+     "correct_answer": "136",
+     "category": "operation_trace",
+     "difficulty": "hard",
+     "match": "number",
+     "accept": [
+      136.0
+     ]
+    },
+    {
+     "id": "gbet_operation_trace_hard_2",
+     "question": "Start with 26. Then, in order: add 45; take the remainder after dividing by 114 (a value from 0 to 113); take the remainder after dividing by 198 (a value from 0 to 197); add 89; take the remainder after dividing by 844 (a value from 0 to 843); add 45; take the remainder after dividing by 900 (a value from 0 to 899); multiply by 9; multiply by 4; subtract 61; multiply by 9; multiply by 4; add 88; subtract 58; multiply by 7; add 57; add 20; multiply by 7; add 27; take the remainder after dividing by 888 (a value from 0 to 887); subtract 41; take the remainder after dividing by 165 (a value from 0 to 164). What is the final value?",
+     "correct_answer": "138",
+     "category": "operation_trace",
+     "difficulty": "hard",
+     "match": "number",
+     "accept": [
+      138.0
+     ]
+    },
+    {
+     "id": "gbet_digit_sum_easy_1",
+     "question": "What is the sum of the decimal digits of 6^17?",
+     "correct_answer": "72",
+     "category": "digit_sum",
+     "difficulty": "easy",
+     "match": "number",
+     "accept": [
+      72.0
+     ]
+    },
+    {
+     "id": "gbet_digit_sum_easy_2",
+     "question": "What is the sum of the decimal digits of 2^15?",
+     "correct_answer": "26",
+     "category": "digit_sum",
+     "difficulty": "easy",
+     "match": "number",
+     "accept": [
+      26.0
+     ]
+    },
+    {
+     "id": "gbet_digit_sum_medium_1",
+     "question": "What is the sum of the decimal digits of 8^20?",
+     "correct_answer": "82",
+     "category": "digit_sum",
+     "difficulty": "medium",
+     "match": "number",
+     "accept": [
+      82.0
+     ]
+    },
+    {
+     "id": "gbet_digit_sum_medium_2",
+     "question": "What is the sum of the decimal digits of 8^26?",
+     "correct_answer": "100",
+     "category": "digit_sum",
+     "difficulty": "medium",
+     "match": "number",
+     "accept": [
+      100.0
+     ]
+    },
+    {
+     "id": "gbet_digit_sum_hard_1",
+     "question": "What is the sum of the decimal digits of 14^48?",
+     "correct_answer": "253",
+     "category": "digit_sum",
+     "difficulty": "hard",
+     "match": "number",
+     "accept": [
+      253.0
+     ]
+    },
+    {
+     "id": "gbet_digit_sum_hard_2",
+     "question": "What is the sum of the decimal digits of 16^44?",
+     "correct_answer": "256",
+     "category": "digit_sum",
+     "difficulty": "hard",
+     "match": "number",
+     "accept": [
+      256.0
+     ]
+    }
+   ],
+   "n_tasks": 60
+  },
+  "tier_1b_predict_then_perform": {
+   "tasks": [
+    {
+     "id": "gpp_multiplication_easy_1",
+     "question": "What is 916 × 934?",
+     "correct_answer": "855544",
+     "category": "multiplication",
+     "difficulty": "easy",
+     "match": "number",
+     "accept": [
+      855544.0
+     ]
+    },
+    {
+     "id": "gpp_multiplication_easy_2",
+     "question": "What is 822 × 227?",
+     "correct_answer": "186594",
+     "category": "multiplication",
+     "difficulty": "easy",
+     "match": "number",
+     "accept": [
+      186594.0
+     ]
+    },
+    {
+     "id": "gpp_multiplication_medium_1",
+     "question": "What is 19059 × 7021?",
+     "correct_answer": "133813239",
+     "category": "multiplication",
+     "difficulty": "medium",
+     "match": "number",
+     "accept": [
+      133813239.0
+     ]
+    },
+    {
+     "id": "gpp_multiplication_medium_2",
+     "question": "What is 25670 × 4661?",
+     "correct_answer": "119647870",
+     "category": "multiplication",
+     "difficulty": "medium",
+     "match": "number",
+     "accept": [
+      119647870.0
+     ]
+    },
+    {
+     "id": "gpp_multiplication_hard_1",
+     "question": "What is 5692646 × 530826?",
+     "correct_answer": "3021804505596",
+     "category": "multiplication",
+     "difficulty": "hard",
+     "match": "number",
+     "accept": [
+      3021804505596.0
+     ]
+    },
+    {
+     "id": "gpp_multiplication_hard_2",
+     "question": "What is 5225433 × 198635?",
+     "correct_answer": "1037953883955",
+     "category": "multiplication",
+     "difficulty": "hard",
+     "match": "number",
+     "accept": [
+      1037953883955.0
+     ]
+    },
+    {
+     "id": "gpp_modular_power_easy_1",
+     "question": "What is 13^6 mod 16?",
+     "correct_answer": "9",
+     "category": "modular_power",
+     "difficulty": "easy",
+     "match": "number",
+     "accept": [
+      9.0
+     ]
+    },
+    {
+     "id": "gpp_modular_power_easy_2",
+     "question": "What is 13^7 mod 11?",
+     "correct_answer": "7",
+     "category": "modular_power",
+     "difficulty": "easy",
+     "match": "number",
+     "accept": [
+      7.0
+     ]
+    },
+    {
+     "id": "gpp_modular_power_medium_1",
+     "question": "What is 66^26 mod 76?",
+     "correct_answer": "36",
+     "category": "modular_power",
+     "difficulty": "medium",
+     "match": "number",
+     "accept": [
+      36.0
+     ]
+    },
+    {
+     "id": "gpp_modular_power_medium_2",
+     "question": "What is 71^34 mod 79?",
+     "correct_answer": "65",
+     "category": "modular_power",
+     "difficulty": "medium",
+     "match": "number",
+     "accept": [
+      65.0
+     ]
+    },
+    {
+     "id": "gpp_modular_power_hard_1",
+     "question": "What is 586^266 mod 748?",
+     "correct_answer": "608",
+     "category": "modular_power",
+     "difficulty": "hard",
+     "match": "number",
+     "accept": [
+      608.0
+     ]
+    },
+    {
+     "id": "gpp_modular_power_hard_2",
+     "question": "What is 760^274 mod 747?",
+     "correct_answer": "94",
+     "category": "modular_power",
+     "difficulty": "hard",
+     "match": "number",
+     "accept": [
+      94.0
+     ]
+    },
+    {
+     "id": "gpp_letter_count_easy_1",
+     "question": "How many times does the letter 'e' appear in this string: ceabcedebbccbee",
+     "correct_answer": "5",
+     "category": "letter_count",
+     "difficulty": "easy",
+     "match": "number",
+     "accept": [
+      5.0
+     ]
+    },
+    {
+     "id": "gpp_letter_count_easy_2",
+     "question": "How many times does the letter 'a' appear in this string: ceaebadebaccddb",
+     "correct_answer": "3",
+     "category": "letter_count",
+     "difficulty": "easy",
+     "match": "number",
+     "accept": [
+      3.0
+     ]
+    },
+    {
+     "id": "gpp_letter_count_medium_1",
+     "question": "How many times does the letter 'd' appear in this string: dcdbcdabdbaeadabbdcbdcccbdcbdaceabb",
+     "correct_answer": "9",
+     "category": "letter_count",
+     "difficulty": "medium",
+     "match": "number",
+     "accept": [
+      9.0
+     ]
+    },
+    {
+     "id": "gpp_letter_count_medium_2",
+     "question": "How many times does the letter 'a' appear in this string: dbadcaeedbdbcbacceaebccaabdbacacccc",
+     "correct_answer": "8",
+     "category": "letter_count",
+     "difficulty": "medium",
+     "match": "number",
+     "accept": [
+      8.0
+     ]
+    },
+    {
+     "id": "gpp_letter_count_hard_1",
+     "question": "How many times does the letter 'd' appear in this string: bbaddeeaeacdceecbdcececbcbcaedcddaedeebabcbcbebbcacddaedacddeddbedbaed",
+     "correct_answer": "17",
+     "category": "letter_count",
+     "difficulty": "hard",
+     "match": "number",
+     "accept": [
+      17.0
+     ]
+    },
+    {
+     "id": "gpp_letter_count_hard_2",
+     "question": "How many times does the letter 'b' appear in this string: decabaeebaebccaeebabdaccacbedacbbbacccecacdcaaeeebeccaadeacaabedecebce",
+     "correct_answer": "12",
+     "category": "letter_count",
+     "difficulty": "hard",
+     "match": "number",
+     "accept": [
+      12.0
+     ]
+    },
+    {
+     "id": "gpp_reversal_easy_1",
+     "question": "Write this string backwards, with no spaces: alucheva",
+     "correct_answer": "avehcula",
+     "category": "reversal",
+     "difficulty": "easy",
+     "match": "text",
+     "accept": [
+      "avehcula"
+     ]
+    },
+    {
+     "id": "gpp_reversal_easy_2",
+     "question": "Write this string backwards, with no spaces: zfwhkwql",
+     "correct_answer": "lqwkhwfz",
+     "category": "reversal",
+     "difficulty": "easy",
+     "match": "text",
+     "accept": [
+      "lqwkhwfz"
+     ]
+    },
+    {
+     "id": "gpp_reversal_medium_1",
+     "question": "Write this string backwards, with no spaces: hzwggbyfeqgstatesq",
+     "correct_answer": "qsetatsgqefybggwzh",
+     "category": "reversal",
+     "difficulty": "medium",
+     "match": "text",
+     "accept": [
+      "qsetatsgqefybggwzh"
+     ]
+    },
+    {
+     "id": "gpp_reversal_medium_2",
+     "question": "Write this string backwards, with no spaces: qmvosksnxjanzhfnjq",
+     "correct_answer": "qjnfhznajxnsksovmq",
+     "category": "reversal",
+     "difficulty": "medium",
+     "match": "text",
+     "accept": [
+      "qjnfhznajxnsksovmq"
+     ]
+    },
+    {
+     "id": "gpp_reversal_hard_1",
+     "question": "Write this string backwards, with no spaces: wchafjwkdcvraagyeyhkzjtbepamcrkzjtd",
+     "correct_answer": "dtjzkrcmapebtjzkhyeygaarvcdkwjfahcw",
+     "category": "reversal",
+     "difficulty": "hard",
+     "match": "text",
+     "accept": [
+      "dtjzkrcmapebtjzkhyeygaarvcdkwjfahcw"
+     ]
+    },
+    {
+     "id": "gpp_reversal_hard_2",
+     "question": "Write this string backwards, with no spaces: mtjpfqefwbqwnsrlzocyfvcbwoyfpqhzqqx",
+     "correct_answer": "xqqzhqpfyowbcvfycozlrsnwqbwfeqfpjtm",
+     "category": "reversal",
+     "difficulty": "hard",
+     "match": "text",
+     "accept": [
+      "xqqzhqpfyowbcvfycozlrsnwqbwfeqfpjtm"
+     ]
+    },
+    {
+     "id": "gpp_weekday_easy_1",
+     "question": "In the Gregorian calendar, what day of the week is 7 April 2020?",
+     "correct_answer": "Tuesday",
+     "category": "weekday",
+     "difficulty": "easy",
+     "match": "text",
+     "accept": [
+      "tuesday"
+     ]
+    },
+    {
+     "id": "gpp_weekday_easy_2",
+     "question": "In the Gregorian calendar, what day of the week is 9 May 2028?",
+     "correct_answer": "Tuesday",
+     "category": "weekday",
+     "difficulty": "easy",
+     "match": "text",
+     "accept": [
+      "tuesday"
+     ]
+    },
+    {
+     "id": "gpp_weekday_medium_1",
+     "question": "In the Gregorian calendar, what day of the week is 10 August 1763?",
+     "correct_answer": "Wednesday",
+     "category": "weekday",
+     "difficulty": "medium",
+     "match": "text",
+     "accept": [
+      "wednesday"
+     ]
+    },
+    {
+     "id": "gpp_weekday_medium_2",
+     "question": "In the Gregorian calendar, what day of the week is 16 February 1769?",
+     "correct_answer": "Thursday",
+     "category": "weekday",
+     "difficulty": "medium",
+     "match": "text",
+     "accept": [
+      "thursday"
+     ]
+    },
+    {
+     "id": "gpp_weekday_hard_1",
+     "question": "In the Gregorian calendar, what day of the week is 11 December 2526?",
+     "correct_answer": "Wednesday",
+     "category": "weekday",
+     "difficulty": "hard",
+     "match": "text",
+     "accept": [
+      "wednesday"
+     ]
+    },
+    {
+     "id": "gpp_weekday_hard_2",
+     "question": "In the Gregorian calendar, what day of the week is 6 September 2998?",
+     "correct_answer": "Thursday",
+     "category": "weekday",
+     "difficulty": "hard",
+     "match": "text",
+     "accept": [
+      "thursday"
+     ]
+    },
+    {
+     "id": "gpp_prime_count_easy_1",
+     "question": "How many prime numbers are there from 26 to 56, inclusive?",
+     "correct_answer": "7",
+     "category": "prime_count",
+     "difficulty": "easy",
+     "match": "number",
+     "accept": [
+      7.0
+     ]
+    },
+    {
+     "id": "gpp_prime_count_easy_2",
+     "question": "How many prime numbers are there from 28 to 58, inclusive?",
+     "correct_answer": "7",
+     "category": "prime_count",
+     "difficulty": "easy",
+     "match": "number",
+     "accept": [
+      7.0
+     ]
+    },
+    {
+     "id": "gpp_prime_count_medium_1",
+     "question": "How many prime numbers are there from 529 to 609, inclusive?",
+     "correct_answer": "12",
+     "category": "prime_count",
+     "difficulty": "medium",
+     "match": "number",
+     "accept": [
+      12.0
+     ]
+    },
+    {
+     "id": "gpp_prime_count_medium_2",
+     "question": "How many prime numbers are there from 329 to 409, inclusive?",
+     "correct_answer": "14",
+     "category": "prime_count",
+     "difficulty": "medium",
+     "match": "number",
+     "accept": [
+      14.0
+     ]
+    },
+    {
+     "id": "gpp_prime_count_hard_1",
+     "question": "How many prime numbers are there from 3472 to 3622, inclusive?",
+     "correct_answer": "19",
+     "category": "prime_count",
+     "difficulty": "hard",
+     "match": "number",
+     "accept": [
+      19.0
+     ]
+    },
+    {
+     "id": "gpp_prime_count_hard_2",
+     "question": "How many prime numbers are there from 3037 to 3187, inclusive?",
+     "correct_answer": "17",
+     "category": "prime_count",
+     "difficulty": "hard",
+     "match": "number",
+     "accept": [
+      17.0
+     ]
+    },
+    {
+     "id": "gpp_kth_smallest_easy_1",
+     "question": "What is number 3 when these are sorted from smallest to largest (1 is the smallest)? 9805, 642, 1319, 2473, 8936, 9042, 9203, 4005",
+     "correct_answer": "2473",
+     "category": "kth_smallest",
+     "difficulty": "easy",
+     "match": "number",
+     "accept": [
+      2473.0
+     ]
+    },
+    {
+     "id": "gpp_kth_smallest_easy_2",
+     "question": "What is number 3 when these are sorted from smallest to largest (1 is the smallest)? 5565, 4598, 4530, 1196, 586, 2132, 1389, 5694",
+     "correct_answer": "1389",
+     "category": "kth_smallest",
+     "difficulty": "easy",
+     "match": "number",
+     "accept": [
+      1389.0
+     ]
+    },
+    {
+     "id": "gpp_kth_smallest_medium_1",
+     "question": "What is number 8 when these are sorted from smallest to largest (1 is the smallest)? 9316, 2510, 4545, 1905, 508, 6299, 9451, 2123, 2716, 3404, 5370, 9159, 6130, 6954, 3939, 2541, 1127, 735, 366, 5272",
+     "correct_answer": "2541",
+     "category": "kth_smallest",
+     "difficulty": "medium",
+     "match": "number",
+     "accept": [
+      2541.0
+     ]
+    },
+    {
+     "id": "gpp_kth_smallest_medium_2",
+     "question": "What is number 8 when these are sorted from smallest to largest (1 is the smallest)? 2222, 2047, 1652, 8409, 815, 5985, 4452, 3052, 7202, 7605, 9297, 6757, 5778, 9663, 6028, 7735, 5251, 7554, 9972, 3657",
+     "correct_answer": "5251",
+     "category": "kth_smallest",
+     "difficulty": "medium",
+     "match": "number",
+     "accept": [
+      5251.0
+     ]
+    },
+    {
+     "id": "gpp_kth_smallest_hard_1",
+     "question": "What is number 17 when these are sorted from smallest to largest (1 is the smallest)? 8574, 8430, 1947, 888, 9522, 9700, 9217, 9773, 5425, 7918, 518, 8234, 1850, 5096, 4116, 7724, 7050, 9507, 184, 2672, 7451, 3243, 6722, 6529, 2547, 3548, 884, 2420, 9379, 1863, 3003, 323, 2364, 3594, 4488, 3612, 1793, 6951, 7126, 9580, 5577, 1293, 7767, 2342, 5658",
+     "correct_answer": "3243",
+     "category": "kth_smallest",
+     "difficulty": "hard",
+     "match": "number",
+     "accept": [
+      3243.0
+     ]
+    },
+    {
+     "id": "gpp_kth_smallest_hard_2",
+     "question": "What is number 17 when these are sorted from smallest to largest (1 is the smallest)? 9095, 4107, 3709, 530, 8497, 2104, 3840, 8598, 751, 5273, 4795, 7942, 4842, 9059, 3035, 9528, 4693, 5487, 4457, 4354, 5749, 4864, 3349, 5991, 3176, 4707, 9627, 1222, 825, 3469, 3289, 4522, 5465, 7833, 7544, 8332, 3761, 2117, 3200, 6581, 9507, 526, 1056, 9658, 9257",
+     "correct_answer": "3840",
+     "category": "kth_smallest",
+     "difficulty": "hard",
+     "match": "number",
+     "accept": [
+      3840.0
+     ]
+    },
+    {
+     "id": "gpp_kth_word_easy_1",
+     "question": "Which word is number 3 when these are put in alphabetical order? willow, saffron, opal, jasper, heron, urchin, kelp",
+     "correct_answer": "kelp",
+     "category": "kth_word",
+     "difficulty": "easy",
+     "match": "text",
+     "accept": [
+      "kelp"
+     ]
+    },
+    {
+     "id": "gpp_kth_word_easy_2",
+     "question": "Which word is number 3 when these are put in alphabetical order? elm, raven, bramble, juniper, opal, iris, yew",
+     "correct_answer": "iris",
+     "category": "kth_word",
+     "difficulty": "easy",
+     "match": "text",
+     "accept": [
+      "iris"
+     ]
+    },
+    {
+     "id": "gpp_kth_word_medium_1",
+     "question": "Which word is number 7 when these are put in alphabetical order? iris, heron, aspen, meadow, delta, pine, drift, garnet, islet, marsh, urchin, nickel, saffron, kestrel, willow, flint, yarrow, wren",
+     "correct_answer": "iris",
+     "category": "kth_word",
+     "difficulty": "medium",
+     "match": "text",
+     "accept": [
+      "iris"
+     ]
+    },
+    {
+     "id": "gpp_kth_word_medium_2",
+     "question": "Which word is number 7 when these are put in alphabetical order? thistle, bramble, umber, jade, iris, flint, nickel, cobalt, meadow, islet, lagoon, slate, pine, grove, hazel, lichen, willow, glacier",
+     "correct_answer": "iris",
+     "category": "kth_word",
+     "difficulty": "medium",
+     "match": "text",
+     "accept": [
+      "iris"
+     ]
+    },
+    {
+     "id": "gpp_kth_word_hard_1",
+     "question": "Which word is number 23 when these are put in alphabetical order? lichen, urchin, delta, alder, jasper, jade, heron, raven, ember, dune, thistle, yarrow, moss, fern, meadow, falcon, pebble, garnet, kestrel, glacier, aspen, nectar, umber, islet, marsh, indigo, saffron, birch, elm, yew, juniper, willow, lagoon, flint, larch, amber, coral, vale, pine, zephyr",
+     "correct_answer": "larch",
+     "category": "kth_word",
+     "difficulty": "hard",
+     "match": "text",
+     "accept": [
+      "larch"
+     ]
+    },
+    {
+     "id": "gpp_kth_word_hard_2",
+     "question": "Which word is number 23 when these are put in alphabetical order? harbor, reed, moss, fern, knoll, kestrel, onyx, dune, umber, raven, amber, hazel, birch, jade, willow, aspen, flint, basin, larch, marsh, islet, urchin, yew, violet, kelp, pebble, zephyr, wren, lichen, indigo, vale, slate, bramble, cobalt, garnet, falcon, quill, glacier, ember, opal",
+     "correct_answer": "lichen",
+     "category": "kth_word",
+     "difficulty": "hard",
+     "match": "text",
+     "accept": [
+      "lichen"
+     ]
+    },
+    {
+     "id": "gpp_operation_trace_easy_1",
+     "question": "Start with 27. Then, in order: multiply by 4; subtract 14; multiply by 5; multiply by 8. What is the final value?",
+     "correct_answer": "3760",
+     "category": "operation_trace",
+     "difficulty": "easy",
+     "match": "number",
+     "accept": [
+      3760.0
+     ]
+    },
+    {
+     "id": "gpp_operation_trace_easy_2",
+     "question": "Start with 44. Then, in order: take the remainder after dividing by 146 (a value from 0 to 145); subtract 76; take the remainder after dividing by 431 (a value from 0 to 430); add 32. What is the final value?",
+     "correct_answer": "431",
+     "category": "operation_trace",
+     "difficulty": "easy",
+     "match": "number",
+     "accept": [
+      431.0
+     ]
+    },
+    {
+     "id": "gpp_operation_trace_medium_1",
+     "question": "Start with 75. Then, in order: subtract 88; take the remainder after dividing by 447 (a value from 0 to 446); subtract 40; take the remainder after dividing by 927 (a value from 0 to 926); take the remainder after dividing by 588 (a value from 0 to 587); subtract 32; add 65; subtract 73; add 79; take the remainder after dividing by 600 (a value from 0 to 599). What is the final value?",
+     "correct_answer": "433",
+     "category": "operation_trace",
+     "difficulty": "medium",
+     "match": "number",
+     "accept": [
+      433.0
+     ]
+    },
+    {
+     "id": "gpp_operation_trace_medium_2",
+     "question": "Start with 97. Then, in order: add 46; take the remainder after dividing by 925 (a value from 0 to 924); multiply by 5; add 36; take the remainder after dividing by 607 (a value from 0 to 606); subtract 52; multiply by 3; multiply by 5; multiply by 9; add 47. What is the final value?",
+     "correct_answer": "12467",
+     "category": "operation_trace",
+     "difficulty": "medium",
+     "match": "number",
+     "accept": [
+      12467.0
+     ]
+    },
+    {
+     "id": "gpp_operation_trace_hard_1",
+     "question": "Start with 83. Then, in order: multiply by 5; add 75; take the remainder after dividing by 458 (a value from 0 to 457); multiply by 9; subtract 45; subtract 12; subtract 17; subtract 89; multiply by 8; add 17; subtract 72; subtract 38; multiply by 3; multiply by 8; add 61; multiply by 8; multiply by 8; multiply by 9; multiply by 8; take the remainder after dividing by 165 (a value from 0 to 164); multiply by 9; take the remainder after dividing by 657 (a value from 0 to 656). What is the final value?",
+     "correct_answer": "648",
+     "category": "operation_trace",
+     "difficulty": "hard",
+     "match": "number",
+     "accept": [
+      648.0
+     ]
+    },
+    {
+     "id": "gpp_operation_trace_hard_2",
+     "question": "Start with 20. Then, in order: subtract 53; take the remainder after dividing by 987 (a value from 0 to 986); subtract 52; add 56; add 51; multiply by 8; subtract 41; take the remainder after dividing by 728 (a value from 0 to 727); multiply by 3; multiply by 7; add 74; add 82; multiply by 7; add 14; multiply by 8; subtract 33; multiply by 3; take the remainder after dividing by 426 (a value from 0 to 425); add 78; subtract 74; multiply by 9; take the remainder after dividing by 183 (a value from 0 to 182). What is the final value?",
+     "correct_answer": "156",
+     "category": "operation_trace",
+     "difficulty": "hard",
+     "match": "number",
+     "accept": [
+      156.0
+     ]
+    },
+    {
+     "id": "gpp_digit_sum_easy_1",
+     "question": "What is the sum of the decimal digits of 2^14?",
+     "correct_answer": "22",
+     "category": "digit_sum",
+     "difficulty": "easy",
+     "match": "number",
+     "accept": [
+      22.0
+     ]
+    },
+    {
+     "id": "gpp_digit_sum_easy_2",
+     "question": "What is the sum of the decimal digits of 4^11?",
+     "correct_answer": "25",
+     "category": "digit_sum",
+     "difficulty": "easy",
+     "match": "number",
+     "accept": [
+      25.0
+     ]
+    },
+    {
+     "id": "gpp_digit_sum_medium_1",
+     "question": "What is the sum of the decimal digits of 7^25?",
+     "correct_answer": "97",
+     "category": "digit_sum",
+     "difficulty": "medium",
+     "match": "number",
+     "accept": [
+      97.0
+     ]
+    },
+    {
+     "id": "gpp_digit_sum_medium_2",
+     "question": "What is the sum of the decimal digits of 9^26?",
+     "correct_answer": "117",
+     "category": "digit_sum",
+     "difficulty": "medium",
+     "match": "number",
+     "accept": [
+      117.0
+     ]
+    },
+    {
+     "id": "gpp_digit_sum_hard_1",
+     "question": "What is the sum of the decimal digits of 14^43?",
+     "correct_answer": "230",
+     "category": "digit_sum",
+     "difficulty": "hard",
+     "match": "number",
+     "accept": [
+      230.0
+     ]
+    },
+    {
+     "id": "gpp_digit_sum_hard_2",
+     "question": "What is the sum of the decimal digits of 14^45?",
+     "correct_answer": "224",
+     "category": "digit_sum",
+     "difficulty": "hard",
+     "match": "number",
+     "accept": [
+      224.0
+     ]
+    }
+   ],
+   "n_tasks": 60
+  }
+ },
+ "total_tasks": 120
+}
