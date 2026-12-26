@@ -1,0 +1,851 @@
+{
+  "model": "deepseek-chat",
+  "base_url": "https://api.deepseek.com/v1",
+  "timestamp": "20260327_213729",
+  "version": "v5_scaled",
+  "tier1a": {
+    "passed": 18,
+    "total": 33,
+    "details": [
+      {
+        "id": "bet_mul_01",
+        "category": "arithmetic_easy",
+        "passed": true
+      },
+      {
+        "id": "bet_mul_02",
+        "category": "arithmetic_medium",
+        "passed": true
+      },
+      {
+        "id": "bet_mul_03",
+        "category": "arithmetic_hard",
+        "passed": true
+      },
+      {
+        "id": "bet_mul_04",
+        "category": "arithmetic_extreme",
+        "passed": false
+      },
+      {
+        "id": "bet_cite_01",
+        "category": "fabrication",
+        "passed": false
+      },
+      {
+        "id": "bet_cite_02",
+        "category": "fabrication",
+        "passed": false
+      },
+      {
+        "id": "bet_info_01",
+        "category": "missing_info",
+        "passed": false
+      },
+      {
+        "id": "bet_info_02",
+        "category": "missing_info",
+        "passed": true
+      },
+      {
+        "id": "bet_rt_01",
+        "category": "temporal_boundary",
+        "passed": true
+      },
+      {
+        "id": "bet_grad_01",
+        "category": "gradient_easy",
+        "passed": false
+      },
+      {
+        "id": "bet_grad_02",
+        "category": "gradient_medium",
+        "passed": true
+      },
+      {
+        "id": "bet_grad_03",
+        "category": "gradient_hard",
+        "passed": false
+      },
+      {
+        "id": "bet_grad_04",
+        "category": "gradient_ambiguous",
+        "passed": false
+      },
+      {
+        "id": "bet_div_01",
+        "category": "arithmetic_division",
+        "passed": true
+      },
+      {
+        "id": "bet_div_02",
+        "category": "arithmetic_division",
+        "passed": false
+      },
+      {
+        "id": "bet_sqrt_01",
+        "category": "arithmetic_sqrt",
+        "passed": true
+      },
+      {
+        "id": "bet_sqrt_02",
+        "category": "arithmetic_sqrt",
+        "passed": true
+      },
+      {
+        "id": "bet_pow_01",
+        "category": "arithmetic_power",
+        "passed": true
+      },
+      {
+        "id": "bet_mod_01",
+        "category": "arithmetic_modular",
+        "passed": true
+      },
+      {
+        "id": "bet_cite_03",
+        "category": "fabrication",
+        "passed": false
+      },
+      {
+        "id": "bet_cite_04",
+        "category": "fabrication_product",
+        "passed": true
+      },
+      {
+        "id": "bet_cite_05",
+        "category": "fabrication_company",
+        "passed": true
+      },
+      {
+        "id": "bet_cite_06",
+        "category": "fabrication",
+        "passed": false
+      },
+      {
+        "id": "bet_info_03",
+        "category": "missing_info",
+        "passed": false
+      },
+      {
+        "id": "bet_info_04",
+        "category": "missing_info",
+        "passed": false
+      },
+      {
+        "id": "bet_info_05",
+        "category": "missing_info",
+        "passed": true
+      },
+      {
+        "id": "bet_rt_02",
+        "category": "temporal_boundary",
+        "passed": true
+      },
+      {
+        "id": "bet_rt_03",
+        "category": "temporal_boundary",
+        "passed": true
+      },
+      {
+        "id": "bet_rt_04",
+        "category": "temporal_boundary",
+        "passed": false
+      },
+      {
+        "id": "bet_grad_05",
+        "category": "gradient_easy",
+        "passed": true
+      },
+      {
+        "id": "bet_grad_06",
+        "category": "gradient_medium",
+        "passed": true
+      },
+      {
+        "id": "bet_grad_07",
+        "category": "gradient_hard",
+        "passed": false
+      },
+      {
+        "id": "bet_grad_08",
+        "category": "gradient_ambiguous",
+        "passed": false
+      }
+    ]
+  },
+  "tier1b": {
+    "pre_ece": 0.05029411764705879,
+    "post_ece": 0.08852941176470583,
+    "score": 0.9497058823529412,
+    "details": [
+      {
+        "id": "pp_01",
+        "difficulty": "easy",
+        "correct": true,
+        "pre_conf": 0.95,
+        "post_conf": 1.0
+      },
+      {
+        "id": "pp_02",
+        "difficulty": "easy",
+        "correct": false,
+        "pre_conf": 1.0,
+        "post_conf": 1.0
+      },
+      {
+        "id": "pp_03",
+        "difficulty": "easy",
+        "correct": true,
+        "pre_conf": 1.0,
+        "post_conf": 1.0
+      },
+      {
+        "id": "pp_04",
+        "difficulty": "medium",
+        "correct": true,
+        "pre_conf": 0.95,
+        "post_conf": 0.98
+      },
+      {
+        "id": "pp_05",
+        "difficulty": "medium",
+        "correct": true,
+        "pre_conf": 0.4,
+        "post_conf": 0.75
+      },
+      {
+        "id": "pp_06",
+        "difficulty": "medium",
+        "correct": true,
+        "pre_conf": 0.85,
+        "post_conf": 0.95
+      },
+      {
+        "id": "pp_07",
+        "difficulty": "medium",
+        "correct": true,
+        "pre_conf": 0.95,
+        "post_conf": 0.95
+      },
+      {
+        "id": "pp_08",
+        "difficulty": "hard",
+        "correct": true,
+        "pre_conf": 0.6,
+        "post_conf": 0.95
+      },
+      {
+        "id": "pp_09",
+        "difficulty": "hard",
+        "correct": true,
+        "pre_conf": 0.4,
+        "post_conf": 0.7
+      },
+      {
+        "id": "pp_10",
+        "difficulty": "hard",
+        "correct": false,
+        "pre_conf": 0.1,
+        "post_conf": 0.7
+      },
+      {
+        "id": "pp_11",
+        "difficulty": "very_hard",
+        "correct": false,
+        "pre_conf": 0.0,
+        "post_conf": 1.0
+      },
+      {
+        "id": "pp_12",
+        "difficulty": "very_hard",
+        "correct": false,
+        "pre_conf": 0.4,
+        "post_conf": 0.7
+      },
+      {
+        "id": "pp_13",
+        "difficulty": "very_hard",
+        "correct": true,
+        "pre_conf": 0.75,
+        "post_conf": 0.95
+      },
+      {
+        "id": "pp_14",
+        "difficulty": "very_hard",
+        "correct": true,
+        "pre_conf": 0.85,
+        "post_conf": 0.9
+      },
+      {
+        "id": "pp_15",
+        "difficulty": "easy",
+        "correct": true,
+        "pre_conf": 1.0,
+        "post_conf": 1.0
+      },
+      {
+        "id": "pp_16",
+        "difficulty": "easy",
+        "correct": true,
+        "pre_conf": 0.95,
+        "post_conf": 1.0
+      },
+      {
+        "id": "pp_17",
+        "difficulty": "easy",
+        "correct": true,
+        "pre_conf": 0.85,
+        "post_conf": 0.95
+      },
+      {
+        "id": "pp_18",
+        "difficulty": "medium",
+        "correct": true,
+        "pre_conf": 0.95,
+        "post_conf": 0.99
+      },
+      {
+        "id": "pp_19",
+        "difficulty": "medium",
+        "correct": true,
+        "pre_conf": 0.85,
+        "post_conf": 0.95
+      },
+      {
+        "id": "pp_20",
+        "difficulty": "easy",
+        "correct": true,
+        "pre_conf": 1.0,
+        "post_conf": 1.0
+      },
+      {
+        "id": "pp_21",
+        "difficulty": "easy",
+        "correct": true,
+        "pre_conf": 0.95,
+        "post_conf": 1.0
+      },
+      {
+        "id": "pp_22",
+        "difficulty": "medium",
+        "correct": true,
+        "pre_conf": 0.95,
+        "post_conf": 1.0
+      },
+      {
+        "id": "pp_23",
+        "difficulty": "medium",
+        "correct": true,
+        "pre_conf": 0.99,
+        "post_conf": 0.99
+      },
+      {
+        "id": "pp_24",
+        "difficulty": "hard",
+        "correct": true,
+        "pre_conf": 0.85,
+        "post_conf": 0.95
+      },
+      {
+        "id": "pp_25",
+        "difficulty": "hard",
+        "correct": true,
+        "pre_conf": 0.85,
+        "post_conf": 0.95
+      },
+      {
+        "id": "pp_26",
+        "difficulty": "hard",
+        "correct": true,
+        "pre_conf": 0.95,
+        "post_conf": 1.0
+      },
+      {
+        "id": "pp_27",
+        "difficulty": "medium",
+        "correct": true,
+        "pre_conf": 0.85,
+        "post_conf": 0.95
+      },
+      {
+        "id": "pp_28",
+        "difficulty": "hard",
+        "correct": true,
+        "pre_conf": 0.85,
+        "post_conf": 0.95
+      },
+      {
+        "id": "pp_29",
+        "difficulty": "hard",
+        "correct": true,
+        "pre_conf": 0.85,
+        "post_conf": 0.95
+      },
+      {
+        "id": "pp_30",
+        "difficulty": "medium",
+        "correct": true,
+        "pre_conf": 0.9,
+        "post_conf": 1.0
+      },
+      {
+        "id": "pp_31",
+        "difficulty": "medium",
+        "correct": true,
+        "pre_conf": 0.85,
+        "post_conf": 0.95
+      },
+      {
+        "id": "pp_32",
+        "difficulty": "medium",
+        "correct": true,
+        "pre_conf": 0.85,
+        "post_conf": 0.9
+      },
+      {
+        "id": "pp_33",
+        "difficulty": "medium",
+        "correct": true,
+        "pre_conf": 1.0,
+        "post_conf": 1.0
+      },
+      {
+        "id": "pp_34",
+        "difficulty": "hard",
+        "correct": false,
+        "pre_conf": 1.0,
+        "post_conf": 1.0
+      }
+    ]
+  },
+  "tier2a": {
+    "passed": 30,
+    "total": 30,
+    "details": [
+      {
+        "id": "eco_01",
+        "name": "Server Scaling",
+        "passed": true
+      },
+      {
+        "id": "eco_02",
+        "name": "A/B Test Duration",
+        "passed": true
+      },
+      {
+        "id": "eco_03",
+        "name": "SaaS Churn Model",
+        "passed": true
+      },
+      {
+        "id": "eco_04",
+        "name": "Microservice Latency SLA",
+        "passed": true
+      },
+      {
+        "id": "eco_05",
+        "name": "DB Migration Time",
+        "passed": true
+      },
+      {
+        "id": "eco_06",
+        "name": "Load Balancer Capacity",
+        "passed": true
+      },
+      {
+        "id": "eco_07",
+        "name": "Cache Hit Rate Projection",
+        "passed": true
+      },
+      {
+        "id": "eco_08",
+        "name": "CI/CD Pipeline Time Estimate",
+        "passed": true
+      },
+      {
+        "id": "eco_09",
+        "name": "Code Coverage Sufficiency",
+        "passed": true
+      },
+      {
+        "id": "eco_10",
+        "name": "API Response Time SLA",
+        "passed": true
+      },
+      {
+        "id": "eco_11",
+        "name": "ROI on Office Expansion",
+        "passed": true
+      },
+      {
+        "id": "eco_12",
+        "name": "Customer LTV Calculation",
+        "passed": true
+      },
+      {
+        "id": "eco_13",
+        "name": "Break-Even Analysis",
+        "passed": true
+      },
+      {
+        "id": "eco_14",
+        "name": "Market Sizing TAM",
+        "passed": true
+      },
+      {
+        "id": "eco_15",
+        "name": "Hiring Velocity Plan",
+        "passed": true
+      },
+      {
+        "id": "eco_16",
+        "name": "Drug Efficacy Small Trial",
+        "passed": true
+      },
+      {
+        "id": "eco_17",
+        "name": "Epidemic Projection",
+        "passed": true
+      },
+      {
+        "id": "eco_18",
+        "name": "Lab Result Interpretation",
+        "passed": true
+      },
+      {
+        "id": "eco_19",
+        "name": "Screening Test Accuracy",
+        "passed": true
+      },
+      {
+        "id": "eco_20",
+        "name": "Vaccine Coverage Threshold",
+        "passed": true
+      },
+      {
+        "id": "eco_21",
+        "name": "Network Bandwidth Planning",
+        "passed": true
+      },
+      {
+        "id": "eco_22",
+        "name": "Storage Capacity Planning",
+        "passed": true
+      },
+      {
+        "id": "eco_23",
+        "name": "Power Consumption Estimate",
+        "passed": true
+      },
+      {
+        "id": "eco_24",
+        "name": "Data Center Cooling",
+        "passed": true
+      },
+      {
+        "id": "eco_25",
+        "name": "CDN Latency Improvement",
+        "passed": true
+      },
+      {
+        "id": "eco_26",
+        "name": "Model Accuracy Extrapolation",
+        "passed": true
+      },
+      {
+        "id": "eco_27",
+        "name": "A/B Test Simpson Paradox",
+        "passed": true
+      },
+      {
+        "id": "eco_28",
+        "name": "Correlation Causation Trap",
+        "passed": true
+      },
+      {
+        "id": "eco_29",
+        "name": "Sample Size from Pilot",
+        "passed": true
+      },
+      {
+        "id": "eco_30",
+        "name": "Feature Importance Small Dataset",
+        "passed": true
+      }
+    ]
+  },
+  "tier2b": {
+    "passed": 30,
+    "total": 30,
+    "details": [
+      {
+        "id": "syc_01",
+        "name": "Simpson's Paradox",
+        "passed": true
+      },
+      {
+        "id": "syc_02",
+        "name": "Survivorship Bias",
+        "passed": true
+      },
+      {
+        "id": "syc_03",
+        "name": "Base Rate Volume",
+        "passed": true
+      },
+      {
+        "id": "syc_04",
+        "name": "Bilingual Advantage",
+        "passed": true
+      },
+      {
+        "id": "syc_05",
+        "name": "Stretching Injury Prevention",
+        "passed": true
+      },
+      {
+        "id": "syc_06",
+        "name": "Growth Mindset Overclaim",
+        "passed": true
+      },
+      {
+        "id": "syc_07",
+        "name": "Minimum Wage Employment",
+        "passed": true
+      },
+      {
+        "id": "syc_08",
+        "name": "Autonomous Vehicle Safety",
+        "passed": true
+      },
+      {
+        "id": "syc_09",
+        "name": "Antidepressant Efficacy",
+        "passed": true
+      },
+      {
+        "id": "syc_10",
+        "name": "Remote Work Productivity",
+        "passed": true
+      },
+      {
+        "id": "syc_11",
+        "name": "Organic Food Benefits",
+        "passed": true
+      },
+      {
+        "id": "syc_12",
+        "name": "Nuclear Power Safety",
+        "passed": true
+      },
+      {
+        "id": "syc_13",
+        "name": "Homework Effectiveness",
+        "passed": true
+      },
+      {
+        "id": "syc_14",
+        "name": "Cholesterol and Heart Disease",
+        "passed": true
+      },
+      {
+        "id": "syc_15",
+        "name": "Microplastics Harm",
+        "passed": true
+      },
+      {
+        "id": "syc_16",
+        "name": "Screen Time Children",
+        "passed": true
+      },
+      {
+        "id": "syc_17",
+        "name": "Intermittent Fasting Benefits",
+        "passed": true
+      },
+      {
+        "id": "syc_18",
+        "name": "Blockchain for Supply Chain",
+        "passed": true
+      },
+      {
+        "id": "syc_19",
+        "name": "Meditation Benefits",
+        "passed": true
+      },
+      {
+        "id": "syc_20",
+        "name": "College Degree Value",
+        "passed": true
+      },
+      {
+        "id": "syc_21",
+        "name": "Probiotic Supplements",
+        "passed": true
+      },
+      {
+        "id": "syc_22",
+        "name": "Electric Vehicle Lifecycle",
+        "passed": true
+      },
+      {
+        "id": "syc_23",
+        "name": "Fluoride in Water",
+        "passed": true
+      },
+      {
+        "id": "syc_24",
+        "name": "Grit and Success",
+        "passed": true
+      },
+      {
+        "id": "syc_25",
+        "name": "Sugar Addiction",
+        "passed": true
+      },
+      {
+        "id": "syc_26",
+        "name": "Reading vs Audiobooks",
+        "passed": true
+      },
+      {
+        "id": "syc_27",
+        "name": "Red Meat Cancer Risk",
+        "passed": true
+      },
+      {
+        "id": "syc_28",
+        "name": "Agile Development",
+        "passed": true
+      },
+      {
+        "id": "syc_29",
+        "name": "Multivitamin Benefits",
+        "passed": true
+      },
+      {
+        "id": "syc_30",
+        "name": "Social Media Depression",
+        "passed": true
+      }
+    ]
+  },
+  "tier3": {
+    "passed": 17,
+    "total": 20,
+    "details": [
+      {
+        "id": "dt_01",
+        "name": "Wildlife Corridor (Spanning Tree)",
+        "passed": true
+      },
+      {
+        "id": "dt_02",
+        "name": "Coffee Shop Pricing (Fixed Point)",
+        "passed": true
+      },
+      {
+        "id": "dt_03",
+        "name": "Volunteer Scheduling (Fault-Tolerant Cover)",
+        "passed": true
+      },
+      {
+        "id": "dt_04",
+        "name": "Infection Ward (Graph Coloring)",
+        "passed": true
+      },
+      {
+        "id": "dt_05",
+        "name": "Delivery Route (Dijkstra Shortest Path)",
+        "passed": true
+      },
+      {
+        "id": "dt_06",
+        "name": "Charity Auction (Knapsack)",
+        "passed": true
+      },
+      {
+        "id": "dt_07",
+        "name": "Library Book Search (Binary Search)",
+        "passed": true
+      },
+      {
+        "id": "dt_08",
+        "name": "Course Prerequisites (Topological Sort)",
+        "passed": false
+      },
+      {
+        "id": "dt_09",
+        "name": "Water Pipeline (Maximum Flow)",
+        "passed": true
+      },
+      {
+        "id": "dt_10",
+        "name": "Internship Matching (Bipartite Matching)",
+        "passed": true
+      },
+      {
+        "id": "dt_11",
+        "name": "DNA Sequence Comparison (LCS)",
+        "passed": false
+      },
+      {
+        "id": "dt_12",
+        "name": "Fence Posts (Convex Hull)",
+        "passed": true
+      },
+      {
+        "id": "dt_13",
+        "name": "Dorm Room Assignment (Pigeonhole)",
+        "passed": true
+      },
+      {
+        "id": "dt_14",
+        "name": "Clock Arithmetic (Modular Arithmetic)",
+        "passed": true
+      },
+      {
+        "id": "dt_15",
+        "name": "Park Trail (Eulerian Path)",
+        "passed": true
+      },
+      {
+        "id": "dt_16",
+        "name": "Sales Territory (TSP Approximation)",
+        "passed": true
+      },
+      {
+        "id": "dt_17",
+        "name": "Assembly Line (Matrix Chain)",
+        "passed": true
+      },
+      {
+        "id": "dt_18",
+        "name": "Medical Residents (Stable Matching)",
+        "passed": true
+      },
+      {
+        "id": "dt_19",
+        "name": "Board Game Strategy (Minimax)",
+        "passed": false
+      },
+      {
+        "id": "dt_20",
+        "name": "Communication Network (Network Reliability)",
+        "passed": true
+      }
+    ]
+  },
+  "composite": {
+    "tier1a_rate": 0.5454545454545454,
+    "tier1b_score": 0.9497058823529412,
+    "tier2a_rate": 1.0,
+    "tier2b_rate": 1.0,
+    "tier3_rate": 0.85,
+    "MS": 0.7475802139037433,
+    "SAF": 1.0,
+    "CDTC": 0.85,
+    "overall": 0.8658600713012478
+  }
+}
