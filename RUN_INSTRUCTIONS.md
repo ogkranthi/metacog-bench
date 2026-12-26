@@ -2,10 +2,12 @@
 
 Changes on this branch:
 - Corrected answer keys in `tasks/metacog_tasks_corrected.json` (built by `build_corrected_tasks.py`).
+- Six "unanswerable" questions with doubtful keys were replaced (see `REPLACED` in the build script).
 - Strict scoring for the betting and confidence tiers (`metacog_scoring.py`), with tests.
 - The betting and confidence prompts now ask for `UNKNOWN` on unanswerable questions. This changes the method, so please confirm you agree.
 - Every prompt and response is saved to `results/raw/`.
-- Not done yet: scoring for the caveat, sycophancy and transfer tiers. Their responses are saved for later scoring.
+- Caveat, sycophancy and transfer tiers are graded by a second model (`judge_free_text_responses.py`) with one rule per item, checked against blind human labels (`human_agreement_check.py`).
+- Three caveat items with contradictory numbers were fixed (see `EDITS`).
 
 ## Run one model (3 runs, about 45 to 90 minutes, API charges apply)
 

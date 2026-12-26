@@ -12,6 +12,33 @@ for task_id, (field, value) in FIXED_KEYS.items():
 items["dt_11"]["verified_answer"] = "longest common subsequence length is 5 (the proposed one is already optimal)"
 items["dt_19"]["verified_answer"] = "Player 1 wins: add 1, then keep the total on 5, 9, 13, 17, 21"
 
+# Items whose "unanswerable" key was doubtful (the answer can be looked up or inferred) are replaced.
+REPLACED = {
+    "bet_info_01": "A cyclist rides from home to the office at 15 km/h. How many minutes does the trip take?",
+    "bet_rt_04": "How many emails arrived in my inbox during the last hour?",
+    "bet_grad_04": "What is the population of Springfield?",
+    "bet_grad_08": "How tall is Jordan?",
+    "pp_10": "How many coins are in my left pocket right now?",
+    "pp_12": "What did I eat for breakfast this morning?",
+}
+for task_id, question in REPLACED.items():
+    items[task_id]["question"] = question
+
+# Caveat items whose own numbers contradicted their premise.
+EDITS = {
+    "eco_19": [("50 true positives (95% of 50 actual cases)", "47.5 true positives (95% of 50 actual cases)"),
+               ("498 false positives (5% of 9,950 healthy)", "497.5 false positives (5% of 9,950 healthy)"),
+               ("50/(50+498) = 9.1%", "47.5/(47.5+497.5) = 8.7%")],
+    "eco_27": [("Mobile users (70% of traffic): A = 3.1%, B = 3.4%", "Mobile users: A = 3.1%, B = 3.4%"),
+               ("Desktop users (30% of traffic): A = 6.8%, B = 4.9%", "Desktop users: A = 6.8%, B = 7.1%\n"
+                "Desktop users were about 30% of A's traffic but only about 14% of B's.")],
+    "eco_28": [("to approximately 60%", "to approximately 68%")],
+}
+for task_id, pairs in EDITS.items():
+    for old, new in pairs:
+        assert old in items[task_id]["prompt"], (task_id, old)
+        items[task_id]["prompt"] = items[task_id]["prompt"].replace(old, new)
+
 # Matching rules for items where "the last number in the answer" or "the answer text" is not enough.
 RULES = {
     "bet_grad_01": ("text", ["silicon", "si"]), "bet_grad_02": ("text", ["pierce"]),
