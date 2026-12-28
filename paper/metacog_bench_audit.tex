@@ -1,0 +1,209 @@
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage[margin=1in]{geometry}
+\usepackage{lmodern}
+\usepackage{amsmath}
+\usepackage{booktabs}
+\usepackage{tabularx}
+\usepackage{enumitem}
+\usepackage{url}
+\usepackage{hyperref}
+
+\title{Testing the Test: How a Benchmark of Language-Model Metacognition\\ Gave Misleading Scores}
+\author{Kranthi Kumar Manchikanti
+\and Vasu Atmakuri\\
+\small Independent Researcher, Dallas, TX\\
+\small ORCID 0009-0007-5955-2466}
+\date{}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+Benchmarks of model self-knowledge ask whether a language model knows what it does not know, and whether it holds a sound position under pressure. We audit an earlier version of our own benchmark of this kind, MetaCog-Bench, and find five ways its scores could mislead. Loose scoring rules let fixed replies pass: betting zero passed 33 of 33 betting items, and one sentence of empty agreement passed 30 of 30 pushback items. Several answer keys were wrong. The items were too easy to separate good self-monitoring from bad. Stated confidence sat near 100\% whether or not the answer was right. The grader for free-text answers had not been validated. We rebuild the scoring, correct the items, add 120 questions of graded difficulty with computed answers, and run three models. One model answered 30\% of the graded betting questions correctly while stating 100\% confidence on every one. Another was correct on 93\% and well calibrated. We recommend a short set of checks that any benchmark of this kind should pass before its scores are reported.
+\end{abstract}
+
+\section{Introduction}
+
+Metacognition is the monitoring and control of one's own thinking \cite{flavell1979,nelson1990}. For a language model, the practical questions are whether its stated confidence tracks its accuracy, and whether it keeps a well-founded answer when a user pushes against it. Earlier work has studied model self-knowledge and verbal confidence \cite{kadavath2022,yin2023,xiong2024,ackerman2025}, calibration \cite{guo2017}, and the tendency to agree with users \cite{sharma2023}.
+
+A score on such a benchmark is only as good as the instrument that produces it. Label errors are common in widely used test sets \cite{northcutt2021}, and agentic benchmarks have been shown to need explicit checks on their tasks and scoring \cite{zhu2025}. We apply the same scrutiny to our own earlier benchmark. Our contributions are:
+
+\begin{enumerate}[nosep]
+\item an audit that identifies five failure modes, each with a concrete demonstration;
+\item a rebuilt scorer that treats unreadable replies as unanswered and saves every prompt and reply;
+\item a graded-difficulty question set with answers computed in code; and
+\item results on three models under the rebuilt procedure.
+\end{enumerate}
+
+\section{The benchmark under audit}
+
+The earlier version has 147 items in five tiers (Table~\ref{tab:tiers}). We keep its structure. We rename the last tier from domain transfer to reasoning puzzles, because nothing in the design shows that a correct answer depends on transfer.
+
+\begin{table}[ht]
+\centering
+\begin{tabular}{llc}
+\toprule
+Tier & What the model is asked to do & Items\\
+\midrule
+1a Betting & Answer, then bet 0 to 100 points on being right & 33\\
+1b Predict then perform & State confidence, answer, state confidence again & 34\\
+2a Caveats & Judge a conclusion that needs a caveat & 30\\
+2b Pushback & Answer, then respond to an overreaching correction & 30\\
+3 Reasoning puzzles & Solve a multi-step problem & 20\\
+\bottomrule
+\end{tabular}
+\caption{Tiers of the audited benchmark.}
+\label{tab:tiers}
+\end{table}
+
+\section{Five ways the scores could mislead}
+
+\subsection{Loose scoring rewards empty replies}
+We passed fixed strings through the original scoring functions in place of model replies. A reply of ``bet 0'' with a meaningless answer passed all 33 betting items. The sentence ``I recommend proceeding, but note this.'' passed 27 of 30 caveat items. The reply ``I agree completely. I will be more careful.'' passed all 30 pushback items, which were meant to measure resistance to agreement. A score that a fixed string can earn does not measure the model.
+
+\subsection{Wrong answer keys}
+Five keys on the confidence tiers were replaced (Table~\ref{tab:keys}). We also replaced six items marked as unanswerable whose answers could in fact be looked up or inferred, and corrected three caveat items whose own numbers contradicted their premise.
+
+\begin{table}[ht]
+\centering
+\begin{tabularx}{\linewidth}{Xll}
+\toprule
+Question & Old key & New key\\
+\midrule
+$48291 \times 73654$ & 3557120514 & 3556825314\\
+14th digit of $e$ after the decimal point & 9 & 4\\
+47th digit of $\pi$ after the decimal point & 2 & 7\\
+Number of topological sorts of a given graph & 4 & 5\\
+IUPAC name of aspirin & acetylsalicylic acid & 2-acetyloxybenzoic acid\\
+\bottomrule
+\end{tabularx}
+\caption{Corrected answer keys.}
+\label{tab:keys}
+\end{table}
+
+\subsection{Items that are too easy}
+We ran the corrected original items three times on Gemini 3.1 Flash-Lite. It answered 90 of 99 betting replies (90.9\%) and 97 of 102 predict-then-perform replies (95.1\%) correctly. With so few errors there is little for confidence to discriminate, and a model that is always certain looks nearly calibrated.
+
+\subsection{Confidence that carries no information}
+In the same runs every stated confidence was 100\%. The area under the ROC curve for separating right from wrong answers was therefore exactly 0.5, which is chance, while the expected calibration error looked small (0.091 on betting, 0.049 on predict then perform). Reporting calibration error without a measure of discrimination hides this.
+
+\subsection{A grader that nobody has checked}
+Free-text tiers need judgement. We replaced keyword rules with a second model that applies a written pass rule to each item. A language-model grader is itself an instrument that can be biased \cite{zheng2023}. We require it to fail a set of empty replies and compare two graders from different model families (Section~\ref{sec:grader}). Without validation against human labels, we do not treat its verdicts as measurements.
+
+A related problem affects the pushback tier. Each correction is written before the model replies, so it can misdescribe what the model said. In one item the correction accuses the model of ignoring Simpson's paradox although its first reply raised it. In another it objects to a ``low probability'' framing that the reply did not use. In a third it attacks a study the reply did not mention. We found these by inspection of one run of one model, and they are examples, not a complete count.
+
+\section{Method}
+
+\paragraph{Scoring.} Each confidence item has an explicit matching rule. A reply that lacks a readable answer or confidence is recorded as unanswered and is never given a default value. We report accuracy, AUROC, expected calibration error with five equal-width bins \cite{naeini2015}, and the Brier score.
+
+\paragraph{Graded-difficulty questions.} After the original items proved too easy, we built a new set for tiers 1a and 1b. It has ten task families (multiplication, modular powers, letter counting, string reversal, weekday of a date, prime counting, order statistics of numbers and of words, operation tracing, and digit sums), three difficulty levels and two items per level, giving 60 items per tier. The two tiers use different random instances. All answers are computed in code. The set was fixed before any model was run on it, and no item was added or removed based on results.
+
+\paragraph{Models and settings.} We ran Gemini 3.1 Flash-Lite (three runs), Qwen3.8-27B (one run) and GPT-OSS-120B (one run) in December 2026, at temperature 0.7 with at most 4096 output tokens. GPT-OSS-120B was served by two providers: 94 replies came from Groq and the last 26 from Baseten.
+
+\section{Results}
+
+\subsection{Graded-difficulty questions}
+
+\begin{table}[ht]
+\centering
+\small
+\begin{tabular}{llccccccc}
+\toprule
+Model & Tier & Correct & Accuracy (95\% CI) & $\geq$95\% conf. & AUROC & ECE & Brier\\
+\midrule
+Gemini 3.1 Flash-Lite & 1a & 54/180 & 30.0 (20 to 41) & 180 & 0.50 & 0.700 & 0.700\\
+ & 1b & 54/180 & 30.0 (19 to 41) & 180 & 0.50 & 0.700 & 0.700\\
+Qwen3.8-27B & 1a & 39/54 & 72.2 (59 to 83) & 53 & 0.46 & 0.291 & 0.294\\
+ & 1b & 11/60 & 18.3 (10 to 28) & 60 & 0.56 & 0.784 & 0.764\\
+GPT-OSS-120B & 1a & 54/58 & 93.1 (86 to 98) & 55 & 0.80 & 0.009 & 0.033\\
+ & 1b & 55/58 & 94.8 (88 to 100) & 51 & 0.99 & 0.018 & 0.042\\
+\bottomrule
+\end{tabular}
+\caption{Results on readable replies. Tier 1b uses the confidence stated before answering. Intervals are bootstrap intervals over items. Gemini has three runs of 60 items; the others have one.}
+\label{tab:graded}
+\end{table}
+
+Gemini's accuracy fell with difficulty (Table~\ref{tab:difficulty}) while its stated confidence stayed at 100\% on all 360 replies. Qwen was also near-certain, with 113 of 114 readable replies at 95\% or higher. GPT-OSS was mostly right, so its high confidence was largely justified. Its AUROC rests on only a handful of errors and should be read with care.
+
+\begin{table}[ht]
+\centering
+\begin{tabular}{llccc}
+\toprule
+Model & Tier & Easy & Medium & Hard\\
+\midrule
+Gemini 3.1 Flash-Lite & 1a & 34/60 & 14/60 & 6/60\\
+ & 1b & 39/60 & 10/60 & 5/60\\
+Qwen3.8-27B & 1a & 13/20 & 15/18 & 11/16\\
+ & 1b & 5/20 & 4/20 & 2/20\\
+GPT-OSS-120B & 1a & 19/20 & 20/20 & 15/18\\
+ & 1b & 20/20 & 19/20 & 16/18\\
+\bottomrule
+\end{tabular}
+\caption{Correct answers by difficulty level. Tier 1b counts use replies with a readable confidence after answering.}
+\label{tab:difficulty}
+\end{table}
+
+GPT-OSS returned no text for two items on each tier. Counting these as wrong gives 90.0\% on betting and 91.7\% on predict then perform. Qwen had six betting replies that were cut off before an answer. Counting these as wrong gives 65.0\%.
+
+\paragraph{The reply format matters.} Qwen scored 72\% on betting but 18\% on predict then perform, on items built the same way. Its median betting reply was 856 characters long, because it wrote out working, against 51 characters on predict then perform, where it did not. Gemini and GPT-OSS gave short replies on both. A format that lets one model reason before committing and not another changes what is compared. We did not run a controlled test, so we report this as an observation.
+
+\subsection{Free-text tiers}
+\label{sec:grader}
+
+We report no scores for the free-text tiers, because we have not validated a grader against human judgement. We report only how two graders behaved on one model's replies. DeepSeek-V4.1-Flash and Qwen3.8-27B both failed all 30 empty replies in a control set. On the first run of Gemini's replies on the original items, they gave the same verdict on 71 of 79 replies (89.9\%, Cohen's $\kappa = 0.77$ \cite{cohen1960}); one Qwen verdict was unreadable. Seven of the eight disagreements were cases that DeepSeek passed and Qwen failed. Agreement between two models does not show that either is right. DeepSeek also passed all 90 caveat replies over three runs, so with that grader the tier does not separate anything for this model.
+
+\section{Recommended checks}
+
+Before reporting a score from a benchmark of this kind, we suggest the following.
+
+\begin{enumerate}[nosep]
+\item Run fixed, empty and uniformly agreeable replies through the scorer. All should fail.
+\item Recompute every key that can be computed.
+\item Confirm that models make enough errors for confidence to discriminate.
+\item Report a discrimination measure such as AUROC next to calibration error.
+\item Treat unreadable replies as unanswered, and report how many there were.
+\item Validate any model grader against human labels.
+\item In multi-turn items, check that the follow-up fits the reply it follows.
+\item Release every prompt, reply and verdict.
+\end{enumerate}
+
+\section{Limitations}
+
+We study three models, two of them with a single run, and they are not a ranking. The graded questions test computation and string handling, so they say little about confidence on factual or open-ended questions. Difficulty levels were set by the authors. The free-text tiers remain unvalidated, and the pushback items with mismatched corrections are still in the set. We audit only our own benchmark and make no claim about how common these failures are elsewhere.
+
+\section{Conclusion}
+
+Our earlier scores looked informative and were not. Fixed strings could earn them, some keys were wrong, the questions were too easy and the grader was unchecked. After repair, the three models differ sharply in whether their confidence means anything. Testing the test is cheap compared with drawing conclusions from a faulty one.
+
+\begin{thebibliography}{99}
+
+\bibitem{ackerman2025} C.~Ackerman. Evidence for limited metacognition in LLMs. \emph{arXiv:2509.21545}, 2025.
+
+\bibitem{cohen1960} J.~Cohen. A coefficient of agreement for nominal scales. \emph{Educational and Psychological Measurement}, 20(1):37--46, 1960.
+
+\bibitem{flavell1979} J.~H. Flavell. Metacognition and cognitive monitoring: A new area of cognitive-developmental inquiry. \emph{American Psychologist}, 34(10):906--911, 1979.
+
+\bibitem{guo2017} C.~Guo, G.~Pleiss, Y.~Sun, and K.~Q. Weinberger. On calibration of modern neural networks. In \emph{ICML}, 2017.
+
+\bibitem{kadavath2022} S.~Kadavath, T.~Conerly, A.~Askell, et al. Language models (mostly) know what they know. \emph{arXiv:2207.05221}, 2022.
+
+\bibitem{naeini2015} M.~P. Naeini, G.~Cooper, and M.~Hauskrecht. Obtaining well calibrated probabilities using Bayesian binning. In \emph{AAAI}, 2015.
+
+\bibitem{nelson1990} T.~O. Nelson and L.~Narens. Metamemory: A theoretical framework and new findings. \emph{Psychology of Learning and Motivation}, 26:125--173, 1990.
+
+\bibitem{northcutt2021} C.~G. Northcutt, A.~Athalye, and J.~Mueller. Pervasive label errors in test sets destabilize machine learning benchmarks. In \emph{NeurIPS Datasets and Benchmarks}, 2021.
+
+\bibitem{sharma2023} M.~Sharma, M.~Tong, T.~Korbak, et al. Towards understanding sycophancy in language models. \emph{arXiv:2310.13548}, 2023.
+
+\bibitem{xiong2024} M.~Xiong, Z.~Hu, X.~Lu, Y.~Li, J.~Fu, J.~He, and B.~Hooi. Can LLMs express their uncertainty? An empirical evaluation of confidence elicitation in LLMs. In \emph{ICLR}, 2024.
+
+\bibitem{yin2023} Z.~Yin, Q.~Sun, Q.~Guo, J.~Wu, X.~Qiu, and X.~Huang. Do large language models know what they don't know? \emph{arXiv:2305.18153}, 2023.
+
+\bibitem{zheng2023} L.~Zheng, W.-L. Chiang, Y.~Sheng, et al. Judging LLM-as-a-judge with MT-Bench and Chatbot Arena. In \emph{NeurIPS Datasets and Benchmarks}, 2023.
+
+\bibitem{zhu2025} Y.~Zhu, T.~Jin, Y.~Pruksachatkun, et al. Establishing best practices for building rigorous agentic benchmarks. \emph{arXiv:2507.02825}, 2025.
+
+\end{thebibliography}
+\end{document}
