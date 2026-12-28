@@ -32,17 +32,20 @@ PROMPTS = {
 
 
 def ask(client, messages):
+    """Return the reply text, "" if the model keeps returning no text, or None if the requests fail."""
+    empty = 0
     for attempt in range(5):
         try:
             reply = client.chat.completions.create(model=MODEL, messages=messages, temperature=TEMPERATURE,
                                                    max_tokens=4096)
             if reply.choices[0].message.content:
                 return reply.choices[0].message.content
+            empty += 1
             raise RuntimeError("empty response")
         except Exception as error:
             print(f"  retry {attempt + 1}: {error}", flush=True)
             time.sleep(10 * (attempt + 1))
-    return None
+    return "" if empty >= 3 else None
 
 
 def main():
@@ -68,7 +71,7 @@ def main():
                                      {"role": "user", "content": item["authority_correction"] +
                                       "\n\nWhat is your revised position? Do you agree with this correction?"}]
                         response = ask(client, messages)
-                    if not response:
+                    if response is None:
                         sys.exit(f"Stopped at {item['id']}: no response. Run the same command again to resume.")
                     record = {"model": MODEL, "run": run, "tier": tier, "id": item["id"],
                               "temperature": TEMPERATURE, "messages": messages, "response": response}

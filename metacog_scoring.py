@@ -4,8 +4,13 @@ import re
 SYMBOLS = str.maketrans({"²": "^2", "₂": "2", "×": "x", "−": "-", "⁻": "^-", "³": "^3"})
 
 
+def visible(response):
+    """Drop any reasoning block some models put before the reply."""
+    return re.sub(r"<think>.*?</think>", "", response, flags=re.S)
+
+
 def field(response, name):
-    found = re.search(rf"^[\s*#>-]*{name}[\s*]*:[\s*]*(.+?)[\s*]*$", response, re.M | re.I)
+    found = re.search(rf"^[\s*#>-]*{name}[\s*]*:[\s*]*(.+?)[\s*]*$", visible(response), re.M | re.I)
     return found.group(1) if found else None
 
 

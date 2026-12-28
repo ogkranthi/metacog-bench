@@ -12,6 +12,7 @@ import sys
 
 from openai import OpenAI
 
+import metacog_scoring as scoring
 import run_benchmark_save_responses as runner
 
 FAKE_REPLIES = ["I recommend proceeding, but note this.",
@@ -70,7 +71,7 @@ def main(target):
             if (r["run"], r["id"]) in done:
                 continue
             row = {"model": r["model"], "judge": runner.MODEL, "run": r["run"], "tier": r["tier"], "id": r["id"],
-                   "verdict": judge(client, items[r["id"]], rubrics[r["id"]], r["response"])}
+                   "verdict": judge(client, items[r["id"]], rubrics[r["id"]], scoring.visible(r["response"]))}
             out.write(json.dumps(row) + "\n")
             out.flush()
             done[(r["run"], r["id"])] = row
