@@ -12,7 +12,6 @@ nothing else was changed.
 | `llm_judge_audit/` | `audit_keyword_evaluation.py` and its outputs: GPT-4o and DeepSeek V3 re-grading the tier 2a/2b replies that keyword scoring had graded. These are the only files with full model replies (tier 2a/2b). |
 | `runner_scripts/` | The v4 and v5 benchmark runners for each provider, the multi-run driver, the v2 task file and the figure script. |
 | `kaggle_notebooks/` | Kaggle notebook versions v1 to v5. |
-| `pipeline_state/` | The state file from the agent pipeline that drafted the study (topic, design, reviews, token use, errors). |
 
 ## Not included
 
