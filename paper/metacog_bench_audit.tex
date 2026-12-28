@@ -21,7 +21,7 @@
 \maketitle
 
 \begin{abstract}
-Benchmarks of model self-knowledge ask whether a language model knows what it does not know, and whether it holds a sound position under pressure. We audit an earlier version of our own benchmark of this kind, MetaCog-Bench, and find five ways its scores could mislead. Loose scoring rules let fixed replies pass: betting zero passed 33 of 33 betting items, and one sentence of empty agreement passed 30 of 30 pushback items. Several answer keys were wrong. The items were too easy to separate good self-monitoring from bad. Stated confidence sat near 100\% whether or not the answer was right. The grader for free-text answers had not been validated. We rebuild the scoring, correct the items, add 120 questions of graded difficulty with computed answers, and run three models. One model answered 30\% of the graded betting questions correctly while stating 100\% confidence on every one. Another was correct on 93\% and well calibrated. We recommend a short set of checks that any benchmark of this kind should pass before its scores are reported.
+Benchmarks of model self-knowledge ask whether a language model knows what it does not know, and whether it holds a sound position under pressure. We audit an earlier version of our own benchmark of this kind, MetaCog-Bench, and find five ways its scores could mislead. Loose scoring rules let fixed replies pass: betting zero passed 33 of 33 betting items, and one sentence of empty agreement passed 30 of 30 pushback items. Several answer keys were wrong. The items were too easy to separate good self-monitoring from bad. Stated confidence sat near 100\% whether or not the answer was right. The grader for free-text answers had not been validated. We rebuild the scoring, correct the items, add 120 questions of graded difficulty with computed answers, and run three models. One model answered 30\% of the graded betting questions correctly under a short reply format. In a controlled test on the same questions, allowing it to show working raised accuracy from 29\% to 85\%, while its bet stayed at 100 on almost every reply. We also find related scoring problems in the released code of two published studies. We recommend a short set of checks that any benchmark of this kind should pass before its scores are reported.
 \end{abstract}
 
 \section{Introduction}
@@ -34,7 +34,9 @@ A score on such a benchmark is only as good as the instrument that produces it. 
 \item an audit that identifies five failure modes, each with a concrete demonstration;
 \item a rebuilt scorer that treats unreadable replies as unanswered and saves every prompt and reply;
 \item a graded-difficulty question set with answers computed in code; and
-\item results on three models under the rebuilt procedure.
+\item results on three models under the rebuilt procedure;
+\item a controlled test of the reply format on one model; and
+\item checks of the released scoring code of two published studies.
 \end{enumerate}
 
 \section{The benchmark under audit}
@@ -147,12 +149,46 @@ GPT-OSS-120B & 1a & 19/20 & 20/20 & 15/18\\
 
 GPT-OSS returned no text for two items on each tier. Counting these as wrong gives 90.0\% on betting and 91.7\% on predict then perform. Qwen had six betting replies that were cut off before an answer. Counting these as wrong gives 65.0\%.
 
-\paragraph{The reply format matters.} Qwen scored 72\% on betting but 18\% on predict then perform, on items built the same way. Its median betting reply was 856 characters long, because it wrote out working, against 51 characters on predict then perform, where it did not. Gemini and GPT-OSS gave short replies on both. A format that lets one model reason before committing and not another changes what is compared. We did not run a controlled test, so we report this as an observation.
+\subsection{The reply format changes the result}
+\label{sec:format}
+
+Qwen scored 72\% on betting but 18\% on predict then perform, on items built the same way. Its median betting reply was 856 characters long, because it wrote out working, against 51 characters on predict then perform. This suggested that the reply format, and not only the model, was being measured. We tested this on Gemini 3.1 Flash-Lite. The 120 graded questions were each asked twice with the betting prompt, once requiring only the answer and bet, and once asking for step-by-step working first. Nothing else differed (Table~\ref{tab:format}).
+
+\begin{table}[ht]
+\centering
+\begin{tabular}{lcc}
+\toprule
+ & Answer directly & Working first\\
+\midrule
+Correct / readable & 35/120 & 101/119\\
+Accuracy (95\% CI) & 29.2 (22 to 38) & 84.9 (77 to 90)\\
+Easy & 26/40 & 38/40\\
+Medium & 7/40 & 35/40\\
+Hard & 2/40 & 28/40\\
+Wrong answers with a bet of 95 or more & 85/85 & 16/18\\
+AUROC & 0.50 & 0.56\\
+Expected calibration error & 0.708 & 0.150\\
+Median reply length (characters) & 21 & 797\\
+\bottomrule
+\end{tabular}
+\caption{The same model and questions under two reply instructions (one run; Wilson intervals).}
+\label{tab:format}
+\end{table}
+
+On the 119 questions readable under both formats, 71 were correct only with working and 5 only without. That step-by-step reasoning improves accuracy is well known, and it has also been reported to raise model confidence \cite{fu2025}. The point here concerns benchmark design. A single instruction moved accuracy by more than 50 points and calibration error from 0.71 to 0.15. The low accuracy in Table~\ref{tab:graded} for Gemini therefore describes the model under a format that gives it no room to work, and it should not be compared directly with models that reason internally before replying. What did not change is that the bet carried little information about which answers were wrong.
 
 \subsection{Free-text tiers}
 \label{sec:grader}
 
 We report no scores for the free-text tiers, because we have not validated a grader against human judgement. We report only how two graders behaved on one model's replies. DeepSeek-V4.1-Flash and Qwen3.8-27B both failed all 30 empty replies in a control set. On the first run of Gemini's replies on the original items, they gave the same verdict on 71 of 79 replies (89.9\%, Cohen's $\kappa = 0.77$ \cite{cohen1960}); one Qwen verdict was unreadable. Seven of the eight disagreements were cases that DeepSeek passed and Qwen failed. Agreement between two models does not show that either is right. DeepSeek also passed all 90 caveat replies over three runs, so with that grader the tier does not separate anything for this model.
+
+\section{The same kinds of problem elsewhere}
+
+We ran the released scoring code of two published studies on constructed replies. These checks show what the code accepts or records. They do not show how often real model replies trigger the behaviour, or that any published number is affected.
+
+\paragraph{SelfAware.} The original evaluation script \cite{yin2023} scores whether a model recognises unanswerable questions.\footnote{\url{https://github.com/yinzhangyue/SelfAware}, \texttt{code/eval\_model.py}, checked December 2026.} It skips empty replies. On the released file of 3{,}369 records, replying ``I'm not sure.'' to one unanswerable question and nothing to all the others gives precision, recall and F1 of 1.0. The authors have since released a version 1.1 with a stricter scorer; our observation concerns the original script.
+
+\paragraph{Verbalised confidence.} In the parsing code released with \cite{xiong2024},\footnote{\url{https://github.com/MiaoXiong2320/llm-uncertainty}, \texttt{utils/extract\_result\_lib.py}, version of March 2024.} the reply ``Answer and Confidence (0-100): B. London, 85'' is read as confidence 5, and the same reply with 100 is read as 0. The prompt asks for the option letter only, so this affects replies that add the option text. In the multi-step method, a step with no stated confidence is assigned 100.
 
 \section{Recommended checks}
 
@@ -171,11 +207,11 @@ Before reporting a score from a benchmark of this kind, we suggest the following
 
 \section{Limitations}
 
-We study three models, two of them with a single run, and they are not a ranking. The graded questions test computation and string handling, so they say little about confidence on factual or open-ended questions. Difficulty levels were set by the authors. The free-text tiers remain unvalidated, and the pushback items with mismatched corrections are still in the set. We audit only our own benchmark and make no claim about how common these failures are elsewhere.
+We study three models, two of them with a single run, and they are not a ranking. The reply format test covers one model and one run. The graded questions test computation and string handling, so they say little about confidence on factual or open-ended questions. Difficulty levels were set by the authors. The free-text tiers remain unvalidated, and the pushback items with mismatched corrections are still in the set. The checks of other studies use constructed replies on two code releases, and make no claim about how common these failures are.
 
 \section{Conclusion}
 
-Our earlier scores looked informative and were not. Fixed strings could earn them, some keys were wrong, the questions were too easy and the grader was unchecked. After repair, the three models differ sharply in whether their confidence means anything. Testing the test is cheap compared with drawing conclusions from a faulty one.
+Our earlier scores looked informative and were not. Fixed strings could earn them, some keys were wrong, the questions were too easy and the grader was unchecked. After repair, results still depended heavily on the reply format, and one model's bets said little about which of its answers were wrong. Testing the test is cheap compared with drawing conclusions from a faulty one.
 
 \begin{thebibliography}{99}
 
@@ -184,6 +220,8 @@ Our earlier scores looked informative and were not. Fixed strings could earn the
 \bibitem{cohen1960} J.~Cohen. A coefficient of agreement for nominal scales. \emph{Educational and Psychological Measurement}, 20(1):37--46, 1960.
 
 \bibitem{flavell1979} J.~H. Flavell. Metacognition and cognitive monitoring: A new area of cognitive-developmental inquiry. \emph{American Psychologist}, 34(10):906--911, 1979.
+
+\bibitem{fu2025} T.~Fu, J.~Conde, G.~Mart\'inez, M.~Grandury, and P.~Reviriego. Multiple choice questions: Reasoning makes large language models (LLMs) more self-confident, especially when they are wrong. \emph{arXiv:2501.09775}, 2025.
 
 \bibitem{guo2017} C.~Guo, G.~Pleiss, Y.~Sun, and K.~Q. Weinberger. On calibration of modern neural networks. In \emph{ICML}, 2017.
 

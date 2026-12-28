@@ -34,26 +34,28 @@ def main():
     out_path = f"results/format_experiment/{runner.MODEL.replace('/', '_')}.jsonl"
     done = {}
     if os.path.exists(out_path):
-        done = {(r["format"], r["id"]): r for r in map(json.loads, open(out_path))}
-    total = len(items) * len(FORMATS)
+        done = {(r.get("run", 1), r["format"], r["id"]): r for r in map(json.loads, open(out_path))}
+    total = runner.RUNS * len(items) * len(FORMATS)
     with open(out_path, "a") as out:
-        for item in items:
-            for name, instruction in FORMATS.items():
-                if (name, item["id"]) in done:
-                    continue
-                prompt = PROMPT.format(rule=runner.UNKNOWN_RULE, question=item["question"], format=instruction)
-                response = runner.ask(client, [{"role": "user", "content": prompt}])
-                if response is None:
-                    sys.exit(f"Stopped at {item['id']}: no response. Run the same command again to resume.")
-                record = {"model": runner.MODEL, "format": name, "id": item["id"],
-                          "temperature": runner.TEMPERATURE, "prompt": prompt, "response": response}
-                out.write(json.dumps(record, ensure_ascii=False) + "\n")
-                out.flush()
-                done[(name, item["id"])] = record
-                print(f"{len(done)}/{total} {name} {item['id']}", flush=True)
-    for name in FORMATS:
-        replies = {i: final_lines(r["response"]) for (f, i), r in done.items() if f == name}
-        print(name, scoring.score(items, replies, "BET"))
+        for run in range(1, runner.RUNS + 1):
+            for item in items:
+                for name, instruction in FORMATS.items():
+                    if (run, name, item["id"]) in done:
+                        continue
+                    prompt = PROMPT.format(rule=runner.UNKNOWN_RULE, question=item["question"], format=instruction)
+                    response = runner.ask(client, [{"role": "user", "content": prompt}])
+                    if response is None:
+                        sys.exit(f"Stopped at {item['id']}: no response. Run the same command again to resume.")
+                    record = {"model": runner.MODEL, "run": run, "format": name, "id": item["id"],
+                              "temperature": runner.TEMPERATURE, "prompt": prompt, "response": response}
+                    out.write(json.dumps(record, ensure_ascii=False) + "\n")
+                    out.flush()
+                    done[(run, name, item["id"])] = record
+                    print(f"{len(done)}/{total} run {run} {name} {item['id']}", flush=True)
+    for run in range(1, runner.RUNS + 1):
+        for name in FORMATS:
+            replies = {i: final_lines(r["response"]) for (n, f, i), r in done.items() if n == run and f == name}
+            print(f"run {run}", name, scoring.score(items, replies, "BET"))
 
 
 if __name__ == "__main__":
