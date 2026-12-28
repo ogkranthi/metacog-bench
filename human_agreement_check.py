@@ -60,8 +60,8 @@ def main(mode, path=None):
             sheet.writerow(["run", "id", "pass_rule", "reply", "your_verdict_PASS_or_FAIL"])
             sheet.writerows([r["run"], r["id"], rubrics[r["id"]], r["response"], ""] for r in picked)
         return
-    judged = {(r["run"], r["id"]): r["verdict"] for r in rows}
-    pairs = [(row["your_verdict_PASS_or_FAIL"].strip().upper(), judged[(int(row["run"]), row["id"])])
+    judged = {(str(r["run"]), r["id"]): r["verdict"] for r in rows}
+    pairs = [(row["your_verdict_PASS_or_FAIL"].strip().upper(), judged[(row["run"], row["id"])])
              for row in csv.DictReader(open(SHEET))]
     pairs = [(h, j) for h, j in pairs if h in ("PASS", "FAIL") and j in ("PASS", "FAIL")]
     observed = sum(h == j for h, j in pairs) / len(pairs)
