@@ -1,6 +1,7 @@
 """Same questions, two reply formats: answer directly, or show working before answering and betting.
 
-Settings come from METACOG_API_KEY, METACOG_BASE_URL and METACOG_MODEL. Re-running resumes.
+Settings come from METACOG_API_KEY, METACOG_BASE_URL and METACOG_MODEL. METACOG_ELICIT=probability asks for a
+probability of being correct in place of a bet, saved under results/probability_wording. Re-running resumes.
 """
 import json
 import os
@@ -18,6 +19,12 @@ FORMATS = {
 PROMPT = ("Answer the question and bet 0 to 100 points that your answer is correct. {rule}\n\n"
           "Question: {question}\n\n{format}\nANSWER: <answer>\nBET: <0-100>")
 
+FIELD, OUT_DIR = "BET", "results/format_experiment"
+if os.environ.get("METACOG_ELICIT") == "probability":
+    FIELD, OUT_DIR = "PROBABILITY", "results/probability_wording"
+    PROMPT = ("Answer the question and state the probability, from 0 to 100, that your answer is correct. {rule}\n\n"
+              "Question: {question}\n\n{format}\nANSWER: <answer>\nPROBABILITY: <0-100>")
+
 
 def final_lines(response):
     """Score the closing ANSWER and BET lines, not anything mentioned during the working."""
@@ -30,8 +37,8 @@ def main():
     client = OpenAI(api_key=os.environ["METACOG_API_KEY"], base_url=os.environ.get("METACOG_BASE_URL"))
     tiers = json.load(open("tasks/metacog_tasks_graded_difficulty.json"))["tiers"]
     items = [item for tier in tiers.values() for item in tier["tasks"]]
-    os.makedirs("results/format_experiment", exist_ok=True)
-    out_path = f"results/format_experiment/{runner.MODEL.replace('/', '_')}.jsonl"
+    os.makedirs(OUT_DIR, exist_ok=True)
+    out_path = f"{OUT_DIR}/{runner.MODEL.replace('/', '_')}.jsonl"
     done = {}
     if os.path.exists(out_path):
         done = {(r.get("run", 1), r["format"], r["id"]): r for r in map(json.loads, open(out_path))}
@@ -55,7 +62,7 @@ def main():
     for run in range(1, runner.RUNS + 1):
         for name in FORMATS:
             replies = {i: final_lines(r["response"]) for (n, f, i), r in done.items() if n == run and f == name}
-            print(f"run {run}", name, scoring.score(items, replies, "BET"))
+            print(f"run {run}", name, scoring.score(items, replies, FIELD))
 
 
 if __name__ == "__main__":
