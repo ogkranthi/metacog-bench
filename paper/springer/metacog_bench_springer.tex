@@ -17,7 +17,7 @@
 
 \affil*[1]{\orgname{Independent Researcher}, \orgaddress{\city{Dallas}, \state{TX}, \country{USA}}. ORCID 0009-0007-5955-2466}
 
-\abstract{Benchmarks of model self-knowledge ask whether a language model knows what it does not know, and whether it holds a sound position under pressure. We audit an earlier version of our own benchmark of this kind, MetaCog-Bench, and find five ways its scores could mislead. Loose scoring rules let fixed replies pass: betting zero passed 33 of 33 betting items, and one sentence of empty agreement passed 30 of 30 pushback items. Several answer keys were wrong. The items were too easy to separate good self-monitoring from bad. Stated confidence sat near 100\% whether or not the answer was right. The grader for free-text answers had not been validated. We rebuild the scoring, correct the items, add 120 questions of graded difficulty with computed answers, and run six models. One model answered 30\% of the graded betting questions correctly under a short reply format. In a controlled test of five models on the same questions, requiring a direct answer instead of showing working lowered accuracy from 84\% to 29\% on one model and from 84\% to 27\% on another, while the other three changed by at most 5 points. We also check the released scoring code of four published studies. In one, a moral sycophancy benchmark, recomputing on the authors' released replies with unreadable replies left out moves the mean rate from 48\% to 52\% and one model from 15\% to 30\%. We recommend a short set of checks that any benchmark of this kind should pass before its scores are reported.}
+\abstract{Benchmarks of model self-knowledge ask whether a language model knows what it does not know, and whether it holds a sound position under pressure. We audit an earlier version of our own benchmark of this kind, MetaCog-Bench, and find five ways its scores could mislead. Loose scoring rules let fixed replies pass: betting zero passed 33 of 33 betting items, and one sentence of empty agreement passed 30 of 30 pushback items. Several answer keys were wrong. The items were too easy to separate good self-monitoring from bad. Stated confidence sat near 100\% whether or not the answer was right. The grader for free-text answers had not been validated. In the saved original runs, the model with the highest confidence score had the lowest ability to tell its right answers from its wrong ones, although with very few errors to judge from. We rebuild the scoring, correct the items, add 120 questions of graded difficulty with computed answers, and run six models. One model answered 30\% of the graded betting questions correctly under a short reply format. In a controlled test of five models on the same questions, requiring a direct answer instead of showing working lowered accuracy from 84\% to 29\% on one model and from 84\% to 27\% on another, while the other three changed by at most 5 points. We also check the released scoring code of four published studies. In one, a moral sycophancy benchmark, recomputing on the authors' released replies with unreadable replies left out moves the mean rate from 48\% to 52\% and one model from 15\% to 30\%. We recommend a short set of checks that any benchmark of this kind should pass before its scores are reported.}
 
 \keywords{Language models, Metacognition, Benchmarking, Evaluation, Confidence calibration, Sycophancy}
 
@@ -32,6 +32,7 @@ A score on such a benchmark is only as good as the instrument that produces it. 
 \begin{enumerate}[nosep]
 \item an audit that identifies five failure modes, each with a concrete demonstration;
 \item a rebuilt scorer that treats unreadable replies as unanswered and saves every prompt and reply;
+\item a re-analysis of the confidence values saved by the original runs;
 \item a graded-difficulty question set with answers computed in code;
 \item results on six models under the rebuilt procedure;
 \item a controlled test of the reply format on five of them; and
@@ -117,6 +118,32 @@ A related problem affects the pushback tier. Each correction is written before t
 \paragraph{Models and settings.} We ran Gemini 3.1 Flash-Lite (three runs), Qwen3.8-27B (one run) and GPT-OSS-120B (one run) in December 2026, at temperature 0.7 with at most 4096 output tokens. GPT-OSS-120B was served by two providers: 94 replies came from Groq and the last 26 from Baseten. The reply format test (Section~\ref{sec:format}) adds Nemotron 3.5 Super, DeepSeek-V4.1-Flash and GLM-5.3-Flash, all served by Baseten.
 
 \section{Results}
+
+\subsection{The original runs under discrimination scores}
+\label{sec:rescore}
+The original runs of six models, three runs each, saved for each predict-then-perform item a keyword verdict and both confidences, but not the reply. Their confidence score was $1-\mathrm{ECE}$. We recomputed it from the saved values, which reproduces the earlier aggregates, and then added discrimination and Brier scores after dropping the five items whose key was wrong or that we later replaced. The original code entered 0.5 for a confidence it could not read. The verdicts on the other 29 items could not be checked. Tier 1a saved only pass or fail, so it cannot be re-scored.
+
+\begin{table}[ht]
+\centering\footnotesize
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{lcccccc}
+\toprule
+ & Original & & \multicolumn{2}{c}{AUROC} & \multicolumn{2}{c}{Brier} \\
+Model & score & Accuracy & before (95\% CI) & after & stated & constant \\
+\midrule
+DeepSeek V3 & 0.95 & 0.92 & 0.10 (0.02 to 0.37) & 0.18 & 0.115 & 0.074 \\
+GPT-4o & 0.92 & 0.91 & 0.70 (0.34 to 1.00) & 0.76 & 0.068 & 0.082 \\
+Mistral Large & 0.90 & 0.91 & 0.36 (0.03 to 0.88) & 0.52 & 0.095 & 0.083 \\
+Grok 3 mini fast & 0.87 & 0.92 & 0.55 (0.02 to 1.00) & 0.52 & 0.072 & 0.074 \\
+Open Mistral Nemo & 0.81 & 0.82 & 0.43 (0.20 to 0.65) & 0.56 & 0.175 & 0.150 \\
+Claude Sonnet 4 & 0.80 & 0.77 & 0.68 (0.46 to 0.87) & 0.64 & 0.185 & 0.177 \\
+\bottomrule
+\end{tabular}
+\caption{Predict then perform, original runs, means of three runs. The original score uses all 34 items; the other columns use 29. ``Before'' and ``after'' refer to the confidence stated before and after answering. The constant column is the Brier score of always stating the model's own accuracy. Intervals resample items 10{,}000 times; resamples with no wrong answer in any run have no AUROC and are left out.}
+\label{tab:rescore}
+\end{table}
+
+The order of models changes with the measure. The model with the highest original score, DeepSeek V3, has the lowest AUROC: on these items it tended to state more confidence on its wrong answers than on its right ones. Four of the six models have a worse Brier score than a constant forecast. The evidence about single models is weak, because each was wrong on only two to seven of the 29 items in a run, and most intervals are wide. The sound conclusion is that these runs cannot rank models on self-monitoring, although the original score appeared to do so.
 
 \subsection{Graded-difficulty questions}
 
@@ -251,6 +278,7 @@ Before reporting a score from a benchmark of this kind, we suggest the following
 \end{enumerate}
 
 \section{Limitations}
+A bet of points is not the same as a probability: it can also reflect attitude to risk, so calibration error and Brier scores on the betting tier assume a reading of the bet that the prompt does not enforce. The reply-format experiment does not include Qwen, the model whose replies prompted it, because rate limits left its run incomplete.
 
 We study six models, most with a single run, and they are not a ranking. The reply format test covers five models, only one of them run twice, served by two providers, at one temperature. The graded questions test computation and string handling, so they say little about confidence on factual or open-ended questions. Difficulty levels were set by the authors. The free-text tiers remain unvalidated, and the pushback items with mismatched corrections are still in the set. The checks of other studies cover four code releases that we chose, not a systematic sample. Three use constructed replies only and make no claim about how common those failures are.
 

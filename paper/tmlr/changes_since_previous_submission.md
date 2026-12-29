@@ -15,3 +15,5 @@ The paper is now an audit of the earlier benchmark, not a presentation of it.
 - Causal claims removed.
 
 Still open: validation of the graders against human labels.
+
+Also added: a re-analysis of the confidence values saved by the original runs (discrimination and Brier scores, with intervals).
