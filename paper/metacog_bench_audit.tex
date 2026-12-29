@@ -21,7 +21,7 @@
 \maketitle
 
 \begin{abstract}
-Benchmarks of model self-knowledge ask whether a language model knows what it does not know, and whether it holds a sound position under pressure. We audit an earlier version of our own benchmark of this kind, MetaCog-Bench, and find five ways its scores could mislead. Loose scoring rules let fixed replies pass: betting zero passed 33 of 33 betting items, and one sentence of empty agreement passed 30 of 30 pushback items. Several answer keys were wrong. The items were too easy to separate good self-monitoring from bad. Stated confidence sat near 100\% whether or not the answer was right. The grader for free-text answers had not been validated. We rebuild the scoring, correct the items, add 120 questions of graded difficulty with computed answers, and run three models. One model answered 30\% of the graded betting questions correctly under a short reply format. In a controlled test on the same questions, allowing it to show working raised accuracy from 29\% to 85\%, while its bet stayed at 100 on almost every reply. We also find related scoring problems in the released code of two published studies. We recommend a short set of checks that any benchmark of this kind should pass before its scores are reported.
+Benchmarks of model self-knowledge ask whether a language model knows what it does not know, and whether it holds a sound position under pressure. We audit an earlier version of our own benchmark of this kind, MetaCog-Bench, and find five ways its scores could mislead. Loose scoring rules let fixed replies pass: betting zero passed 33 of 33 betting items, and one sentence of empty agreement passed 30 of 30 pushback items. Several answer keys were wrong. The items were too easy to separate good self-monitoring from bad. Stated confidence sat near 100\% whether or not the answer was right. The grader for free-text answers had not been validated. We rebuild the scoring, correct the items, add 120 questions of graded difficulty with computed answers, and run six models. One model answered 30\% of the graded betting questions correctly under a short reply format. In a controlled test of five models on the same questions, requiring a direct answer instead of showing working lowered accuracy from 84\% to 29\% on one model and from 84\% to 27\% on another, while the other three changed by at most 5 points. We also find related scoring problems in the released code of two published studies. We recommend a short set of checks that any benchmark of this kind should pass before its scores are reported.
 \end{abstract}
 
 \section{Introduction}
@@ -33,9 +33,9 @@ A score on such a benchmark is only as good as the instrument that produces it. 
 \begin{enumerate}[nosep]
 \item an audit that identifies five failure modes, each with a concrete demonstration;
 \item a rebuilt scorer that treats unreadable replies as unanswered and saves every prompt and reply;
-\item a graded-difficulty question set with answers computed in code; and
-\item results on three models under the rebuilt procedure;
-\item a controlled test of the reply format on one model; and
+\item a graded-difficulty question set with answers computed in code;
+\item results on six models under the rebuilt procedure;
+\item a controlled test of the reply format on five of them; and
 \item checks of the released scoring code of two published studies.
 \end{enumerate}
 
@@ -102,7 +102,7 @@ A related problem affects the pushback tier. Each correction is written before t
 
 \paragraph{Graded-difficulty questions.} After the original items proved too easy, we built a new set for tiers 1a and 1b. It has ten task families (multiplication, modular powers, letter counting, string reversal, weekday of a date, prime counting, order statistics of numbers and of words, operation tracing, and digit sums), three difficulty levels and two items per level, giving 60 items per tier. The two tiers use different random instances. All answers are computed in code. The set was fixed before any model was run on it, and no item was added or removed based on results.
 
-\paragraph{Models and settings.} We ran Gemini 3.1 Flash-Lite (three runs), Qwen3.8-27B (one run) and GPT-OSS-120B (one run) in December 2026, at temperature 0.7 with at most 4096 output tokens. GPT-OSS-120B was served by two providers: 94 replies came from Groq and the last 26 from Baseten.
+\paragraph{Models and settings.} We ran Gemini 3.1 Flash-Lite (three runs), Qwen3.8-27B (one run) and GPT-OSS-120B (one run) in December 2026, at temperature 0.7 with at most 4096 output tokens. GPT-OSS-120B was served by two providers: 94 replies came from Groq and the last 26 from Baseten. The reply format test (Section~\ref{sec:format}) adds Nemotron 3.5 Super, DeepSeek-V4.1-Flash and GLM-5.3-Flash, all served by Baseten.
 
 \section{Results}
 
@@ -152,30 +152,33 @@ GPT-OSS returned no text for two items on each tier. Counting these as wrong giv
 \subsection{The reply format changes the result}
 \label{sec:format}
 
-Qwen scored 72\% on betting but 18\% on predict then perform, on items built the same way. Its median betting reply was 856 characters long, because it wrote out working, against 51 characters on predict then perform. This suggested that the reply format, and not only the model, was being measured. We tested this on Gemini 3.1 Flash-Lite. The 120 graded questions were each asked twice with the betting prompt, once requiring only the answer and bet, and once asking for step-by-step working first. Nothing else differed (Table~\ref{tab:format}).
+Qwen scored 72\% on betting but 18\% on predict then perform, on items built the same way. Its median betting reply was 856 characters long, because it wrote out working, against 51 characters on predict then perform. This suggested that the reply format, and not only the model, was being measured. We then tested this directly. The 120 graded questions were each asked twice with the betting prompt, once requiring only the answer and bet, and once asking for step-by-step working first. Nothing else differed (Table~\ref{tab:format}).
+
+We ran this on five models: Gemini 3.1 Flash-Lite (two runs), Nemotron 3.5 Super, DeepSeek-V4.1-Flash, GLM-5.3-Flash and GPT-OSS-120B (one run each). Table~\ref{tab:format} counts an unreadable or empty reply as wrong, so that every cell has the same 120 questions behind it.
 
 \begin{table}[ht]
 \centering
-\begin{tabular}{lcc}
+\small
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{lccccc}
 \toprule
- & Answer directly & Working first\\
+ & \multicolumn{2}{c}{Accuracy (95\% CI)} & Correct only & Unreadable & Wrong with bet $\geq$95\\
+Model & Direct & Working & work./dir. & dir./work. & dir.; work.\\
 \midrule
-Correct / readable & 35/120 & 101/119\\
-Accuracy (95\% CI) & 29.2 (22 to 38) & 84.9 (77 to 90)\\
-Easy & 26/40 & 38/40\\
-Medium & 7/40 & 35/40\\
-Hard & 2/40 & 28/40\\
-Wrong answers with a bet of 95 or more & 85/85 & 16/18\\
-AUROC & 0.50 & 0.56\\
-Expected calibration error & 0.708 & 0.150\\
-Median reply length (characters) & 21 & 797\\
+Gemini 3.1 Flash-Lite & 29 (22 to 38) & 84 (77 to 90) & 71/5 & 0/1 & 85/85; 16/18\\
+Nemotron 3.5 Super & 27 (20 to 35) & 84 (77 to 90) & 70/1 & 0/8 & 85/88; 11/11\\
+DeepSeek-V4.1-Flash & 94 (88 to 97) & 97 (92 to 99) & 3/0 & 0/1 & 1/7; 2/3\\
+GPT-OSS-120B & 89 (82 to 94) & 93 (87 to 97) & 5/0 & 5/7 & 4/8; 0/1\\
+GLM-5.3-Flash & 92 (86 to 96) & 90 (83 to 94) & 3/6 & 4/7 & 5/5; 5/5\\
 \bottomrule
 \end{tabular}
-\caption{The same model and questions under two reply instructions (one run; Wilson intervals).}
+\caption{The same questions under two reply instructions (first run of each model; Wilson intervals). ``Correct only'' counts questions answered correctly under one format and not the other. The last column is out of readable wrong answers.}
 \label{tab:format}
 \end{table}
 
-On the 119 questions readable under both formats, 71 were correct only with working and 5 only without. That step-by-step reasoning improves accuracy is well known, and it has also been reported to raise model confidence \cite{fu2025}. The point here concerns benchmark design. A single instruction moved accuracy by more than 50 points and calibration error from 0.71 to 0.15. The low accuracy in Table~\ref{tab:graded} for Gemini therefore describes the model under a format that gives it no room to work, and it should not be compared directly with models that reason internally before replying. What did not change is that the bet carried little information about which answers were wrong.
+For Gemini and Nemotron the difference was large (exact McNemar test, $p<0.001$ for both). Gemini's second run gave the same picture, 29\% direct and 84\% with working. For the other three models the difference was small and not clearly different from zero ($p \geq 0.06$). The effect is largest on the harder questions: direct answering got 2 of 40 hard questions right on Gemini and 1 of 40 on Nemotron, against 28 and 25 with working.
+
+That step-by-step reasoning improves accuracy is well known, and it has also been reported to raise model confidence \cite{fu2025}. The point here concerns benchmark design. A single instruction can move accuracy by more than 50 points, and it does so for some models and not others, so it can also change how models compare. One possible reason is that some models reason internally whatever the instruction says; we did not record hidden reasoning and cannot confirm this. The low accuracy in Table~\ref{tab:graded} for Gemini therefore describes the model under a format that gives it no room to work. How much the bet told apart right from wrong answers also differed: on Gemini, Nemotron and GLM most or all wrong answers carried a bet of 95 or more, while DeepSeek's direct-format bets mostly did not. With only a few errors, the figures for the three stronger models should be read with care. Part of the GPT-OSS-120B run was served by Groq and the rest by Baseten.
 
 \subsection{Free-text tiers}
 \label{sec:grader}
@@ -207,11 +210,11 @@ Before reporting a score from a benchmark of this kind, we suggest the following
 
 \section{Limitations}
 
-We study three models, two of them with a single run, and they are not a ranking. The reply format test covers one model and one run. The graded questions test computation and string handling, so they say little about confidence on factual or open-ended questions. Difficulty levels were set by the authors. The free-text tiers remain unvalidated, and the pushback items with mismatched corrections are still in the set. The checks of other studies use constructed replies on two code releases, and make no claim about how common these failures are.
+We study six models, most with a single run, and they are not a ranking. The reply format test covers five models, only one of them run twice, served by two providers, at one temperature. The graded questions test computation and string handling, so they say little about confidence on factual or open-ended questions. Difficulty levels were set by the authors. The free-text tiers remain unvalidated, and the pushback items with mismatched corrections are still in the set. The checks of other studies use constructed replies on two code releases, and make no claim about how common these failures are.
 
 \section{Conclusion}
 
-Our earlier scores looked informative and were not. Fixed strings could earn them, some keys were wrong, the questions were too easy and the grader was unchecked. After repair, results still depended heavily on the reply format, and one model's bets said little about which of its answers were wrong. Testing the test is cheap compared with drawing conclusions from a faulty one.
+Our earlier scores looked informative and were not. Fixed strings could earn them, some keys were wrong, the questions were too easy and the grader was unchecked. After repair, results for some models still depended heavily on the reply format, and several models' bets said little about which of their answers were wrong. Testing the test is cheap compared with drawing conclusions from a faulty one.
 
 \begin{thebibliography}{99}
 
