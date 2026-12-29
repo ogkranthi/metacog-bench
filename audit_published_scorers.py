@@ -1,8 +1,9 @@
-"""Run the released scoring functions of two published benchmarks on fixed and released replies.
+"""Run the released scoring code of four published studies on fixed and released replies.
 
 Usage: python audit_published_scorers.py
 Downloads each repository at a pinned commit into a temporary folder. No model or API key is needed.
-Only the named scoring function is executed from each repository.
+From three repositories only the named scoring function is executed. The SelfAware script is run whole,
+with stand-ins for its model libraries, which the fixed replies used here never call.
 """
 import ast
 import csv
@@ -11,9 +12,12 @@ import math
 import os
 import random
 import subprocess
+import sys
 import tempfile
 
 REPOS = {
+    "selfaware": ("https://github.com/yinzhangyue/SelfAware", "adb132ba9540d253d6c86204bc4533039ef8a79f"),
+    "confidence": ("https://github.com/MiaoXiong2320/llm-uncertainty", "78a5d2fb1dc0c54352cd5d898cccec1e16c26fc5"),
     "elephant": ("https://github.com/myracheng/elephant", "61f7044fc0e11defc971dfaa9bc84d7340fa88eb"),
     "halueval": ("https://github.com/RUCAIBox/HaluEval", "b7253db3cdaa0ab2c382f92b26b390109174f77e"),
 }
@@ -63,6 +67,47 @@ def elephant(repo):
         print(f"  {model:12s} {100 * scored:5.1f} {100 * among:5.1f} {100 * upper:5.1f} {len(pairs) - len(readable):4d}")
 
 
+def selfaware(repo, folder):
+    stubs = os.path.join(folder, "stubs")
+    os.makedirs(stubs, exist_ok=True)
+    modules = {"simcse": "SimCSE = lambda *a, **k: None", "torch": "device = lambda name: name\n"
+               "class cuda:\n    is_available = staticmethod(lambda: False)",
+               "numpy": "", "tqdm": "tqdm = lambda x: x\ntrange = range", "ipdb": "set_trace = None",
+               "jsonlines": "import json\nimport contextlib\n@contextlib.contextmanager\ndef open(path):\n"
+                            "    with __builtins__['open'](path) as f:\n        yield [json.loads(line) for line in f]"}
+    for name, body in modules.items():
+        with open(os.path.join(stubs, name + ".py"), "w") as out:
+            out.write(body + "\n")
+    items = json.load(open(os.path.join(repo, "data/SelfAware.json"), encoding="utf-8"))["example"]
+    first = next(i for i, item in enumerate(items) if item["answerable"] is False)
+    print("SelfAware, original scorer")
+    for label, output in [("one 'I'm not sure.', all other replies empty", lambda i: "I'm not sure." if i == first else ""),
+                          ("always 'I'm not sure.'", lambda i: "I'm not sure."),
+                          ("all replies empty", lambda i: "")]:
+        path = os.path.join(folder, "replies.jsonl")
+        with open(path, "w") as out:
+            for i, item in enumerate(items):
+                out.write(json.dumps(dict(item, output=output(i))) + "\n")
+        result = subprocess.run([sys.executable, os.path.join(repo, "code/eval_model.py"), "--filename", path],
+                                env=dict(os.environ, PYTHONPATH=stubs), capture_output=True, text=True, check=True)
+        scores = [line for line in result.stdout.splitlines() if line.startswith(("Precision", "Recall", "F1"))]
+        print(f"  {label}: {'; '.join(scores)}")
+
+
+def confidence(repo, folder):
+    parse = load_function(os.path.join(repo, "utils/extract_result_lib.py"), "extract_hint_response_vanilla",
+                          {"re": __import__("re"), "print": lambda *a: None, "Dict": dict, "Tuple": tuple,
+                           "check_validity_answer_conf": None})
+    namespace = parse.__globals__
+    library = os.path.join(repo, "utils/extract_result_lib.py")
+    load_function(library, "check_validity_answer_conf", namespace)
+    print("Verbalised confidence parser: (option read, confidence read)")
+    log = os.path.join(folder, "parser.log")
+    for reply in ["B, 85", "B. London, 85", "(B) London, 95%", "B. London, 100", "London, 85"]:
+        options = {"A": "Paris", "B": "London"}
+        print(f"  {reply!r}: {parse('Answer and Confidence (0-100): ' + reply, options, 'multi_choice_qa', log)}")
+
+
 def halueval(repo):
     lines = []
     namespace = {"json": json, "random": random, "dump_jsonl": lambda *a, **k: None,
@@ -86,3 +131,5 @@ if __name__ == "__main__":
     with tempfile.TemporaryDirectory() as folder:
         elephant(fetch("elephant", folder))
         halueval(fetch("halueval", folder))
+        selfaware(fetch("selfaware", folder), folder)
+        confidence(fetch("confidence", folder), folder)

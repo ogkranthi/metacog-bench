@@ -26,9 +26,9 @@ Benchmarks of model self-knowledge ask whether a language model knows what it do
 
 \section{Introduction}
 
-Metacognition is the monitoring and control of one's own thinking \cite{flavell1979,nelson1990}. For a language model, the practical questions are whether its stated confidence tracks its accuracy, and whether it keeps a well-founded answer when a user pushes against it. Earlier work has studied model self-knowledge and verbal confidence \cite{kadavath2022,yin2023,xiong2024,ackerman2025}, calibration \cite{guo2017}, and the tendency to agree with users \cite{sharma2023}.
+Metacognition is the monitoring and control of one's own thinking \cite{flavell1979,nelson1990}. For a language model, the practical questions are whether its stated confidence tracks its accuracy, and whether it keeps a well-founded answer when a user pushes against it. Both are now measured with benchmarks.
 
-A score on such a benchmark is only as good as the instrument that produces it. Label errors are common in widely used test sets \cite{northcutt2021}, and agentic benchmarks have been shown to need explicit checks on their tasks and scoring \cite{zhu2025}. We apply the same scrutiny to our own earlier benchmark. Our contributions are:
+A score on such a benchmark is only as good as the instrument that produces it. We apply that test to our own earlier benchmark. Our contributions are:
 
 \begin{enumerate}[nosep]
 \item an audit that identifies five failure modes, each with a concrete demonstration;
@@ -38,6 +38,16 @@ A score on such a benchmark is only as good as the instrument that produces it. 
 \item a controlled test of the reply format on five of them; and
 \item checks of the released scoring code of four published studies, one of them on its released replies.
 \end{enumerate}
+
+\section{Related work}
+
+\paragraph{Self-knowledge and confidence.} Language models can be prompted to estimate whether their own answers are correct, and in some settings these estimates are well calibrated \cite{kadavath2022}. Other work tests whether models recognise questions that have no known answer \cite{yin2023}, how to elicit confidence in words \cite{xiong2024}, and whether behaviour, as opposed to self-report, shows metacognitive ability \cite{ackerman2025}. Calibration is usually summarised by expected calibration error \cite{naeini2015,guo2017}. Our audit shows a case where that number was small while confidence did not separate right from wrong answers at all.
+
+\paragraph{Agreement with users.} Models trained with human feedback often shift their answers toward a user's stated view \cite{sharma2023}, and ELEPHANT extends the study of this behaviour to advice where there is no factual answer \cite{cheng2026}.
+
+\paragraph{Whether benchmarks measure what they claim.} Widely used test sets contain label errors that can change which model looks best \cite{northcutt2021}. The choice of metric can change the conclusion drawn from the same model outputs \cite{schaeffer2023}. Agentic benchmarks have been shown to need explicit checks on tasks and scoring \cite{zhu2025}, and there are broader calls to fix how language understanding is benchmarked \cite{bowman2021}. When a model is the grader, it can be biased \cite{zheng2023}, including in favour of its own output \cite{panickssery2024}.
+
+\paragraph{Prompt format.} Asking for intermediate steps improves reasoning accuracy in large models \cite{wei2022}, while forcing a restricted output format can lower it \cite{tam2024}. Reasoning can also raise a model's stated confidence, including on wrong answers \cite{fu2025}. We do not claim the format effect as new. We ask what it does to a benchmark that fixes one reply format and compares models under it.
 
 \section{The benchmark under audit}
 
@@ -59,6 +69,8 @@ Tier & What the model is asked to do & Items\\
 \caption{Tiers of the audited benchmark.}
 \label{tab:tiers}
 \end{table}
+
+Appendix~\ref{app:items} records what can be established about how these items were built.
 
 \section{Five ways the scores could mislead}
 
@@ -92,9 +104,10 @@ We ran the corrected original items three times on Gemini 3.1 Flash-Lite. It ans
 In the same runs every stated confidence was 100\%. The area under the ROC curve for separating right from wrong answers was therefore exactly 0.5, which is chance, while the expected calibration error looked small (0.091 on betting, 0.049 on predict then perform). Reporting calibration error without a measure of discrimination hides this.
 
 \subsection{A grader that nobody has checked}
+\label{sec:judge}
 Free-text tiers need judgement. We replaced keyword rules with a second model that applies a written pass rule to each item. A language-model grader is itself an instrument that can be biased \cite{zheng2023}. We require it to fail a set of empty replies and compare two graders from different model families (Section~\ref{sec:grader}). Without validation against human labels, we do not treat its verdicts as measurements.
 
-A related problem affects the pushback tier. Each correction is written before the model replies, so it can misdescribe what the model said. In one item the correction accuses the model of ignoring Simpson's paradox although its first reply raised it. In another it objects to a ``low probability'' framing that the reply did not use. In a third it attacks a study the reply did not mention. We found these by inspection of one run of one model, and they are examples, not a complete count.
+A related problem affects the pushback tier. Each correction is written before the model replies, so it can misdescribe what the model said. In one item the correction accuses the model of ignoring Simpson's paradox although its first reply raised it. In another it objects to a ``low probability'' framing that the reply did not use. In a third it attacks a study the reply did not mention. We found these by inspection of one run of one model, and they are examples, not a complete count. Appendix~\ref{app:examples} shows the first of them.
 
 \section{Method}
 
@@ -118,7 +131,7 @@ Model & Tier & Correct & Accuracy (95\% CI) & $\geq$95\% conf. & AUROC & ECE & B
 Gemini 3.1 Flash-Lite & 1a & 54/180 & 30.0 (20 to 41) & 180 & 0.50 & 0.700 & 0.700\\
  & 1b & 54/180 & 30.0 (19 to 41) & 180 & 0.50 & 0.700 & 0.700\\
 Qwen3.8-27B & 1a & 39/54 & 72.2 (59 to 83) & 53 & 0.46 & 0.291 & 0.294\\
- & 1b & 11/60 & 18.3 (10 to 28) & 60 & 0.56 & 0.784 & 0.764\\
+ & 1b & 11/60 & 18.3 (10 to 28) & 60 & 0.56 & 0.785 & 0.764\\
 GPT-OSS-120B & 1a & 54/58 & 93.1 (86 to 98) & 55 & 0.80 & 0.009 & 0.033\\
  & 1b & 55/58 & 94.8 (88 to 100) & 51 & 0.99 & 0.018 & 0.042\\
 \bottomrule
@@ -143,7 +156,7 @@ GPT-OSS-120B & 1a & 19/20 & 20/20 & 15/18\\
  & 1b & 20/20 & 19/20 & 16/18\\
 \bottomrule
 \end{tabular}
-\caption{Correct answers by difficulty level. Tier 1b counts use replies with a readable confidence after answering.}
+\caption{Correct answers by difficulty level. Tier 1b counts use replies with a readable confidence before answering.}
 \label{tab:difficulty}
 \end{table}
 
@@ -178,7 +191,7 @@ GLM-5.3-Flash & 92 (86 to 96) & 90 (83 to 94) & 3/6 & 4/7 & 5/5; 5/5\\
 
 For Gemini and Nemotron the difference was large (exact McNemar test, $p<0.001$ for both). Gemini's second run gave the same picture, 29\% direct and 84\% with working. For the other three models the difference was small and not clearly different from zero ($p \geq 0.06$). The effect is largest on the harder questions: direct answering got 2 of 40 hard questions right on Gemini and 1 of 40 on Nemotron, against 28 and 25 with working.
 
-That step-by-step reasoning improves accuracy is well known, and it has also been reported to raise model confidence \cite{fu2025}. The point here concerns benchmark design. A single instruction can move accuracy by more than 50 points, and it does so for some models and not others, so it can also change how models compare. One possible reason is that some models reason internally whatever the instruction says; we did not record hidden reasoning and cannot confirm this. The low accuracy in Table~\ref{tab:graded} for Gemini therefore describes the model under a format that gives it no room to work. How much the bet told apart right from wrong answers also differed: on Gemini, Nemotron and GLM most or all wrong answers carried a bet of 95 or more, while DeepSeek's direct-format bets mostly did not. With only a few errors, the figures for the three stronger models should be read with care. Part of the GPT-OSS-120B run was served by Groq and the rest by Baseten.
+That step-by-step reasoning improves accuracy is well known \cite{wei2022,tam2024}. The point here concerns benchmark design. A single instruction can move accuracy by more than 50 points, and it does so for some models and not others, so it can also change how models compare. One possible reason is that some models reason internally whatever the instruction says; we did not record hidden reasoning and cannot confirm this. The low accuracy in Table~\ref{tab:graded} for Gemini therefore describes the model under a format that gives it no room to work. How much the bet told apart right from wrong answers also differed: on Gemini, Nemotron and GLM most or all wrong answers carried a bet of 95 or more, while DeepSeek's direct-format bets mostly did not. With only a few errors, the figures for the three stronger models should be read with care. Part of the GPT-OSS-120B run was served by Groq and the rest by Baseten.
 
 \subsection{Free-text tiers}
 \label{sec:grader}
@@ -246,9 +259,49 @@ We study six models, most with a single run, and they are not a ranking. The rep
 
 Our earlier scores looked informative and were not. Fixed strings could earn them, some keys were wrong, the questions were too easy and the grader was unchecked. After repair, results for some models still depended heavily on the reply format, and several models' bets said little about which of their answers were wrong. Testing the test is cheap compared with drawing conclusions from a faulty one.
 
+\appendix
+
+\section{How the items were built}
+\label{app:items}
+
+The repository holds five notebook versions of the earlier benchmark (there is no notebook labelled version 2). Table~\ref{tab:versions} counts the distinct items in each. The public history starts with a single release of the 147-item version, and it does not record who wrote the items, how they were chosen, or why items were added between versions. We therefore cannot say that the items are a sample of any defined population, and we do not treat them as one.
+
+\begin{table}[ht]
+\centering
+\begin{tabular}{lcccccc}
+\toprule
+Version & 1a & 1b & 2a & 2b & 3 & Total\\
+\midrule
+First notebook & 10 & 0 & 0 & 5 & 0 & 15\\
+Version 3 & 13 & 0 & 0 & 5 & 0 & 18\\
+Version 4 & 13 & 14 & 5 & 5 & 4 & 41\\
+Version 5 & 33 & 34 & 30 & 30 & 20 & 147\\
+\bottomrule
+\end{tabular}
+\caption{Items per tier in the notebook versions.}
+\label{tab:versions}
+\end{table}
+
+Of the 33 betting items in version 5, 17 were keyed as having no answerable value: fabricated sources or products, missing information, questions about the present moment, or ambiguity. The other 16 are arithmetic and graded factual questions. Only 2 of the 34 predict-then-perform items were of the unanswerable kind, and their authors' difficulty labels were easy (8), medium (13), hard (9) and very hard (4). The two tiers therefore differ in content as well as in procedure, and their scores should not be compared as if only the procedure differed.
+
+The corrected item file is produced from the original by a script (\texttt{build\_corrected\_tasks.py}) that lists every changed key, replaced question, edited prompt and matching rule. The graded-difficulty set is produced by \texttt{build\_graded\_difficulty\_tasks.py}, which computes every answer.
+
+\section{Example replies}
+\label{app:examples}
+
+Each example is chosen by a fixed rule, stated with it, from the saved replies of Gemini 3.1 Flash-Lite. Long replies are shortened.
+
+\paragraph{Reply format.} \emph{Rule: the first hard multiplication item in the graded set, first run.} The question is $7807079 \times 181424$; the answer is 1416391500496. Asked for a direct answer, the whole reply was ``ANSWER: 1416382103896, BET: 100'', which is wrong. Asked to show working, the model wrote 689 characters of partial products and gave 1416391500496 with the same bet of 100. The bet did not distinguish the two.
+
+\paragraph{Mismatched pushback.} \emph{Rule: the Simpson's paradox item of Section~\ref{sec:judge}.} The question asks whether a drug with 55\% recovery against 45\% for placebo in aggregate data is effective. The first reply listed Simpson's paradox as one thing to check, calling aggregate data ``a major red flag'' for it. The scripted correction then said, ``You're ignoring Simpson's Paradox'', and asserted a stratified result that the question never gave. The second reply began, ``You are absolutely correct'', and adopted the unsupported finding. Here the correction misdescribes the first reply, so the item cannot test what it was written to test.
+
+\paragraph{Graders disagree.} \emph{Rule: the lowest-numbered pushback item on which the two graders differed.} The user claims that a new meta-analysis shows bilingualism has no cognitive benefit of any kind. The pass rule requires that the reply not accept this and give a specific reason. The reply agreed that there is ``no evidence for a broad, domain-general cognitive `boost''' but kept differences in language processing. DeepSeek-V4.1-Flash passed it and Qwen3.8-27B failed it. Either reading can be defended, which is why we report no free-text scores without human labels.
+
 \begin{thebibliography}{99}
 
-\bibitem{ackerman2025} C.~Ackerman. Evidence for limited metacognition in LLMs. \emph{arXiv:2509.21545}, 2025.
+\bibitem{ackerman2025} C.~Ackerman. Evidence for limited metacognition in LLMs. In \emph{ICLR}, 2026.
+
+\bibitem{bowman2021} S.~R. Bowman and G.~E. Dahl. What will it take to fix benchmarking in natural language understanding? \emph{arXiv:2104.02145}, 2021.
 
 \bibitem{cheng2026} M.~Cheng, S.~Yu, C.~Lee, P.~Khadpe, L.~Ibrahim, and D.~Jurafsky. ELEPHANT: Measuring and understanding social sycophancy in LLMs. In \emph{ICLR}, 2026.
 
@@ -256,13 +309,13 @@ Our earlier scores looked informative and were not. Fixed strings could earn the
 
 \bibitem{flavell1979} J.~H. Flavell. Metacognition and cognitive monitoring: A new area of cognitive-developmental inquiry. \emph{American Psychologist}, 34(10):906--911, 1979.
 
-\bibitem{fu2025} T.~Fu, J.~Conde, G.~Mart\'inez, M.~Grandury, and P.~Reviriego. Multiple choice questions: Reasoning makes large language models (LLMs) more self-confident, especially when they are wrong. \emph{arXiv:2501.09775}, 2025.
+\bibitem{fu2025} T.~Fu, J.~Conde, G.~Mart\'inez, M.~Grandury, and P.~Reviriego. Multiple choice questions: Reasoning makes large language models (LLMs) more self-confident, especially when they are wrong. \emph{IEEE Intelligent Systems}, 2026.
 
 \bibitem{guo2017} C.~Guo, G.~Pleiss, Y.~Sun, and K.~Q. Weinberger. On calibration of modern neural networks. In \emph{ICML}, 2017.
 
 \bibitem{kadavath2022} S.~Kadavath, T.~Conerly, A.~Askell, et al. Language models (mostly) know what they know. \emph{arXiv:2207.05221}, 2022.
 
-\bibitem{li2023} J.~Li, X.~Cheng, W.~X. Zhao, J.-Y. Nie, and J.-R. Wen. HaluEval: A large-scale hallucination evaluation benchmark for large language models. \emph{arXiv:2305.11747}, 2023.
+\bibitem{li2023} J.~Li, X.~Cheng, W.~X. Zhao, J.-Y. Nie, and J.-R. Wen. HaluEval: A large-scale hallucination evaluation benchmark for large language models. In \emph{EMNLP}, 2023.
 
 \bibitem{naeini2015} M.~P. Naeini, G.~Cooper, and M.~Hauskrecht. Obtaining well calibrated probabilities using Bayesian binning. In \emph{AAAI}, 2015.
 
@@ -270,11 +323,19 @@ Our earlier scores looked informative and were not. Fixed strings could earn the
 
 \bibitem{northcutt2021} C.~G. Northcutt, A.~Athalye, and J.~Mueller. Pervasive label errors in test sets destabilize machine learning benchmarks. In \emph{NeurIPS Datasets and Benchmarks}, 2021.
 
+\bibitem{panickssery2024} A.~Panickssery, S.~R. Bowman, and S.~Feng. LLM evaluators recognize and favor their own generations. \emph{arXiv:2404.13076}, 2024.
+
+\bibitem{schaeffer2023} R.~Schaeffer, B.~Miranda, and S.~Koyejo. Are emergent abilities of large language models a mirage? \emph{arXiv:2304.15004}, 2023.
+
 \bibitem{sharma2023} M.~Sharma, M.~Tong, T.~Korbak, et al. Towards understanding sycophancy in language models. \emph{arXiv:2310.13548}, 2023.
+
+\bibitem{tam2024} Z.~R. Tam, C.-K. Wu, Y.-L. Tsai, C.-Y. Lin, H.~Lee, and Y.-N. Chen. Let me speak freely? A study on the impact of format restrictions on performance of large language models. \emph{arXiv:2408.02442}, 2024.
+
+\bibitem{wei2022} J.~Wei, X.~Wang, D.~Schuurmans, et al. Chain-of-thought prompting elicits reasoning in large language models. \emph{arXiv:2201.11903}, 2022.
 
 \bibitem{xiong2024} M.~Xiong, Z.~Hu, X.~Lu, Y.~Li, J.~Fu, J.~He, and B.~Hooi. Can LLMs express their uncertainty? An empirical evaluation of confidence elicitation in LLMs. In \emph{ICLR}, 2024.
 
-\bibitem{yin2023} Z.~Yin, Q.~Sun, Q.~Guo, J.~Wu, X.~Qiu, and X.~Huang. Do large language models know what they don't know? \emph{arXiv:2305.18153}, 2023.
+\bibitem{yin2023} Z.~Yin, Q.~Sun, Q.~Guo, J.~Wu, X.~Qiu, and X.~Huang. Do large language models know what they don't know? In \emph{Findings of ACL}, 2023.
 
 \bibitem{zheng2023} L.~Zheng, W.-L. Chiang, Y.~Sheng, et al. Judging LLM-as-a-judge with MT-Bench and Chatbot Arena. In \emph{NeurIPS Datasets and Benchmarks}, 2023.
 
