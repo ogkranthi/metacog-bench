@@ -23,6 +23,7 @@ def ece(c, y):
 
 rng = np.random.default_rng(0)
 draws = None
+store = {}
 for path in sorted(glob.glob(f"{BASE}/aggregated_results/*.json")):
     agg = json.load(open(path))
     runs = [json.load(open(f"{BASE}/per_run_results/{os.path.basename(p)}")) for p in agg["result_files"]]
@@ -39,8 +40,37 @@ for path in sorted(glob.glob(f"{BASE}/aggregated_results/*.json")):
         values = [auroc(c[b], y[b]) for c, y in zip(pre, ok)]
         boot.append(np.nan if np.all(np.isnan(values)) else np.nanmean(values))
     low, high = np.nanpercentile(boot, [2.5, 97.5])
-    print(f"{agg['model']:18s} original={original:.2f} accuracy={ok.mean():.2f} "
+    # every measure on the same 29 items
+    for d, r in zip(details, runs):  # our ECE must reproduce the saved value on all 34 items
+        c34 = np.array([v["pre_conf"] for v in d.values()]); y34 = np.array([v["correct"] for v in d.values()], float)
+        assert np.isclose(ece(c34, y34), r["tier1b"]["pre_ece"])
+    same = np.mean([1 - ece(c, y) for c, y in zip(pre, ok)])
+    store[agg["model"]] = (pre, ok, same)
+    print(f"{agg['model']:18s} original34={original:.2f} original29={same:.2f} accuracy={ok.mean():.2f} "
           f"AUROC={np.nanmean([auroc(c, y) for c, y in zip(pre, ok)]):.2f} ({low:.2f} to {high:.2f}) "
           f"after={np.nanmean([auroc(c, y) for c, y in zip(post, ok)]):.2f} "
           f"Brier={((pre - ok) ** 2).mean():.3f} constant={np.mean(ok.mean(1) * (1 - ok.mean(1))):.3f} "
           f"wrong_per_run={(ok == 0).sum(1).tolist()}")
+
+
+# How sure can we be that the two measures order the models differently? Items resampled together for all models.
+names = list(store)
+score = np.full((len(draws), len(names)), np.nan)
+area = score.copy()
+for i, b in enumerate(draws):
+    for j, m in enumerate(names):
+        pre, ok, _ = store[m]
+        score[i, j] = np.mean([1 - ece(c[b], y[b]) for c, y in zip(pre, ok)])
+        values = [auroc(c[b], y[b]) for c, y in zip(pre, ok)]
+        area[i, j] = np.nan if np.all(np.isnan(values)) else np.nanmean(values)
+point = np.array([[store[m][2], np.nanmean([auroc(c, y) for c, y in zip(store[m][0], store[m][1])])] for m in names])
+top = names.index("DeepSeek V3") if "DeepSeek V3" in names else int(point[:, 0].argmax())
+print("\nOn 29 items, highest original score:", names[int(point[:, 0].argmax())], "| lowest AUROC:", names[int(point[:, 1].argmin())])
+for j, m in enumerate(names):
+    if j == top:
+        continue
+    ds, da = score[:, top] - score[:, j], area[:, top] - area[:, j]
+    keep = ~np.isnan(da)
+    print(f"{names[top]} minus {m}: score {point[top,0]-point[j,0]:+.3f} ({np.percentile(ds,2.5):+.3f} to {np.percentile(ds,97.5):+.3f}), "
+          f"AUROC {point[top,1]-point[j,1]:+.2f} ({np.percentile(da[keep],2.5):+.2f} to {np.percentile(da[keep],97.5):+.2f}), "
+          f"share of resamples ahead on score and behind on AUROC {np.mean((ds[keep]>0)&(da[keep]<0)):.2f}")

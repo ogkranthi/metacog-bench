@@ -20,3 +20,5 @@ Also added: a re-analysis of the confidence values saved by the original runs (d
 Also added: control replies against all original scorers, paired intervals and corrected tests for the reply-format experiment, results by difficulty, and the exact prompts.
 
 - Added a check of the rule-based scorers of twelve further benchmarks, selected under a rule written before reading their code, with the script and the excluded candidates.
+- The comparison of the original runs now computes every measure on the same 29 items.
+- Added a measurement on the released XSTest replies: its string-matching labels against its human labels.
