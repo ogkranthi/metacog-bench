@@ -16,9 +16,16 @@ def ece(c, y, m=5):
     return sum(np.abs(((c - y) * (bins == k)).sum(1)) for k in range(m)) / c.shape[1]
 
 def ece_equal_mass(c, y, m=10):
+    """Equal-mass bins that never split tied confidences: a tied group goes to the bin of its lowest rank."""
+    n = c.shape[1]
     order = np.argsort(c, axis=1, kind="stable")
+    conf = np.take_along_axis(c, order, axis=1)
     diff = np.take_along_axis(c - y, order, axis=1)
-    return sum(np.abs(part.sum(1)) for part in np.array_split(diff, m, axis=1)) / c.shape[1]
+    first = np.ones(conf.shape, bool)
+    first[:, 1:] = conf[:, 1:] != conf[:, :-1]
+    rank = np.maximum.accumulate(np.where(first, np.arange(n), 0), axis=1)
+    bins = rank * m // n
+    return sum(np.abs((diff * (bins == k)).sum(1)) for k in range(m)) / n
 
 def auroc(c, y):
     out = np.full(len(c), np.nan)

@@ -31,3 +31,5 @@ Also added: control replies against all original scorers, paired intervals and c
 - Calibration, discrimination and metacognitive efficiency are now separated. The known-agent simulation is fully specified and reports how its result depends on the calibration estimator.
 - All computed answers are verified by a second script.
 - Added a difficulty-order check, confidence-update findings and the outcome categories for the probability wording.
+- Equal-mass calibration error now keeps tied confidences together; the simulation paragraph is corrected.
+- Added a matcher check on replies collected after the matching rules were fixed, a task-family breakdown of the format effect, and a shorter abstract.
