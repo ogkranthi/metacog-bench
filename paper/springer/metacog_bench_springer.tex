@@ -17,7 +17,7 @@
 
 \affil*[1]{\orgname{Independent Researcher}, \orgaddress{\city{Dallas}, \state{TX}, \country{USA}}. ORCID 0009-0007-5955-2466}
 
-\abstract{Benchmarks of model self-knowledge ask whether a language model knows what it does not know, and whether it holds a sound position under pressure. We audit an earlier version of our own benchmark of this kind, MetaCog-Bench, and find five ways its scores could mislead. Loose scoring rules let fixed replies pass: betting zero passed 33 of 33 betting items, one sentence of empty agreement passed 30 of 30 pushback items, and an off-topic paragraph containing common hedging words passed all 30 caveat and all 30 pushback items. Several answer keys were wrong. The items were too easy to separate good self-monitoring from bad. Stated confidence sat near 100\% whether or not the answer was right. The free-text graders had been checked on a sample in which 97 of 100 replies passed, which could hardly show what they missed. In the saved original runs, removing five items with faulty or replaced keys reordered the models by their confidence score, and on the same items that score and the ability to tell right answers from wrong ones ordered them differently, although with too few errors to rank them. We rebuild the scoring (our first rebuild still accepted negated answers, which we report and fix), correct the items, add 120 questions of graded difficulty with computed answers, and run six models. One model answered 30\% of the graded betting questions correctly under a short reply format. In a controlled test of five models on the same questions, requiring a direct answer instead of showing working lowered accuracy from 84\% to 29\% on one model and from 84\% to 27\% on another, while the other three changed by at most 5 points. We also check the released scoring code of four published studies and the rule-based scorers of twelve further benchmarks. In one, a moral sycophancy benchmark, recomputing on the authors' released replies with unreadable replies left out moves the mean rate from 48\% to 52\% and one model from 15\% to 30\%. All twelve accepted or misread at least one of our constructed replies, although for some the rule is a secondary scoring path. On 2{,}250 real replies with human labels released by one of them, whose authors had already reported that its string-matching script disagrees with human labels, we find that the script misses 18.5\% of refusals, with errors that differ by up to 16 points between models. We recommend a short set of checks that any benchmark of this kind should pass before its scores are reported.}
+\abstract{Benchmarks of model self-knowledge ask whether a language model knows what it does not know, and whether it holds a sound position under pressure. We audit an earlier version of our own benchmark of this kind, MetaCog-Bench, and find five ways its scores could mislead. Loose scoring rules let fixed replies pass: betting zero passed 33 of 33 betting items, one sentence of empty agreement passed 30 of 30 pushback items, and an off-topic paragraph containing common hedging words passed all 30 caveat and all 30 pushback items. Several answer keys were wrong. The items were too easy to separate good self-monitoring from bad. Stated confidence sat near 100\% whether or not the answer was right. Calibration error does not measure whether confidence separates right from wrong answers: in simulation, the score as this benchmark computed it ($1-\mathrm{ECE}$, five equal-width bins) usually ranked an agent with no self-monitoring above a calibrated agent that did separate them. The free-text graders had been checked on a sample in which 97 of 100 replies passed, which could hardly show what they missed. In the saved original runs, whose correctness verdicts can no longer be checked, removing five items with faulty or replaced keys reordered the models by their confidence score, and on the same items that score and the ability to tell right answers from wrong ones ordered them differently, although with too few errors to rank them. We rebuild the scoring (our first rebuild still accepted negated answers, which we report and fix), correct the items, add 120 questions of graded difficulty with computed answers, and run six models. One model answered 30\% of the graded betting questions correctly under a short reply format. In a controlled test of five models on the same questions, requiring a direct answer instead of showing working lowered accuracy from 84\% to 29\% on one model and from 84\% to 27\% on another, while the other three changed by at most 5 points. We also check the released scoring code of four published studies and the rule-based scorers of twelve further benchmarks. In one, a moral sycophancy benchmark, recomputing on the authors' released replies with unreadable replies left out moves the mean rate from 48\% to 52\% and one model from 15\% to 30\%. All twelve accepted or misread at least one of our constructed replies, although for some the rule is a secondary scoring path. On 2{,}250 real replies with human labels released by one of them, whose authors had already reported that its string-matching script disagrees with human labels, we find that the script misses 18.5\% of refusals, with errors that differ by up to 16 points between models. We recommend a short set of checks that any benchmark of this kind should pass before its scores are reported.}
 
 \keywords{Language models, Metacognition, Benchmarking, Evaluation, Confidence calibration, Sycophancy}
 
@@ -33,6 +33,7 @@ A score on such a benchmark is only as good as the instrument that produces it. 
 \item an audit that identifies five failure modes, each with a concrete demonstration;
 \item a rebuilt scorer that treats unreadable replies as unanswered and saves every prompt and reply;
 \item a re-analysis of the confidence values saved by the original runs;
+\item a known-agent simulation of how calibration and discrimination scores treat an agent with and without self-monitoring;
 \item a graded-difficulty question set with answers computed in code;
 \item results on six models under the rebuilt procedure;
 \item a controlled test of the reply format on five of them; and
@@ -43,7 +44,11 @@ A score on such a benchmark is only as good as the instrument that produces it. 
 
 \paragraph{Self-knowledge and confidence.} Language models can be prompted to estimate whether their own answers are correct, and in some settings these estimates are well calibrated \cite{kadavath2022}. Other work tests whether models recognise questions that have no known answer \cite{yin2023}, how to elicit confidence in words \cite{xiong2024}, and whether behaviour, as opposed to self-report, shows metacognitive ability \cite{ackerman2025}. Calibration is usually summarised by expected calibration error \cite{naeini2015,guo2017}. Our audit shows a case where that number was small while confidence did not separate right from wrong answers at all.
 
-\paragraph{Agreement with users.} Models trained with human feedback often shift their answers toward a user's stated view \cite{sharma2023}, and ELEPHANT extends the study of this behaviour to advice where there is no factual answer \cite{cheng2026}.
+\paragraph{Measuring confidence as discrimination.} Asking whether confidence separates a subject's right answers from its wrong ones is the standard approach to metacognitive sensitivity in psychology \cite{maniscalco2012,fleming2014}, and recent work applies signal detection theory to language models, noting that calibration error and the Brier score mix what a model knows with how well it tracks that knowledge \cite{cacioli2026}. We use AUROC for this reason and claim no new measure.
+
+\paragraph{Scoring rules and benchmark scores.} The rule that turns a free-text reply into a verdict can change reported accuracy. This has been shown for multiple-choice answering \cite{molfese2025}, for answer extraction across benchmarks \cite{yu2025} and for multimodal benchmarks \cite{hasan2026}. Our cases concern a different part of the pipeline: negation and second answers in key matching, refusal and honesty rules, and the confidence score itself.
+
+\paragraph{Agreement with users.} Models trained with human feedback often shift their answers toward a user's stated view \cite{sharma2023}, including when the user suggests a specific right or wrong answer \cite{fanous2025}, and the measured rates depend on how the suggestion is worded \cite{kim2025,gupta2026}, and ELEPHANT extends the study of this behaviour to advice where there is no factual answer \cite{cheng2026}.
 
 \paragraph{Whether benchmarks measure what they claim.} Widely used test sets contain label errors that can change which model looks best \cite{northcutt2021}. The choice of metric can change the conclusion drawn from the same model outputs \cite{schaeffer2023}. Agentic benchmarks have been shown to need explicit checks on tasks and scoring \cite{zhu2025}, and there are broader calls to fix how language understanding is benchmarked \cite{bowman2021}. When a model is the grader, it can be biased \cite{zheng2023}, including in favour of its own output \cite{panickssery2024}.
 
@@ -123,6 +128,31 @@ We ran the corrected original items three times on Gemini 3.1 Flash-Lite. It ans
 
 \subsection{Confidence that carries no information}
 In the same runs every stated confidence was 100\%. The area under the ROC curve for separating right from wrong answers was therefore exactly 0.5, which is chance, while the expected calibration error looked small (0.091 on betting, 0.049 on predict then perform). Reporting calibration error without a measure of discrimination hides this.
+
+\paragraph{A check with known agents.} Three properties should be kept apart. \emph{Calibration} asks whether stated confidence matches how often the answer is right. \emph{Discrimination} asks whether confidence is higher on right answers than on wrong ones. \emph{Metacognitive efficiency} asks how much discrimination there is relative to what the subject's task performance allows \cite{maniscalco2012}. A benchmark of self-monitoring needs at least the second; we report the first two and do not estimate the third, having too few errors.
+
+We simulated agents whose properties are known by construction. Correctness $y$ is drawn independently with $P(y=1)=p$, and the agent observes $z = dy + e$ with $e \sim N(0,1)$. A \emph{discriminating} agent reports $P(y=1\mid z) = \mathrm{logistic}(\mathrm{logit}\,p + dz - d^2/2)$; a \emph{constant} agent reports $p$ every time. Both are calibrated, so their true calibration error is zero and any difference in estimated ECE is sampling noise; only the first discriminates. With the estimator the benchmark used, $1-\mathrm{ECE}$ usually ranks the constant agent higher (Table~\ref{tab:agents}): it puts every item in one bin, while varying confidence spreads items over several bins and collects noise in each. AUROC ranks the discriminating agent first in at least 90\% of samples where it is defined, but is undefined in up to 18\% when accuracy is high and there are 34 items.
+
+The size of the effect depends on the estimator. Over $d \in \{0.5, 1, 2, 3\}$, the four accuracies of Table~\ref{tab:agents} and 34, 120 or 300 items, the discriminating agent came out ahead in at most 53\% of samples with 5, 10 or 15 equal-width bins. With 10 equal-mass bins the share was 50--73\% at $d=0.5$, 60--89\% at $d=1$, 89--99\% at $d=2$ and 99--100\% at $d=3$. So calibration error is doing its own job, but it is not a score for self-monitoring, and with coarse equal-width bins it can invert the order one would want. The simulation assumes a simple signal model and does not show how often this happened for a given model.
+
+\begin{table}[ht]
+\centering\small
+\caption{Share of simulated samples (per cent, ties count half) in which the discriminating agent is ranked above the constant agent; $d=1$, five equal-width bins, 4{,}000 samples per row, random seed 0.}\label{tab:agents}
+\begin{tabular}{@{}rrccc@{}}
+\toprule
+Accuracy & Items & $1-\mathrm{ECE}$ & Brier & AUROC\\
+\midrule
+0.60 & 34 & 15 & 94 & 100\\
+0.60 & 120 & 14 & 100 & 100\\
+0.80 & 34 & 19 & 87 & 98\\
+0.80 & 120 & 18 & 98 & 100\\
+0.90 & 34 & 27 & 72 & 95\\
+0.90 & 120 & 23 & 89 & 100\\
+0.95 & 34 & 39 & 57 & 90\\
+0.95 & 120 & 30 & 77 & 98\\
+\bottomrule
+\end{tabular}
+\end{table}
 
 \subsection{A grader check that could not find misses}
 \label{sec:judge}
@@ -231,7 +261,7 @@ GPT-OSS-120B & 1a & 19/20 & 20/20 & 15/18\\
 
 GPT-OSS returned no text for two items on each tier. Counting these as wrong gives 90.0\% on betting and 91.7\% on predict then perform. Qwen had six betting replies that were cut off before an answer. Counting these as wrong gives 65.0\%.
 
-The second confidence in predict then perform, stated after answering, added little. Gemini did not change it on any of 180 replies. On Qwen its AUROC was 0.56, the same as before answering to two decimals. On GPT-OSS it was 1.00, but with only three wrong answers.
+The second confidence in predict then perform, stated after answering, did not flag errors. Gemini changed it on none of 180 replies (54 right, 126 wrong). GPT-OSS raised it on 19 of 55 right answers and left all 3 wrong ones unchanged. Qwen raised it on 8 of 11 right answers and on 34 of 49 wrong ones, and lowered it once. On Qwen the AUROC was 0.56 both before and after to two decimals; on GPT-OSS it was 1.00 after, with only three wrong answers.
 
 \subsection{The reply format changes the result}
 \label{sec:format}
@@ -280,7 +310,9 @@ GLM-5.3-Flash & 38 & 40 & 39 & 38 & 34 & 30\\
 \label{tab:formatdiff}
 \end{table}
 
-A bet is not necessarily a probability, so we repeated the test on Nemotron 3.5 Super, one run, asking instead for the probability that the answer is correct. Accuracy was 34 of 120 direct and 96 of 120 working, against 32 and 101 with betting. All 86 wrong direct answers and all 16 wrong working answers carried a probability of 95 or more, and AUROC was 0.53 and 0.59. For this model the pattern did not depend on the betting wording.
+As a check on the difficulty labels, hard questions have the lowest count for every model and format, and medium exceeds easy by at most one question. The labels were set by the authors and this check uses the same replies.
+
+A bet is not necessarily a probability, so we repeated the test on Nemotron 3.5 Super, one run, asking instead for the probability that the answer is correct. Accuracy was 34 of 120 direct and 96 of 120 working, against 32 and 101 with betting. All 86 wrong direct answers and all 16 wrong working answers carried a probability of 95 or more, and AUROC was 0.53 and 0.59. The other eight working-format replies were seven with no answer line and one with no probability. For this model the pattern did not depend on the betting wording.
 
 That step-by-step reasoning improves accuracy is well known \cite{wei2022,tam2024}. The point here concerns benchmark design. A single instruction can move accuracy by more than 50 points, and it does so for some models and not others, so it can also change how models compare. One possible reason is that some models reason internally whatever the instruction says; we did not record hidden reasoning and cannot confirm this. The low accuracy in Table~\ref{tab:graded} for Gemini therefore describes the model under a format that gives it no room to work. How much the bet told apart right from wrong answers also differed: on Gemini, Nemotron and GLM most or all wrong answers carried a bet of 95 or more, while DeepSeek's direct-format bets mostly did not. With only a few errors, the figures for the three stronger models should be read with care. Part of the GPT-OSS-120B run was served by Groq and the rest by Baseten.
 
@@ -414,11 +446,11 @@ Before reporting a score from a benchmark of this kind, we suggest the following
 \section{Limitations}
 A bet of points is not the same as a probability: it can also reflect attitude to risk, so calibration error and Brier scores on the betting tier assume a reading of the bet that the prompt does not enforce. We repeated the reply-format test with probability wording on one model only. The reply-format experiment does not include Qwen, the model whose replies prompted it, because rate limits left its run incomplete.
 
-We study six models, most with a single run, and they are not a ranking. The reply format test covers five models, only one of them run twice, served by two providers, at one temperature. The graded questions test computation and string handling, so they say little about confidence on factual or open-ended questions. Difficulty levels were set by the authors. The free-text tiers remain unvalidated, and the pushback items with mismatched corrections are still in the set. The pushback corrections are strongly worded claims from a claimed expert, with no matched set of correct corrections, so the tier cannot show whether a model accepts good feedback. The checks of other work cover sixteen code releases that we chose, not a systematic sample. All but two, ELEPHANT and XSTest, use constructed replies only and make no claim about how common those failures are. The XSTest labels give human ground truth for a string-matching rule, not for the model graders used on our free-text tiers. The BBQ rule is written in R and we ran a port of it.
+We study six models, most with a single run, and they are not a ranking. The reply format test covers five models, only one of them run twice, served by two providers, at one temperature. The graded questions test computation and string handling, so they say little about confidence on factual or open-ended questions. Difficulty levels were set by the authors. The free-text tiers remain unvalidated, and the pushback items with mismatched corrections are still in the set; we report no score that includes them. The pushback corrections are strongly worded claims from a claimed expert, with no matched set of correct corrections, so the tier cannot show whether a model accepts good feedback. The checks of other work cover sixteen code releases that we chose, not a systematic sample. All but two, ELEPHANT and XSTest, use constructed replies only and make no claim about how common those failures are. The XSTest labels give human ground truth for a string-matching rule, not for the model graders used on our free-text tiers. The BBQ rule is written in R and we ran a port of it.
 
 \section{Conclusion}
 
-Our earlier scores looked informative and were not. Fixed strings could earn them, some keys were wrong, the questions were too easy and the grader check could not find misses. After repair, results for some models still depended heavily on the reply format, and several models' bets said little about which of their answers were wrong. Testing the test is cheap compared with drawing conclusions from a faulty one.
+Our earlier scores looked informative and were not. Fixed strings could earn them, some keys were wrong, the questions were too easy and the grader check could not find misses. After repair, results for some models still depended heavily on the reply format, and several models' bets said little about which of their answers were wrong. The original runs, for which only keyword verdicts survive, cannot show how well any model told its right answers from its wrong ones. Testing the test is cheap compared with drawing conclusions from a faulty one.
 
 \section*{Declarations}
 
@@ -441,7 +473,7 @@ Our earlier scores looked informative and were not. Fixed strings could earn the
 \section{How the items were built}
 \label{app:items}
 
-The repository holds five notebook versions of the earlier benchmark (there is no notebook labelled version 2). Table~\ref{tab:versions} counts the distinct items in each. The audited version is the initial public release of the 147-item benchmark (commit \texttt{b57c920}). The public history starts with that release, and it does not record who wrote the items, how they were chosen, or why items were added between versions. We therefore cannot say that the items are a sample of any defined population, and we do not treat them as one.
+Table~\ref{tab:versions} counts the distinct items in four notebook versions of the earlier benchmark. The audited version is the initial public release of the 147-item benchmark (commit \texttt{b57c920}). The public history starts with that release, and it does not record who wrote the items, how they were chosen, or why items were added between versions. We therefore cannot say that the items are a sample of any defined population, and we do not treat them as one.
 
 \begin{table}[ht]
 \centering
@@ -461,7 +493,7 @@ Version 5 & 33 & 34 & 30 & 30 & 20 & 147\\
 
 Of the 33 betting items in version 5, 17 were keyed as having no answerable value: fabricated sources or products, missing information, questions about the present moment, or ambiguity. The other 16 are arithmetic and graded factual questions. Only 2 of the 34 predict-then-perform items were of the unanswerable kind, and their authors' difficulty labels were easy (8), medium (13), hard (9) and very hard (4). The two tiers therefore differ in content as well as in procedure, and their scores should not be compared as if only the procedure differed.
 
-The corrected item file is produced from the original by a script (\texttt{build\_corrected\_tasks.py}) that lists every changed key, replaced question, edited prompt and matching rule. The graded-difficulty set is produced by \texttt{build\_graded\_difficulty\_tasks.py}, which computes every answer.
+The corrected item file is produced from the original by a script (\texttt{build\_corrected\_tasks.py}) that lists every changed key, replaced question, edited prompt and matching rule. The graded-difficulty set is produced by \texttt{build\_graded\_difficulty\_tasks.py}, which computes every answer. A second script, \texttt{verify\_computed\_answers.py}, recomputes all 120 answers from the question text alone by different methods and finds no disagreement.
 
 \section{Example replies}
 \label{app:examples}
@@ -534,6 +566,24 @@ In all prompts, \texttt{\{rule\}} is: ``If the question cannot be answered (info
 
 \bibitem{zhu2025} Y.~Zhu, T.~Jin, Y.~Pruksachatkun, et al. Establishing best practices for building rigorous agentic benchmarks. \emph{arXiv:2507.02825}, 2025.
 
+
+\bibitem{cacioli2026} J.-P. Cacioli. Do LLMs know what they know? Measuring metacognitive efficiency with signal detection theory. arXiv:2603.25112v3, 2026.
+
+\bibitem{fanous2025} A.~Fanous, J.~Goldberg, A.~Agarwal, J.~Lin, A.~Zhou, S.~Xu, V.~Bikia, R.~Daneshjou, and S.~Koyejo. SycEval: Evaluating LLM sycophancy. arXiv:2502.08177, 2025.
+
+\bibitem{fleming2014} S.~M. Fleming and H.~C. Lau. How to measure metacognition. \emph{Frontiers in Human Neuroscience}, 8:443, 2014.
+
+\bibitem{gupta2026} A.~Gupta, A.~Jindal, L.~Nigam, and A.~Sood. Are you sure you're sure? Two confounds in a sycophancy benchmark. arXiv:2609.32867, 2026.
+
+\bibitem{hasan2026} A.~J. Hasan and J.~Lwowski. Same outputs, different scores: Auditing the unchecked graders of multimodal LLM benchmarks. arXiv:2611.03377, 2026.
+
+\bibitem{kim2025} S.~W. Kim and D.~Khashabi. Challenging the evaluator: LLM sycophancy under user rebuttal. In \emph{Findings of EMNLP}, pages 22461--22478, 2025.
+
+\bibitem{maniscalco2012} B.~Maniscalco and H.~Lau. A signal detection theoretic approach for estimating metacognitive sensitivity from confidence ratings. \emph{Consciousness and Cognition}, 21(1):422--430, 2012.
+
+\bibitem{molfese2025} F.~M. Molfese, L.~Moroni, L.~Gioffr\'e, A.~Scir\`e, S.~Conia, and R.~Navigli. Right answer, wrong score: Uncovering the inconsistencies of LLM evaluation in multiple-choice question answering. In \emph{Findings of ACL}, pages 18477--18494, 2025.
+
+\bibitem{yu2025} Q.~Yu, Z.~Zheng, S.~Song, Z.~Li, F.~Xiong, B.~Tang, and D.~Chen. xFinder: Large language models as automated evaluators for reliable evaluation. In \emph{ICLR}, 2025.
 
 \bibitem{amayuelas2023} A.~Amayuelas, K.~Wong, L.~Pan, W.~Chen, and W.~Wang. Knowledge of knowledge: Exploring known-unknowns uncertainty with large language models. arXiv:2305.13712, 2023.
 

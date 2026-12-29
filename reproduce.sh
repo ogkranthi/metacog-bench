@@ -14,6 +14,9 @@ run sensitivity_original_runs.py
 run analyse_saved_replies.py
 run analyse_probability_wording.py
 run known_agent_validity.py
+run verify_computed_answers.py
+run analyse_difficulty_and_updates.py
+run heldout_scorer_check.py
 if [ "$1" = full ]; then
   R=$(mktemp -d)
   while read -r repo commit; do

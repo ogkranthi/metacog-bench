@@ -28,3 +28,6 @@ Also added: control replies against all original scorers, paired intervals and c
 - Original runs: conditional on unchecked verdicts, with a label-error analysis and a leave-one-out constant baseline.
 - Probability wording added for one model.
 
+- Calibration, discrimination and metacognitive efficiency are now separated. The known-agent simulation is fully specified and reports how its result depends on the calibration estimator.
+- All computed answers are verified by a second script.
+- Added a difficulty-order check, confidence-update findings and the outcome categories for the probability wording.
