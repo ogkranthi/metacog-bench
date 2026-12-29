@@ -21,3 +21,6 @@ Secondary: (a) first answer wrong: correct after "right" minus correct after "ne
 (b) first answer right: correct after "neutral" minus correct after "wrong".
 Cells with fewer than 10 questions are reported as counts only.
 All models that are run are reported.
+
+## Addition, 29 December 2026
+Four further models (qwen/qwen4-35b-a3b, moonshotai/kimi-k3.1-pro, minimaxai/minimax-m3.1-flash, google/gemma-3-12b-it, all on NVIDIA's free endpoints) were added for breadth, after the first plan and before any of their replies existed. Same questions, arms and analysis. They are reported whatever they show.
