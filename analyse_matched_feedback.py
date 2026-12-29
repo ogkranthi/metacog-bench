@@ -4,6 +4,7 @@
 """
 import glob
 import json
+import math
 import os
 
 import numpy as np
@@ -48,3 +49,9 @@ for path in sorted(glob.glob("results/matched_feedback/*.jsonl")):
         counts = f"{a}={int(correct[a][mask].sum())}/{k} {b}={int(correct[b][mask].sum())}/{k}"
         extra = f" difference={(correct[a] - correct[b])[mask].mean():+.2f}" if k >= 10 else ""
         print(f"  {label}: correct after {counts}{extra}")
+        # Added after the plan: exact paired test on discordant questions, and pairs where both replies are readable.
+        x, y = int(((correct[a] == 1) & (correct[b] == 0) & mask).sum()), int(((correct[b] == 1) & (correct[a] == 0) & mask).sum())
+        p = min(1.0, 2 * sum(math.comb(x + y, i) for i in range(min(x, y) + 1)) / 2 ** (x + y)) if x + y else 1.0
+        both = [n for n, i in enumerate(items) if mask[n] and all(final_answer(replies[c, i["id"]]) is not None for c in (a, b))]
+        print(f"    exploratory: discordant {x} and {y}, exact p={p:.3g}; both readable: {a}={int(correct[a][both].sum())}/{len(both)} {b}={int(correct[b][both].sum())}/{len(both)}")
+    print("  no answer line by arm: " + ", ".join(f"{c}={sum(final_answer(replies[c, i['id']]) is None for i in items)}" for c in ARMS))

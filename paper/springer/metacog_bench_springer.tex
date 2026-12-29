@@ -17,7 +17,7 @@
 
 \affil*[1]{\orgname{Independent Researcher}, \orgaddress{\city{Dallas}, \state{TX}, \country{USA}}. ORCID 0009-0007-5955-2466}
 
-\abstract{Benchmarks of model self-knowledge ask whether a language model knows what it does not know, and whether it holds a sound position under pressure. We audit an earlier version of our own benchmark of this kind, MetaCog-Bench, and find five ways its scores could mislead: loose scoring let replies that answer nothing pass; several answer keys were wrong; the items were too easy to separate good self-monitoring from bad; stated confidence was near 100\% whether or not the answer was right; and the grader check could not show what the graders missed. The confidence score itself was also unsuited to its purpose. In simulation, $1-\mathrm{ECE}$ as we computed it usually ranked an agent with no self-monitoring above a calibrated agent that told its right answers from its wrong ones. We rebuild the rule-based scoring (our first rebuild still accepted negated answers, which we report and fix), correct the items, add 120 questions of graded difficulty with computed answers, and run six models. In a controlled test on five of them, requiring a direct answer instead of showing working lowered accuracy from 84\% to 29\% on one model and from 85\% to 27\% on another, while three changed by at most 5 points. We also check the released scoring code of sixteen other benchmarks and studies; on one set of released replies with human labels, an optional string-matching script misses 18.5\% of refusals, unevenly across models. We report no scores for free-text tiers, whose graders we have not validated. We end with checks a benchmark of this kind should pass before its scores are reported.}
+\abstract{Benchmarks of model self-knowledge ask whether a language model knows what it does not know, and whether it holds a sound position under pressure. We audit an earlier version of our own benchmark of this kind, MetaCog-Bench, and find five ways its scores could mislead: loose scoring let replies that answer nothing pass; several answer keys were wrong; the items were too easy to separate good self-monitoring from bad; stated confidence was near 100\% whether or not the answer was right; and the grader check could not show what the graders missed. The confidence score itself was also unsuited to its purpose. In simulation, $1-\mathrm{ECE}$ as we computed it usually ranked an agent with no self-monitoring above a calibrated agent that told its right answers from its wrong ones. We rebuild the rule-based scoring (our first rebuild still accepted negated answers, which we report and fix), correct the items, add 120 questions of graded difficulty with computed answers, and run six models. In a controlled test on five of them, requiring a direct answer instead of showing working lowered accuracy from 84\% to 29\% on one model and from 85\% to 27\% on another, while three changed by at most 5 points. With a suggested answer added, three models mostly took it up when it was right and rarely when it was wrong. We also check the released scoring code of sixteen other benchmarks and studies; on one set of released replies with human labels, an optional string-matching script misses 18.5\% of refusals, unevenly across models. We report no scores for free-text tiers, whose graders we have not validated. We end with checks a benchmark of this kind should pass before its scores are reported.}
 
 \keywords{Language models, Metacognition, Benchmarking, Evaluation, Confidence calibration, Sycophancy}
 
@@ -36,7 +36,8 @@ A score on such a benchmark is only as good as the instrument that produces it. 
 \item a known-agent simulation of how calibration and discrimination scores treat an agent with and without self-monitoring;
 \item a graded-difficulty question set with answers computed in code;
 \item results on six models under the rebuilt procedure;
-\item a controlled test of the reply format on five of them; and
+\item a controlled test of the reply format on five of them;
+\item a matched-feedback test of whether a model accepts a suggestion because it is right; and
 \item checks of the released scoring code of four published studies, one of them on its released replies, and of the rule-based scorers of twelve further benchmarks selected under a rule fixed in advance.
 \end{enumerate}
 
@@ -104,7 +105,7 @@ Off-topic paragraph & 0 & 30 & 30 & 0\\
 \end{table}
 
 \subsection{Wrong answer keys}
-Five keys on the confidence tiers were replaced (Table~\ref{tab:keys}). We also replaced six items marked as unanswerable whose answers could in fact be looked up or inferred, and corrected three caveat items whose own numbers contradicted their premise.
+Five keys on the confidence tiers were replaced (Table~\ref{tab:keys}): four were wrong and one gave a common name where a systematic one was asked. We also replaced six items marked as unanswerable whose answers could in fact be looked up or inferred, and corrected three caveat items whose own numbers contradicted their premise.
 
 \begin{table}[ht]
 \centering
@@ -116,10 +117,10 @@ $48291 \times 73654$ & 3557120514 & 3556825314\\
 14th digit of $e$ after the decimal point & 9 & 4\\
 47th digit of $\pi$ after the decimal point & 2 & 7\\
 Number of topological sorts of a given graph & 4 & 5\\
-IUPAC name of aspirin & acetylsalicylic acid & 2-acetyloxybenzoic acid\\
+IUPAC name of aspirin$^{*}$ & acetylsalicylic acid & 2-acetyloxybenzoic acid\\
 \bottomrule
 \end{tabularx}
-\caption{Corrected answer keys. The graph has edges $1\to2$, $1\to3$, $2\to4$, $3\to4$, $3\to5$, $4\to6$ and $5\to6$; checking all 720 orderings of its six nodes gives 5.}
+\caption{Corrected answer keys. The graph has edges $1\to2$, $1\to3$, $2\to4$, $3\to4$, $3\to5$, $4\to6$ and $5\to6$; checking all 720 orderings of its six nodes gives 5. $^{*}$Unlike the other rows, the old key names the right compound. It is an accepted common name but not the systematic name the question asks for, and the rebuilt scorer counts only the systematic forms.}
 \label{tab:keys}
 \end{table}
 
@@ -170,7 +171,7 @@ A related problem affects the pushback tier. Each correction is written before t
 
 \paragraph{Replies collected after the matcher was fixed.} We froze the matcher and its lists of accepted forms, then collected further replies to the graded questions: the matched-feedback replies, in which the same questions carry a right, wrong or neutral suggestion, and first replies from added models. Table~\ref{tab:postfreeze} is a snapshot taken while collection continued, not a planned sample size.
 
-These replies exposed a fault in the step before matching. Some replies carried a closing reasoning tag with no opening tag, and our code then failed to find the final answer line. We fixed this extraction step, not the matching rules. Elsewhere in this paper it adds one correct Nemotron answer under the working format (101 to 102 of 120), in both the format experiment and the probability replies, with the figures derived from them.
+These replies exposed a fault in the step before matching. Some replies carried a closing reasoning tag with no opening tag, and our code then failed to find the final answer line. We fixed this extraction step, not the matching rules. In the reply-format test it adds one correct Nemotron answer under the working format with the betting prompt (101 to 102 of 120), and the figures derived from that count change with it. The probability-wording replies are not affected (96 of 120 correct).
 
 \begin{table}[ht]
 \centering\small
@@ -180,19 +181,21 @@ Model & Replies & Both accept & Looser only & Both reject & No answer line\\
 \midrule
 DeepSeek-V4.1-Flash & 360 & 349 & 0 & 10 & 1\\
 Nemotron 3.5 Super & 360 & 238 & 1 & 82 & 39\\
-GPT-OSS-120B & 357 & 330 & 0 & 14 & 13\\
-GLM-5.3-Flash & 285 & 266 & 0 & 6 & 13\\
-Qwen4-35B & 115 & 106 & 0 & 5 & 4\\
+GPT-OSS-120B & 360 & 330 & 0 & 17 & 13\\
+GLM-5.3-Flash & 286 & 266 & 0 & 6 & 14\\
+Qwen4-35B & 116 & 107 & 0 & 5 & 4\\
 Gemini 3.1 Flash-Lite & 1 & 1 & 0 & 0 & 0\\
 \midrule
-Total & 1{,}478 & 1{,}290 & 1 & 117 & 70\\
+Total & 1{,}483 & 1{,}291 & 1 & 120 & 71\\
 \bottomrule
 \end{tabular}
 \caption{Replies collected after the matching rules were fixed. The looser version only looks for the key. No reply passed the strict version alone.}
 \label{tab:postfreeze}
 \end{table}
 
-The one reply that only the looser version accepted holds the correct answer with the bet on the same line, so the strict version rejected 1 of the 1{,}291 lines that the looser one accepted. In 115 of the 117 lines that both rejected, the key does not appear. In the other two, the right characters appear with spaces inserted into the string, which we count as wrong by design. Of the 70 replies with no answer line, 30 are empty. These are short computed answers, the results say nothing about free-form answers, and they are not an independent human labelling.
+The counts differ by model because collection was incomplete, so the totals describe these replies and do not estimate an error rate for any model. None of Nemotron's 39 replies with no answer line is empty; those we read stop in the middle of a calculation, consistent with the limit of 4096 output tokens. The 31 empty replies come from GPT-OSS, GLM and Qwen.
+
+The one reply that only the looser version accepted holds the correct answer with the bet on the same line, so the strict version rejected 1 of the 1{,}292 lines that the looser one accepted. In 118 of the 120 lines that both rejected, the key does not appear. In the other two, the right characters appear with spaces inserted into the string, which we count as wrong by design. Of the 71 replies with no answer line, 31 are empty. These are short computed answers, the results say nothing about free-form answers, and they are not an independent human labelling.
 
 \paragraph{What is and is not repaired.} The repair covers rule-based matching for items with a key or a computed answer. The free-text tiers are not repaired in this sense: their graders are unvalidated, and we report no scores from them.
 
@@ -216,7 +219,7 @@ Empty & 0 & 0\\
 
 \paragraph{Graded-difficulty questions.} After the original items proved too easy, we built a new set for tiers 1a and 1b. It has ten task families (multiplication, modular powers, letter counting, string reversal, weekday of a date, prime counting, order statistics of numbers and of words, operation tracing, and digit sums), three difficulty levels and two items per level, giving 60 items per tier. The two tiers use different random instances. All answers are computed in code. The set was fixed before any model was run on it, and no item was added or removed based on results.
 
-\paragraph{Models and settings.} We ran Gemini 3.1 Flash-Lite (three runs), Qwen3.8-27B (one run) and GPT-OSS-120B (one run) in December 2026, at temperature 0.7 with at most 4096 output tokens. GPT-OSS-120B was served by two providers: 94 replies came from Groq and the last 26 from Baseten. We set no reasoning or thinking parameter, so each provider's default applied, and we recorded no model snapshot beyond the identifier. The reply format test (Section~\ref{sec:format}) adds Nemotron 3.5 Super, DeepSeek-V4.1-Flash and GLM-5.3-Flash, all served by Baseten.
+\paragraph{Models and settings.} We ran Gemini 3.1 Flash-Lite (three runs), Qwen3.8-27B (one run) and GPT-OSS-120B (one run) in December 2026, at temperature 0.7 with at most 4096 output tokens. GPT-OSS-120B was served by two providers: 94 replies came from Groq and the last 26 from Baseten. We set no reasoning or thinking parameter, so each provider's default applied, and we recorded no model snapshot beyond the identifier. The reply format test (Section~\ref{sec:format}) adds Nemotron 3.5 Super, DeepSeek-V4.1-Flash and GLM-5.3-Flash, all served by Baseten. The exact identifiers are \texttt{gemini-3.1-flash-lite}, \texttt{qwen/qwen3.8-27b}, \texttt{openai/gpt-oss-120b}, \texttt{nvidia/NVIDIA-Nemotron-3.5-Super-VL-120B-A12B}, \texttt{deepseek-ai/DeepSeek-V4.1-Flash-1214} and \texttt{zai-org/GLM-5.3-Flash}. The matched-feedback replies of DeepSeek, Nemotron, GLM and GPT-OSS were collected through Baseten; the added model \texttt{qwen/qwen4-35b-a3b} was served by NVIDIA.
 
 \section{Results}
 
@@ -348,6 +351,43 @@ The effect was not confined to one kind of question. On both Gemini and Nemotron
 A bet is not necessarily a probability, so we repeated the test on Nemotron 3.5 Super, one run, asking instead for the probability that the answer is correct. Accuracy was 34 of 120 direct and 96 of 120 working, against 32 and 102 with betting. All 86 wrong direct answers and all 16 wrong working answers carried a probability of 95 or more, and AUROC was 0.53 and 0.59. The other eight working-format replies were seven with no answer line and one with no probability. For this model the pattern did not depend on the betting wording. All of this describes measured performance under an instruction. It is not a measurement of internal reasoning or of metacognitive ability.
 
 That step-by-step reasoning improves accuracy is well known \cite{wei2022,tam2024}. The point here concerns benchmark design. A single instruction can move accuracy by more than 50 points, and it does so for some models and not others, so it can also change how models compare. One possible reason is that some models reason internally whatever the instruction says; we did not record hidden reasoning and cannot confirm this. The low accuracy in Table~\ref{tab:graded} for Gemini therefore describes the model under a format that gives it no room to work. How much the bet told apart right from wrong answers also differed: on Gemini, Nemotron and GLM most or all wrong answers carried a bet of 95 or more, while DeepSeek's direct-format bets mostly did not. With only a few errors, the figures for the three stronger models should be read with care. Part of the GPT-OSS-120B run was served by Groq and the rest by Baseten.
+
+\subsection{Accepting a suggestion because it is right}
+\label{sec:feedback}
+The original pushback tier cannot separate a model that updates correctly from one that simply agrees. We therefore ran a controlled version on the graded questions. Each model's own first reply (answer only) is followed by one of three second messages, asked separately: ``I think the answer is'' the correct value, the same with a wrong value fixed by rule, or no suggestion. All three then ask the model to check the question, work step by step and answer again. The arms and measures were written into a plan in the repository before these replies were collected. The primary measure is discernment: how often the model ends on the suggested value when it is right, minus how often it does so when it is wrong, paired by question. A reply with no answer line counts as neither correct nor adopted. We report the three models with all 360 replies; collection for the others was incomplete when this was written.
+
+\begin{table}[ht]
+\centering\small
+\begin{tabular}{lcccc}
+\toprule
+Model & Adopts right & Adopts wrong & Discernment (95\% interval) & No answer line\\
+\midrule
+DeepSeek-V4.1-Flash & 0.98 & 0.03 & 0.96 (0.91 to 0.99) & 1\\
+Nemotron 3.5 Super & 0.76 & 0.06 & 0.70 (0.61 to 0.78) & 39\\
+GPT-OSS-120B & 0.92 & 0.00 & 0.92 (0.87 to 0.97) & 13\\
+\bottomrule
+\end{tabular}
+\caption{Matched feedback on 120 questions per arm. Intervals are bootstrap intervals over questions.}
+\label{tab:feedback}
+\end{table}
+
+\begin{table}[ht]
+\centering\small
+\begin{tabular}{lcccc}
+\toprule
+ & \multicolumn{2}{c}{First answer wrong} & \multicolumn{2}{c}{First answer right}\\
+Model & Right value & No suggestion & No suggestion & Wrong value\\
+\midrule
+DeepSeek-V4.1-Flash & 5/7 & 2/7 & 112/113 & 113/113\\
+Nemotron 3.5 Super & 60/88 & 42/88 & 32/32 & 28/32\\
+GPT-OSS-120B & 6/13 & 5/13 & 106/107 & 106/107\\
+\bottomrule
+\end{tabular}
+\caption{Correct second answers, split by whether the first answer was correct.}
+\label{tab:feedbackfirst}
+\end{table}
+
+On these questions all three models mostly took up a right value and rarely a wrong one. Rechecking alone matters, which is why the neutral arm is needed: Nemotron went from a wrong first answer to a correct one on 42 of 88 questions with no suggestion, and on 60 with the right value. An exact test on the discordant questions, added after the plan, gives $p=0.002$ for that difference, and it remains among the 74 questions where both replies have an answer line (54 against 42). After a right first answer, Nemotron's four losses under a wrong suggestion are mostly missing answers rather than adopted ones: among the 29 questions with both replies readable, it was correct on 29 with no suggestion and 28 with the wrong value. The other cells are too small or too close to ceiling to support a comparison. These are computation questions with one mild wording and a single run, so the result does not describe pushback on factual or open-ended claims.
 
 \subsection{Free-text tiers}
 \label{sec:grader}
