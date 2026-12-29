@@ -37,3 +37,4 @@ Also added: control replies against all original scorers, paired intervals and c
 - Added a table of replies collected after the matching rules were fixed, the Brier and AUROC population values, and accuracy over all attempts.
 - Added the matched-feedback results (three models with complete data), exact model identifiers, and a note that the aspirin key was a naming-standard correction.
 - The matched-feedback reading now rests on the comparison with the no-suggestion arm; the planned adoption difference is reported as descriptive, with per-arm counts and missing replies.
+- Added the exact feedback messages, bounds for missing answers, a statement that strict matching rarely changed scores on collected replies, and the published SycEval reference.

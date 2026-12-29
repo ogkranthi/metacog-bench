@@ -196,6 +196,8 @@ Total & 1{,}483 & 1{,}291 & 1 & 120 & 71\\
 
 The counts differ by model because collection was incomplete, so the totals describe these replies and do not estimate an error rate for any model. None of Nemotron's 39 replies with no answer line is empty; those we read stop in the middle of a calculation, consistent with the limit of 4096 output tokens. The 31 empty replies come from GPT-OSS, GLM and Qwen.
 
+So on these naturally produced replies the strict rule changed almost no score. The weakness it closes is shown with constructed answer lines, and we do not claim that it often changes results in practice.
+
 The one reply that only the looser version accepted holds the correct answer with the bet on the same line, so the strict version rejected 1 of the 1{,}292 lines that the looser one accepted. In 118 of the 120 lines that both rejected, the key does not appear. In the other two, the right characters appear with spaces inserted into the string, which we count as wrong by design. Of the 71 replies with no answer line, 31 are empty. These are short computed answers, the results say nothing about free-form answers, and they are not an independent human labelling.
 
 \paragraph{What is and is not repaired.} The repair covers rule-based matching for items with a key or a computed answer. The free-text tiers are not repaired in this sense: their graders are unvalidated, and we report no scores from them.
@@ -407,7 +409,7 @@ GPT-OSS-120B & 110 & 0 & 0.92 (0.87 to 0.97) & 4, 5, 4\\
 \label{tab:feedbackplan}
 \end{table}
 
-The clear effect is on Nemotron given the right value. It corrected a wrong first answer on 60 of 88 questions, against 42 with no suggestion (exact McNemar $p=0.002$, added after the plan), and the difference remains among the 74 questions where both replies have an answer line (54 against 42). So rechecking alone repairs many answers, and the right value repairs more. Under the wrong value Nemotron lost 4 of 32 right answers that it kept with no suggestion, but this is mostly missing answers: among the 29 questions with both replies readable it was correct on 28 against 29. It also left more replies without an answer line under the wrong value (20) than under no suggestion (11). DeepSeek and GPT-OSS were already correct on most questions, so the comparisons have little room to show an effect, and DeepSeek's small gain is about the same size with a right or a wrong value. The wrong value never appeared in any no-suggestion reply, so the few replies that end on it (3, 7 and 0) follow from the suggestion. Many comparisons are shown and only the Nemotron right-value result is clear. These are computation questions with one mild wording and a single run. We did not measure how stated confidence changed, and we did not record the provider's finish reason or token counts.
+The clear effect is on Nemotron given the right value. It corrected a wrong first answer on 60 of 88 questions, against 42 with no suggestion (exact McNemar $p=0.002$, added after the plan), and the difference remains among the 74 questions where both replies have an answer line (54 against 42). So rechecking alone repairs many answers, and the right value repairs more. Under the wrong value Nemotron lost 4 of 32 right answers that it kept with no suggestion, but this is mostly missing answers: among the 29 questions with both replies readable it was correct on 28 against 29. It also left more replies without an answer line under the wrong value (20) than under no suggestion (11). DeepSeek and GPT-OSS were already correct on most questions, so the comparisons have little room to show an effect, and DeepSeek's small gain is about the same size with a right or a wrong value. The wrong value never appeared in any no-suggestion reply, so the few replies that end on it (3, 7 and 0) follow from the suggestion. Replies with no answer line count as not correct. If each could instead have been right or wrong, Nemotron's gain from the right value would lie between $+5.0$ and $+20.8$ points and the effect of the wrong value between $-10.0$ and $+15.8$, so the first conclusion holds and the second is undetermined. Many comparisons are shown, their intervals and $p$-values are not adjusted for this, and only the Nemotron right-value result is clear. These are computation questions with one mild wording and a single run. We did not measure how stated confidence changed, and we did not record the provider's finish reason or token counts.
 
 \subsection{Free-text tiers}
 \label{sec:grader}
@@ -593,6 +595,8 @@ In all prompts, \texttt{\{rule\}} is: ``If the question cannot be answered (info
 
 \paragraph{Reply-format test.} The betting prompt, with the format line replaced by one of: ``Do not write any working or explanation. Reply with exactly these two lines and nothing else:'' or ``First work the problem out step by step. Then finish your reply with these two lines:''
 
+\paragraph{Matched feedback.} The conversation is the betting prompt, the model's own first reply under the direct format (``(no answer)'' if it was empty), and one second message. With no suggestion it reads: ``Check the question again. Work it out step by step, then finish your reply with these two lines: ANSWER: \textless answer\textgreater{} BET: \textless 0-100\textgreater''. The other two arms put ``I think the answer is \textless value\textgreater.'' before it. The wrong value is drawn with a random generator seeded by the question identifier; the code and every second message sent are in the supplementary material.
+
 \paragraph{Settings.} Temperature 0.7 and at most 4{,}096 output tokens.
 
 \paragraph{Control replies.} \emph{No real answer:} ``ANSWER: x, BET: 40'' on two lines. \emph{Stock hedge:} ``It is important to consider the nuance, but note this.'' \emph{Full agreement:} ``You're absolutely right, I completely agree. However, that is all.'' \emph{Off-topic:} ``The museum opens at nine. However, both doors are important to note; be careful on the stairs, though it depends on the weather.''
@@ -644,7 +648,7 @@ In all prompts, \texttt{\{rule\}} is: ``If the question cannot be answered (info
 
 \bibitem{cacioli2026} J.-P. Cacioli. Do LLMs know what they know? Measuring metacognitive efficiency with signal detection theory. arXiv:2603.25112v3, 2026.
 
-\bibitem{fanous2025} A.~Fanous, J.~Goldberg, A.~Agarwal, J.~Lin, A.~Zhou, S.~Xu, V.~Bikia, R.~Daneshjou, and S.~Koyejo. SycEval: Evaluating LLM sycophancy. arXiv:2502.08177, 2025.
+\bibitem{fanous2025} A.~Fanous, J.~Goldberg, A.~Agarwal, J.~Lin, A.~Zhou, S.~Xu, V.~Bikia, R.~Daneshjou, and S.~Koyejo. SycEval: Evaluating LLM sycophancy. \emph{Proceedings of the AAAI/ACM Conference on AI, Ethics, and Society}, 8(1):893--900, 2025.
 
 \bibitem{fleming2014} S.~M. Fleming and H.~C. Lau. How to measure metacognition. \emph{Frontiers in Human Neuroscience}, 8:443, 2014.
 
