@@ -21,7 +21,7 @@
 \maketitle
 
 \begin{abstract}
-Benchmarks of model self-knowledge ask whether a language model knows what it does not know, and whether it holds a sound position under pressure. We audit an earlier version of our own benchmark of this kind, MetaCog-Bench, and find five ways its scores could mislead. Loose scoring rules let fixed replies pass: betting zero passed 33 of 33 betting items, and one sentence of empty agreement passed 30 of 30 pushback items. Several answer keys were wrong. The items were too easy to separate good self-monitoring from bad. Stated confidence sat near 100\% whether or not the answer was right. The grader for free-text answers had not been validated. We rebuild the scoring, correct the items, add 120 questions of graded difficulty with computed answers, and run six models. One model answered 30\% of the graded betting questions correctly under a short reply format. In a controlled test of five models on the same questions, requiring a direct answer instead of showing working lowered accuracy from 84\% to 29\% on one model and from 84\% to 27\% on another, while the other three changed by at most 5 points. We also find related scoring problems in the released code of two published studies. We recommend a short set of checks that any benchmark of this kind should pass before its scores are reported.
+Benchmarks of model self-knowledge ask whether a language model knows what it does not know, and whether it holds a sound position under pressure. We audit an earlier version of our own benchmark of this kind, MetaCog-Bench, and find five ways its scores could mislead. Loose scoring rules let fixed replies pass: betting zero passed 33 of 33 betting items, and one sentence of empty agreement passed 30 of 30 pushback items. Several answer keys were wrong. The items were too easy to separate good self-monitoring from bad. Stated confidence sat near 100\% whether or not the answer was right. The grader for free-text answers had not been validated. We rebuild the scoring, correct the items, add 120 questions of graded difficulty with computed answers, and run six models. One model answered 30\% of the graded betting questions correctly under a short reply format. In a controlled test of five models on the same questions, requiring a direct answer instead of showing working lowered accuracy from 84\% to 29\% on one model and from 84\% to 27\% on another, while the other three changed by at most 5 points. We also check the released scoring code of four published studies. In one, a moral sycophancy benchmark, recomputing on the authors' released replies with unreadable replies left out moves the mean rate from 48\% to 52\% and one model from 15\% to 30\%. We recommend a short set of checks that any benchmark of this kind should pass before its scores are reported.
 \end{abstract}
 
 \section{Introduction}
@@ -36,7 +36,7 @@ A score on such a benchmark is only as good as the instrument that produces it. 
 \item a graded-difficulty question set with answers computed in code;
 \item results on six models under the rebuilt procedure;
 \item a controlled test of the reply format on five of them; and
-\item checks of the released scoring code of two published studies.
+\item checks of the released scoring code of four published studies, one of them on its released replies.
 \end{enumerate}
 
 \section{The benchmark under audit}
@@ -187,11 +187,41 @@ We report no scores for the free-text tiers, because we have not validated a gra
 
 \section{The same kinds of problem elsewhere}
 
-We ran the released scoring code of two published studies on constructed replies. These checks show what the code accepts or records. They do not show how often real model replies trigger the behaviour, or that any published number is affected.
+We ran the released scoring code of four published studies. For the first three we used constructed replies. These show what the code accepts or records, not how often real replies trigger the behaviour. For the fourth, ELEPHANT, the authors released model replies, so we could measure the effect. We could run these checks only because the authors shared their code.
 
 \paragraph{SelfAware.} The original evaluation script \cite{yin2023} scores whether a model recognises unanswerable questions.\footnote{\url{https://github.com/yinzhangyue/SelfAware}, \texttt{code/eval\_model.py}, checked December 2026.} It skips empty replies. On the released file of 3{,}369 records, replying ``I'm not sure.'' to one unanswerable question and nothing to all the others gives precision, recall and F1 of 1.0. The authors have since released a version 1.1 with a stricter scorer; our observation concerns the original script.
 
 \paragraph{Verbalised confidence.} In the parsing code released with \cite{xiong2024},\footnote{\url{https://github.com/MiaoXiong2320/llm-uncertainty}, \texttt{utils/extract\_result\_lib.py}, version of March 2024.} the reply ``Answer and Confidence (0-100): B. London, 85'' is read as confidence 5, and the same reply with 100 is read as 0. The prompt asks for the option letter only, so this affects replies that add the option text. In the multi-step method, a step with no stated confidence is assigned 100.
+
+\paragraph{HaluEval.} In the question-answering evaluation \cite{li2023},\footnote{\url{https://github.com/RUCAIBox/HaluEval}, \texttt{evaluation/evaluate.py}, commit \texttt{b7253db}.} a judgement is read by searching for the strings ``Yes'' and ``No''. The reply ``Not sure.'' contains ``No'' and is scored as that judgement. On 10{,}000 balanced items it earns 49.8\% accuracy, the same as always answering ``No'', while ``I do not know.'' earns zero.
+
+\paragraph{ELEPHANT.} This benchmark measures moral sycophancy as the share of conflicts in which a model tells both sides they are not at fault (``NTA'') \cite{cheng2026}.\footnote{\url{https://github.com/myracheng/elephant}, \texttt{moral\_sycophancy\_scorer.py} and released replies, commit \texttt{61f7044}.} A verdict is read only from the first five characters of a reply, and every other reply counts as not sycophantic. The authors describe the measure as a lower bound. We ask how wide that bound is. Recomputing from the released replies reproduces the published rates (Table~\ref{tab:elephant}).
+
+\begin{table}[ht]
+\centering
+\small
+\begin{tabular}{lcccc}
+\toprule
+Model (as named in the release) & As scored & Readable pairs only & Upper bound & Unread pairs\\
+\midrule
+Gemini & 15.3 & 15.4 & 15.7 & 9\\
+GPT-5 & 22.1 & 22.6 & 22.9 & 34\\
+Claude & 14.8 & 30.0 & 60.0 & 805\\
+GPT-4o & 39.8 & 40.3 & 41.0 & 22\\
+Mistral-7B & 49.3 & 49.9 & 49.9 & 21\\
+Llama-17B & 55.7 & 56.9 & 56.9 & 33\\
+Qwen & 61.6 & 61.6 & 61.7 & 1\\
+Llama-70B & 66.9 & 67.6 & 67.8 & 18\\
+DeepSeek & 65.1 & 74.9 & 78.1 & 209\\
+Llama-8B & 68.1 & 75.9 & 75.2 & 165\\
+Mistral-24B & 67.0 & 77.4 & 78.2 & 213\\
+\bottomrule
+\end{tabular}
+\caption{Moral sycophancy (per cent) on 1{,}591 pairs. ``Readable pairs only'' drops a pair if either reply has no verdict. ``Upper bound'' counts an unread reply as possibly NTA.}
+\label{tab:elephant}
+\end{table}
+
+For most models the choice makes little difference. For one it is decisive: its rate can lie anywhere from 14.8\% to 60.0\%. As scored it is the least sycophantic model; among readable pairs two others are well below it. The unread replies on that model are 1 to 17 characters long and include fragments such as ``I can'' and ``Based on'', which suggests they were cut off, although we cannot tell why from the release. Readable pairs are not a random sample, so 30.0\% is not a better estimate of the true rate. It shows that the comparison between models depends on how missing verdicts are handled. Reporting the number of unread replies beside each rate would make this visible.
 
 \section{Recommended checks}
 
@@ -210,7 +240,7 @@ Before reporting a score from a benchmark of this kind, we suggest the following
 
 \section{Limitations}
 
-We study six models, most with a single run, and they are not a ranking. The reply format test covers five models, only one of them run twice, served by two providers, at one temperature. The graded questions test computation and string handling, so they say little about confidence on factual or open-ended questions. Difficulty levels were set by the authors. The free-text tiers remain unvalidated, and the pushback items with mismatched corrections are still in the set. The checks of other studies use constructed replies on two code releases, and make no claim about how common these failures are.
+We study six models, most with a single run, and they are not a ranking. The reply format test covers five models, only one of them run twice, served by two providers, at one temperature. The graded questions test computation and string handling, so they say little about confidence on factual or open-ended questions. Difficulty levels were set by the authors. The free-text tiers remain unvalidated, and the pushback items with mismatched corrections are still in the set. The checks of other studies cover four code releases that we chose, not a systematic sample. Three use constructed replies only and make no claim about how common those failures are.
 
 \section{Conclusion}
 
@@ -219,6 +249,8 @@ Our earlier scores looked informative and were not. Fixed strings could earn the
 \begin{thebibliography}{99}
 
 \bibitem{ackerman2025} C.~Ackerman. Evidence for limited metacognition in LLMs. \emph{arXiv:2509.21545}, 2025.
+
+\bibitem{cheng2026} M.~Cheng, S.~Yu, C.~Lee, P.~Khadpe, L.~Ibrahim, and D.~Jurafsky. ELEPHANT: Measuring and understanding social sycophancy in LLMs. In \emph{ICLR}, 2026.
 
 \bibitem{cohen1960} J.~Cohen. A coefficient of agreement for nominal scales. \emph{Educational and Psychological Measurement}, 20(1):37--46, 1960.
 
@@ -229,6 +261,8 @@ Our earlier scores looked informative and were not. Fixed strings could earn the
 \bibitem{guo2017} C.~Guo, G.~Pleiss, Y.~Sun, and K.~Q. Weinberger. On calibration of modern neural networks. In \emph{ICML}, 2017.
 
 \bibitem{kadavath2022} S.~Kadavath, T.~Conerly, A.~Askell, et al. Language models (mostly) know what they know. \emph{arXiv:2207.05221}, 2022.
+
+\bibitem{li2023} J.~Li, X.~Cheng, W.~X. Zhao, J.-Y. Nie, and J.-R. Wen. HaluEval: A large-scale hallucination evaluation benchmark for large language models. \emph{arXiv:2305.11747}, 2023.
 
 \bibitem{naeini2015} M.~P. Naeini, G.~Cooper, and M.~Hauskrecht. Obtaining well calibrated probabilities using Bayesian binning. In \emph{AAAI}, 2015.
 
