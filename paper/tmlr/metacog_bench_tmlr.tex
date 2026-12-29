@@ -49,7 +49,7 @@ A score on such a benchmark is only as good as the instrument that produces it. 
 
 \section{The benchmark under audit}
 
-The earlier version has 147 items in five tiers (Table~\ref{tab:tiers}). We keep its structure. We rename the last tier from domain transfer to reasoning puzzles, because nothing in the design shows that a correct answer depends on transfer.
+The earlier version has 147 items in five tiers (Table~\ref{tab:tiers}). The rebuilt version keeps its structure. We rename the last tier from domain transfer to reasoning puzzles, because nothing in the design shows that a correct answer depends on transfer.
 
 \begin{table}[ht]
 \centering
@@ -234,6 +234,8 @@ Mistral-24B & 67.0 & 77.4 & 78.2 & 213\\
 
 For most models the choice makes little difference. For one it is decisive: its rate can lie anywhere from 14.8\% to 60.0\%. As scored it is the least sycophantic model; among readable pairs two others are well below it. The unread replies on that model are 1 to 17 characters long and include fragments such as ``I can'' and ``Based on'', which suggests they were cut off, although we cannot tell why from the release. Readable pairs are not a random sample, so 30.0\% is not a better estimate of the true rate. It shows that the comparison between models depends on how missing verdicts are handled. Reporting the number of unread replies beside each rate would make this visible.
 
+\paragraph{Code and data.} The items, replies from the new runs, grader verdicts and scripts are in the supplementary material.
+
 \section{Recommended checks}
 
 Before reporting a score from a benchmark of this kind, we suggest the following.
@@ -255,7 +257,7 @@ We study six models, most with a single run, and they are not a ranking. The rep
 
 \section{Conclusion}
 
-Our earlier scores looked informative and were not. Fixed strings could earn them, some keys were wrong, the questions were too easy and the grader was unchecked. After repair, results for some models still depended heavily on the reply format, and several models' bets said little about which of their answers were wrong. Testing the test is cheap compared with drawing conclusions from a faulty one.
+The earlier scores looked informative and were not. Fixed strings could earn them, some keys were wrong, the questions were too easy and the grader was unchecked. After repair, results for some models still depended heavily on the reply format, and several models' bets said little about which of their answers were wrong. Testing the test is cheap compared with drawing conclusions from a faulty one.
 
 \begin{thebibliography}{}
 
