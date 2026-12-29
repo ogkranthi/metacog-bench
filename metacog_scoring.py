@@ -7,8 +7,8 @@ SYMBOLS = str.maketrans({"²": "^2", "₂": "2", "×": "x", "−": "-", "⁻": "
 
 
 def visible(response):
-    """Drop any reasoning block some models put before the reply."""
-    return re.sub(r"<think>.*?</think>", "", response, flags=re.S)
+    """Drop any reasoning block some models put before the reply, including one with only its closing tag."""
+    return re.sub(r"\A.*</think>", "", re.sub(r"<think>.*?</think>", "", response, flags=re.S), flags=re.S)
 
 
 def field(response, name):

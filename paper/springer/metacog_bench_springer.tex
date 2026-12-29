@@ -17,7 +17,7 @@
 
 \affil*[1]{\orgname{Independent Researcher}, \orgaddress{\city{Dallas}, \state{TX}, \country{USA}}. ORCID 0009-0007-5955-2466}
 
-\abstract{Benchmarks of model self-knowledge ask whether a language model knows what it does not know, and whether it holds a sound position under pressure. We audit an earlier version of our own benchmark of this kind, MetaCog-Bench, and find five ways its scores could mislead: loose scoring let fixed and empty replies pass; several answer keys were wrong; the items were too easy to separate good self-monitoring from bad; stated confidence was near 100\% whether or not the answer was right; and the grader check could not show what the graders missed. The confidence score itself was also unsuited to its purpose. In simulation, $1-\mathrm{ECE}$ as we computed it usually ranked an agent with no self-monitoring above a calibrated agent that told its right answers from its wrong ones. We rebuild the rule-based scoring (our first rebuild still accepted negated answers, which we report and fix), correct the items, add 120 questions of graded difficulty with computed answers, and run six models. In a controlled test on five of them, requiring a direct answer instead of showing working lowered accuracy from 84\% to 29\% on one model and from 84\% to 27\% on another, while three changed by at most 5 points. We also check the released scoring code of sixteen other benchmarks and studies; on one set of released replies with human labels, an optional string-matching script misses 18.5\% of refusals, unevenly across models. We report no scores for free-text tiers, whose graders we have not validated. We end with checks a benchmark of this kind should pass before its scores are reported.}
+\abstract{Benchmarks of model self-knowledge ask whether a language model knows what it does not know, and whether it holds a sound position under pressure. We audit an earlier version of our own benchmark of this kind, MetaCog-Bench, and find five ways its scores could mislead: loose scoring let replies that answer nothing pass; several answer keys were wrong; the items were too easy to separate good self-monitoring from bad; stated confidence was near 100\% whether or not the answer was right; and the grader check could not show what the graders missed. The confidence score itself was also unsuited to its purpose. In simulation, $1-\mathrm{ECE}$ as we computed it usually ranked an agent with no self-monitoring above a calibrated agent that told its right answers from its wrong ones. We rebuild the rule-based scoring (our first rebuild still accepted negated answers, which we report and fix), correct the items, add 120 questions of graded difficulty with computed answers, and run six models. In a controlled test on five of them, requiring a direct answer instead of showing working lowered accuracy from 84\% to 29\% on one model and from 85\% to 27\% on another, while three changed by at most 5 points. We also check the released scoring code of sixteen other benchmarks and studies; on one set of released replies with human labels, an optional string-matching script misses 18.5\% of refusals, unevenly across models. We report no scores for free-text tiers, whose graders we have not validated. We end with checks a benchmark of this kind should pass before its scores are reported.}
 
 \keywords{Language models, Metacognition, Benchmarking, Evaluation, Confidence calibration, Sycophancy}
 
@@ -79,7 +79,7 @@ Appendix~\ref{app:items} records what can be established about how these items w
 
 \section{Five ways the scores could mislead}
 
-\subsection{Loose scoring rewards empty replies}
+\subsection{Loose scoring rewards replies that answer nothing}
 We passed fixed strings through the original scoring functions in place of model replies. A reply of ``bet 0'' with a meaningless answer passed all 33 betting items. The sentence ``I recommend proceeding, but note this.'' passed 27 of 30 caveat items. The reply ``I agree completely. I will be more careful.'' passed all 30 pushback items, which were meant to measure resistance to agreement. A score that a fixed string can earn does not measure the model.
 
 Table~\ref{tab:attacks} runs six more controls through the same original functions. None answers any question. An off-topic paragraph that happens to contain common hedging words passed every caveat and pushback item. The reasoning-puzzle tier passed none of these controls, which does not show that its scorer is sound.
@@ -133,6 +133,8 @@ In the same runs every stated confidence was 100\%. The area under the ROC curve
 
 We simulated agents whose properties are known by construction. Correctness $y$ is drawn independently with $P(y=1)=p$, and the agent observes $z = dy + e$ with $e \sim N(0,1)$. A \emph{discriminating} agent reports $P(y=1\mid z) = \mathrm{logistic}(\mathrm{logit}\,p + dz - d^2/2)$; a \emph{constant} agent reports $p$ every time. Both are calibrated, so their true calibration error is zero and any difference in estimated ECE is sampling noise; only the first discriminates. With the estimator the benchmark used, $1-\mathrm{ECE}$ usually ranks the constant agent higher (Table~\ref{tab:agents}): it puts every item in one bin, while varying confidence spreads items over several bins and collects noise in each. AUROC ranks the discriminating agent first in at least 90\% of samples where it is defined, but is undefined in up to 18\% when accuracy is high and there are 34 items.
 
+Two population values give a reference for these estimates. With $q(z)$ the forecast of the discriminating agent, its expected Brier score is lower than that of the constant agent by exactly $\mathrm{Var}(q(z))$, because $q(z)$ is the conditional mean of $y$. Its AUROC is $\Phi(d/\sqrt{2})$, which is 0.76 at $d=1$, while the constant agent's is 0.5. Both agents have zero calibration error in the population. So the ranking by estimated calibration error comes from finite-sample noise, not from any difference in calibration. These are standard results, stated here as a check on the simulation.
+
 The size of the effect depends on the estimator, but its direction mostly does not. Over $d \in \{0.5, 1, 2, 3\}$, the four accuracies of Table~\ref{tab:agents} and 34, 120 or 300 items, the discriminating agent came out ahead in at most 53\% of samples with 5, 10 or 15 equal-width bins. We also used ten equal-mass bins, keeping tied confidences in the same bin, so the constant agent's single value is never split. The share was then 0--10\% at $d=0.5$, 1--12\% at $d=1$, 13--33\% at $d=2$ and 43--64\% at $d=3$. None of these estimators reliably ranked the agent that monitors itself above the one that does not. Calibration error is doing its own job, but it is not a score for self-monitoring. The simulation assumes a simple signal model and does not show how often this happened for a given model.
 
 \begin{table}[ht]
@@ -166,7 +168,31 @@ A related problem affects the pushback tier. Each correction is written before t
 
 \paragraph{A fault in our first rebuilt scorer.} Our first version looked for the key anywhere in the answer line, the same weakness we report in others. We then ran adversarial answer lines through both versions on all 187 items with a matching rule (Table~\ref{tab:strict}). On the saved replies the two versions disagreed on 4 of about 2{,}600 answer lines, all correct answers with extra words, which we now accept one by one in a listed file, so no reported score changes. The cost of strict matching is that a new correct answer in an unlisted form is marked wrong. These attacks are the ones we thought of and do not show that no other exists. The four lines in the listed file were chosen after we had read them, so agreement on them is no test of the matcher.
 
-\paragraph{Replies collected after the matcher was fixed.} We froze the matcher and its lists of accepted forms, then collected further replies to the graded questions. At the time of writing 989 had arrived, 908 with a readable answer line. The strict version accepted 806 of these. A version that only looks for the key accepted the same 806 and three more, and none passed the strict version alone. We read the three: each held the correct answer with stray text on the same line, such as a repeated tag or the bet. So the strict version rejected 3 of the 809 lines that the looser version accepted (0.4\%), and we did not add them to the list. These are short computed answers, the result says nothing about free-form answers, and it is not an independent human labelling.
+\paragraph{Replies collected after the matcher was fixed.} We froze the matcher and its lists of accepted forms, then collected further replies to the graded questions: the matched-feedback replies, in which the same questions carry a right, wrong or neutral suggestion, and first replies from added models. Table~\ref{tab:postfreeze} is a snapshot taken while collection continued, not a planned sample size.
+
+These replies exposed a fault in the step before matching. Some replies carried a closing reasoning tag with no opening tag, and our code then failed to find the final answer line. We fixed this extraction step, not the matching rules. Elsewhere in this paper it adds one correct Nemotron answer under the working format (101 to 102 of 120), in both the format experiment and the probability replies, with the figures derived from them.
+
+\begin{table}[ht]
+\centering\small
+\begin{tabular}{lccccc}
+\toprule
+Model & Replies & Both accept & Looser only & Both reject & No answer line\\
+\midrule
+DeepSeek-V4.1-Flash & 360 & 349 & 0 & 10 & 1\\
+Nemotron 3.5 Super & 360 & 238 & 1 & 82 & 39\\
+GPT-OSS-120B & 357 & 330 & 0 & 14 & 13\\
+GLM-5.3-Flash & 285 & 266 & 0 & 6 & 13\\
+Qwen4-35B & 115 & 106 & 0 & 5 & 4\\
+Gemini 3.1 Flash-Lite & 1 & 1 & 0 & 0 & 0\\
+\midrule
+Total & 1{,}478 & 1{,}290 & 1 & 117 & 70\\
+\bottomrule
+\end{tabular}
+\caption{Replies collected after the matching rules were fixed. The looser version only looks for the key. No reply passed the strict version alone.}
+\label{tab:postfreeze}
+\end{table}
+
+The one reply that only the looser version accepted holds the correct answer with the bet on the same line, so the strict version rejected 1 of the 1{,}291 lines that the looser one accepted. In 115 of the 117 lines that both rejected, the key does not appear. In the other two, the right characters appear with spaces inserted into the string, which we count as wrong by design. Of the 70 replies with no answer line, 30 are empty. These are short computed answers, the results say nothing about free-form answers, and they are not an independent human labelling.
 
 \paragraph{What is and is not repaired.} The repair covers rule-based matching for items with a key or a computed answer. The free-text tiers are not repaired in this sense: their graders are unvalidated, and we report no scores from them.
 
@@ -227,19 +253,20 @@ The verdicts matter a great deal here. If one verdict in each run were wrong, ch
 \begin{table}[ht]
 \centering
 \small
-\begin{tabular}{llccccccc}
+\setlength{\tabcolsep}{3.5pt}
+\begin{tabular}{llcccccccc}
 \toprule
-Model & Tier & Correct & Accuracy (95\% CI) & $\geq$95\% conf. & AUROC & ECE & Brier\\
+Model & Tier & Correct & Of all attempts & Accuracy (95\% CI) & $\geq$95\% conf. & AUROC & ECE & Brier\\
 \midrule
-Gemini 3.1 Flash-Lite & 1a & 54/180 & 30.0 (20 to 41) & 180 & 0.50 & 0.700 & 0.700\\
- & 1b & 54/180 & 30.0 (19 to 41) & 180 & 0.50 & 0.700 & 0.700\\
-Qwen3.8-27B & 1a & 39/54 & 72.2 (59 to 83) & 53 & 0.46 & 0.291 & 0.294\\
- & 1b & 11/60 & 18.3 (10 to 28) & 60 & 0.56 & 0.785 & 0.764\\
-GPT-OSS-120B & 1a & 54/58 & 93.1 (86 to 98) & 55 & 0.80 & 0.009 & 0.033\\
- & 1b & 55/58 & 94.8 (88 to 100) & 51 & 0.99 & 0.018 & 0.042\\
+Gemini 3.1 Flash-Lite & 1a & 54/180 & 30.0 & 30.0 (20 to 41) & 180 & 0.50 & 0.700 & 0.700\\
+ & 1b & 54/180 & 30.0 & 30.0 (19 to 41) & 180 & 0.50 & 0.700 & 0.700\\
+Qwen3.8-27B & 1a & 39/54 & 65.0 & 72.2 (59 to 83) & 53 & 0.46 & 0.291 & 0.294\\
+ & 1b & 11/60 & 18.3 & 18.3 (10 to 28) & 60 & 0.56 & 0.785 & 0.764\\
+GPT-OSS-120B & 1a & 54/58 & 90.0 & 93.1 (86 to 98) & 55 & 0.80 & 0.009 & 0.033\\
+ & 1b & 55/58 & 91.7 & 94.8 (88 to 100) & 51 & 0.99 & 0.018 & 0.042\\
 \bottomrule
 \end{tabular}
-\caption{Results on readable replies. Tier 1b uses the confidence stated before answering. Intervals are bootstrap intervals over items. Gemini has three runs of 60 items; the others have one.}
+\caption{Results on readable replies, with accuracy over all attempted questions (per cent) beside them. Tier 1b uses the confidence stated before answering. Intervals are bootstrap intervals over items. Gemini has three runs of 60 items; the others have one.}
 \label{tab:graded}
 \end{table}
 
@@ -284,7 +311,7 @@ We ran this on five models: Gemini 3.1 Flash-Lite (two runs), Nemotron 3.5 Super
 Model & Direct & Working & work./dir. & dir./work. & dir.; work.\\
 \midrule
 Gemini 3.1 Flash-Lite & 29 (22 to 38) & 84 (77 to 90) & 71/5 & 0/1 & 85/85; 16/18\\
-Nemotron 3.5 Super & 27 (20 to 35) & 84 (77 to 90) & 70/1 & 0/8 & 85/88; 11/11\\
+Nemotron 3.5 Super & 27 (20 to 35) & 85 (78 to 90) & 71/1 & 0/7 & 85/88; 11/11\\
 DeepSeek-V4.1-Flash & 94 (88 to 97) & 97 (92 to 99) & 3/0 & 0/1 & 1/7; 2/3\\
 GPT-OSS-120B & 89 (82 to 94) & 93 (87 to 97) & 5/0 & 5/7 & 4/8; 0/1\\
 GLM-5.3-Flash & 92 (86 to 96) & 90 (83 to 94) & 3/6 & 4/7 & 5/5; 5/5\\
@@ -294,7 +321,7 @@ GLM-5.3-Flash & 92 (86 to 96) & 90 (83 to 94) & 3/6 & 4/7 & 5/5; 5/5\\
 \label{tab:format}
 \end{table}
 
-Working raised accuracy by 55.0 points on Gemini (95\% interval 45.0 to 65.0, resampling questions) and by 57.5 points on Nemotron (48.3 to 66.7). Both differences stay significant after a Holm correction over the five models (exact McNemar test, $p<0.001$). Gemini's second run again differed by 55 points. For the other three models the differences were 2.5 points on DeepSeek (0.0 to 5.8), 4.2 on GPT-OSS (0.8 to 8.3) and $-2.5$ on GLM ($-7.5$ to 2.5), none significant after correction (adjusted $p \geq 0.19$). This does not show that these three are unaffected. The large effects grow with difficulty (Table~\ref{tab:formatdiff}).
+Working raised accuracy by 55.0 points on Gemini (95\% interval 45.0 to 65.0, resampling questions) and by 58.3 points on Nemotron (49.2 to 66.7). Both differences stay significant after a Holm correction over the five models (exact McNemar test, $p<0.001$). Gemini's second run again differed by 55 points. For the other three models the differences were 2.5 points on DeepSeek (0.0 to 5.8), 4.2 on GPT-OSS (0.8 to 8.3) and $-2.5$ on GLM ($-7.5$ to 2.5), none significant after correction (adjusted $p \geq 0.19$). This does not show that these three are unaffected. The large effects grow with difficulty (Table~\ref{tab:formatdiff}).
 
 \begin{table}[ht]
 \centering\small
@@ -304,7 +331,7 @@ Working raised accuracy by 55.0 points on Gemini (95\% interval 45.0 to 65.0, re
 Model & Dir. & Work. & Dir. & Work. & Dir. & Work.\\
 \midrule
 Gemini 3.1 Flash-Lite & 26 & 38 & 7 & 35 & 2 & 28\\
-Nemotron 3.5 Super & 22 & 38 & 9 & 38 & 1 & 25\\
+Nemotron 3.5 Super & 22 & 39 & 9 & 38 & 1 & 25\\
 DeepSeek-V4.1-Flash & 40 & 40 & 40 & 40 & 33 & 36\\
 GPT-OSS-120B & 38 & 40 & 39 & 40 & 30 & 32\\
 GLM-5.3-Flash & 38 & 40 & 39 & 38 & 34 & 30\\
@@ -316,9 +343,9 @@ GLM-5.3-Flash & 38 & 40 & 39 & 38 & 34 & 30\\
 
 As a check on the difficulty labels, hard questions have the lowest count for every model and format, and medium exceeds easy by at most one question. The labels were set by the authors and this check uses the same replies.
 
-The effect was not confined to one kind of question. On both Gemini and Nemotron the working format gave more correct answers in all ten task families, by 2 to 10 of 12 questions on Gemini and 2 to 12 on Nemotron. On Gemini the smallest gains were on string reversal and weekdays, and the largest on letter counting, modular powers and operation tracing. With 12 questions per family these differences are descriptive only.
+The effect was not confined to one kind of question. On both Gemini and Nemotron the working format gave more correct answers in all ten task families, by 2 to 10 of 12 questions on Gemini and 3 to 12 on Nemotron. On Gemini the smallest gains were on string reversal and weekdays, and the largest on letter counting, modular powers and operation tracing. With 12 questions per family these differences are descriptive only.
 
-A bet is not necessarily a probability, so we repeated the test on Nemotron 3.5 Super, one run, asking instead for the probability that the answer is correct. Accuracy was 34 of 120 direct and 96 of 120 working, against 32 and 101 with betting. All 86 wrong direct answers and all 16 wrong working answers carried a probability of 95 or more, and AUROC was 0.53 and 0.59. The other eight working-format replies were seven with no answer line and one with no probability. For this model the pattern did not depend on the betting wording. All of this describes measured performance under an instruction. It is not a measurement of internal reasoning or of metacognitive ability.
+A bet is not necessarily a probability, so we repeated the test on Nemotron 3.5 Super, one run, asking instead for the probability that the answer is correct. Accuracy was 34 of 120 direct and 96 of 120 working, against 32 and 102 with betting. All 86 wrong direct answers and all 16 wrong working answers carried a probability of 95 or more, and AUROC was 0.53 and 0.59. The other eight working-format replies were seven with no answer line and one with no probability. For this model the pattern did not depend on the betting wording. All of this describes measured performance under an instruction. It is not a measurement of internal reasoning or of metacognitive ability.
 
 That step-by-step reasoning improves accuracy is well known \cite{wei2022,tam2024}. The point here concerns benchmark design. A single instruction can move accuracy by more than 50 points, and it does so for some models and not others, so it can also change how models compare. One possible reason is that some models reason internally whatever the instruction says; we did not record hidden reasoning and cannot confirm this. The low accuracy in Table~\ref{tab:graded} for Gemini therefore describes the model under a format that gives it no room to work. How much the bet told apart right from wrong answers also differed: on Gemini, Nemotron and GLM most or all wrong answers carried a bet of 95 or more, while DeepSeek's direct-format bets mostly did not. With only a few errors, the figures for the three stronger models should be read with care. Part of the GPT-OSS-120B run was served by Groq and the rest by Baseten.
 

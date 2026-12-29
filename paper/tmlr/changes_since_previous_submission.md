@@ -33,3 +33,5 @@ Also added: control replies against all original scorers, paired intervals and c
 - Added a difficulty-order check, confidence-update findings and the outcome categories for the probability wording.
 - Equal-mass calibration error now keeps tied confidences together; the simulation paragraph is corrected.
 - Added a matcher check on replies collected after the matching rules were fixed, a task-family breakdown of the format effect, and a shorter abstract.
+- Fixed a reply-extraction fault (a closing reasoning tag without an opening tag hid the answer line). Nemotron working-format counts rise from 101 to 102 of 120 in two experiments.
+- Added a table of replies collected after the matching rules were fixed, the Brier and AUROC population values, and accuracy over all attempts.
