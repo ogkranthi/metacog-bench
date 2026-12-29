@@ -36,3 +36,4 @@ Also added: control replies against all original scorers, paired intervals and c
 - Fixed a reply-extraction fault (a closing reasoning tag without an opening tag hid the answer line). Nemotron working-format counts rise from 101 to 102 of 120 in two experiments.
 - Added a table of replies collected after the matching rules were fixed, the Brier and AUROC population values, and accuracy over all attempts.
 - Added the matched-feedback results (three models with complete data), exact model identifiers, and a note that the aspirin key was a naming-standard correction.
+- The matched-feedback reading now rests on the comparison with the no-suggestion arm; the planned adoption difference is reported as descriptive, with per-arm counts and missing replies.

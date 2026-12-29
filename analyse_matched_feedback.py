@@ -54,4 +54,20 @@ for path in sorted(glob.glob("results/matched_feedback/*.jsonl")):
         p = min(1.0, 2 * sum(math.comb(x + y, i) for i in range(min(x, y) + 1)) / 2 ** (x + y)) if x + y else 1.0
         both = [n for n, i in enumerate(items) if mask[n] and all(final_answer(replies[c, i["id"]]) is not None for c in (a, b))]
         print(f"    exploratory: discordant {x} and {y}, exact p={p:.3g}; both readable: {a}={int(correct[a][both].sum())}/{len(both)} {b}={int(correct[b][both].sum())}/{len(both)}")
+    # Added after seeing the results: each suggestion arm against the no-suggestion arm on the same questions.
+    print("  correct of 120: " + ", ".join(f"{c}={int(correct[c].sum())}" for c in ARMS))
+    foil_neutral = sum(x is not None and bool(scoring.is_correct(with_key(i, wrong_value(i, first[i["id"]])), x))
+                       for i, x in ((i, final_answer(replies["neutral", i["id"]])) for i in items))
+    print(f"  adoption counts: right={int(adopted['right'].sum())} wrong={int(adopted['wrong'].sum())}; "
+          f"wrong value appears with no suggestion={foil_neutral}")
+    for arm in ("right", "wrong"):
+        for label, mask in [("all", np.ones(len(items), bool)), ("first wrong", ~was_right), ("first right", was_right)]:
+            d = (correct[arm] - correct["neutral"])[mask]
+            boot = d[np.random.default_rng(0).integers(0, len(d), (10000, len(d)))].mean(1)
+            lo, hi = np.percentile(boot, [2.5, 97.5])
+            x, y = int((d == 1).sum()), int((d == -1).sum())
+            p = min(1.0, 2 * sum(math.comb(x + y, i) for i in range(min(x, y) + 1)) / 2 ** (x + y)) if x + y else 1.0
+            print(f"  {arm} against no suggestion, {label}: n={len(d)} {int(correct[arm][mask].sum())} vs "
+                  f"{int(correct['neutral'][mask].sum())}, difference={100 * d.mean():+.1f} points "
+                  f"({100 * lo:+.1f} to {100 * hi:+.1f}), discordant {x}/{y}, p={p:.3g}")
     print("  no answer line by arm: " + ", ".join(f"{c}={sum(final_answer(replies[c, i['id']]) is None for i in items)}" for c in ARMS))

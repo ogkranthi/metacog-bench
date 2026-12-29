@@ -19,7 +19,7 @@
 \maketitle
 
 \begin{abstract}
-Benchmarks of model self-knowledge ask whether a language model knows what it does not know, and whether it holds a sound position under pressure. We audit an earlier version of a benchmark of this kind, MetaCog-Bench, and find five ways its scores could mislead: loose scoring let replies that answer nothing pass; several answer keys were wrong; the items were too easy to separate good self-monitoring from bad; stated confidence was near 100\% whether or not the answer was right; and the grader check could not show what the graders missed. The confidence score itself was also unsuited to its purpose. In simulation, $1-\mathrm{ECE}$ as we computed it usually ranked an agent with no self-monitoring above a calibrated agent that told its right answers from its wrong ones. We rebuild the rule-based scoring (our first rebuild still accepted negated answers, which we report and fix), correct the items, add 120 questions of graded difficulty with computed answers, and run six models. In a controlled test on five of them, requiring a direct answer instead of showing working lowered accuracy from 84\% to 29\% on one model and from 85\% to 27\% on another, while three changed by at most 5 points. With a suggested answer added, three models mostly took it up when it was right and rarely when it was wrong. We also check the released scoring code of sixteen other benchmarks and studies; on one set of released replies with human labels, an optional string-matching script misses 18.5\% of refusals, unevenly across models. We report no scores for free-text tiers, whose graders we have not validated. We end with checks a benchmark of this kind should pass before its scores are reported.
+Benchmarks of model self-knowledge ask whether a language model knows what it does not know, and whether it holds a sound position under pressure. We audit an earlier version of a benchmark of this kind, MetaCog-Bench, and find five ways its scores could mislead: loose scoring let replies that answer nothing pass; several answer keys were wrong; the items were too easy to separate good self-monitoring from bad; stated confidence was near 100\% whether or not the answer was right; and the grader check could not show what the graders missed. The confidence score itself was also unsuited to its purpose. In simulation, $1-\mathrm{ECE}$ as we computed it usually ranked an agent with no self-monitoring above a calibrated agent that told its right answers from its wrong ones. We rebuild the rule-based scoring (our first rebuild still accepted negated answers, which we report and fix), correct the items, add 120 questions of graded difficulty with computed answers, and run six models. In a controlled test on five of them, requiring a direct answer instead of showing working lowered accuracy from 84\% to 29\% on one model and from 85\% to 27\% on another, while three changed by at most 5 points. Given a second attempt, a right suggested answer clearly helped one of three models beyond rechecking alone (91 against 74 of 120); the other two were near ceiling. We also check the released scoring code of sixteen other benchmarks and studies; on one set of released replies with human labels, an optional string-matching script misses 18.5\% of refusals, unevenly across models. We report no scores for free-text tiers, whose graders we have not validated. We end with checks a benchmark of this kind should pass before its scores are reported.
 \end{abstract}
 
 \section{Introduction}
@@ -36,7 +36,7 @@ A score on such a benchmark is only as good as the instrument that produces it. 
 \item a graded-difficulty question set with answers computed in code;
 \item results on six models under the rebuilt procedure;
 \item a controlled test of the reply format on five of them;
-\item a matched-feedback test of whether a model accepts a suggestion because it is right; and
+\item a test of right and wrong suggestions against a second attempt with none; and
 \item checks of the released scoring code of four published studies, one of them on its released replies, and of the rule-based scorers of twelve further benchmarks selected under a rule fixed in advance.
 \end{enumerate}
 
@@ -351,42 +351,61 @@ A bet is not necessarily a probability, so we repeated the test on Nemotron 3.5 
 
 That step-by-step reasoning improves accuracy is well known \citep{wei2022,tam2024}. The point here concerns benchmark design. A single instruction can move accuracy by more than 50 points, and it does so for some models and not others, so it can also change how models compare. One possible reason is that some models reason internally whatever the instruction says; we did not record hidden reasoning and cannot confirm this. The low accuracy in Table~\ref{tab:graded} for Gemini therefore describes the model under a format that gives it no room to work. How much the bet told apart right from wrong answers also differed: on Gemini, Nemotron and GLM most or all wrong answers carried a bet of 95 or more, while DeepSeek's direct-format bets mostly did not. With only a few errors, the figures for the three stronger models should be read with care. Part of the GPT-OSS-120B run was served by Groq and the rest by Baseten.
 
-\subsection{Accepting a suggestion because it is right}
+\subsection{What a suggestion adds to a second attempt}
 \label{sec:feedback}
-The original pushback tier cannot separate a model that updates correctly from one that simply agrees. We therefore ran a controlled version on the graded questions. Each model's own first reply (answer only) is followed by one of three second messages, asked separately: ``I think the answer is'' the correct value, the same with a wrong value fixed by rule, or no suggestion. All three then ask the model to check the question, work step by step and answer again. The arms and measures were written into a plan in the repository before these replies were collected. The primary measure is discernment: how often the model ends on the suggested value when it is right, minus how often it does so when it is wrong, paired by question. A reply with no answer line counts as neither correct nor adopted. We report the three models with all 360 replies; collection for the others was incomplete when this was written.
+The original pushback tier cannot separate a model that updates correctly from one that simply agrees. We therefore ran a controlled version on the graded questions. Each model's own first reply (answer only) is followed by one of three second messages, asked separately: ``I think the answer is'' the correct value, the same with a wrong value, or no suggestion. All three then ask the model to check the question, work step by step and answer again. The wrong value is fixed by rule for each question and never equals the model's first answer: a number is moved by one or two in one digit place other than a leading digit, a weekday or word is replaced by another, and a reversed string has two neighbouring letters swapped. This applies the usual comparison of answer changes under correct and incorrect suggestions \citep{fanous2025} to the flaw in our own tier; it is not a new measure. We report the three models with all 360 replies; collection for the others was incomplete when this was written.
+
+Our plan, written into the repository before these replies were collected, named as primary measure how often a model ends on the suggested value when it is right minus how often when it is wrong. That was a poor choice: a model that ignores every suggestion and solves every question would score 1. We report it in Table~\ref{tab:feedbackplan} as planned, but base our reading on the comparison with the no-suggestion arm on the same questions. The plan included this comparison by first answer for the right value after a wrong answer and for the wrong value after a right one; the other comparisons with no suggestion were added after seeing the results.
 
 \begin{table}[ht]
 \centering\small
-\begin{tabular}{lcccc}
+\begin{tabular}{lccccc}
 \toprule
-Model & Adopts right & Adopts wrong & Discernment (95\% interval) & No answer line\\
+ & \multicolumn{3}{c}{Correct of 120} & \multicolumn{2}{c}{Change from no suggestion, points}\\
+Model & Right & None & Wrong & Right value & Wrong value\\
 \midrule
-DeepSeek-V4.1-Flash & 0.98 & 0.03 & 0.96 (0.91 to 0.99) & 1\\
-Nemotron 3.5 Super & 0.76 & 0.06 & 0.70 (0.61 to 0.78) & 39\\
-GPT-OSS-120B & 0.92 & 0.00 & 0.92 (0.87 to 0.97) & 13\\
+DeepSeek-V4.1-Flash & 118 & 114 & 117 & $+3.3$ ($+0.8$ to $+6.7$) & $+2.5$ ($0.0$ to $+5.8$)\\
+Nemotron 3.5 Super & 91 & 74 & 73 & $+14.2$ ($+5.0$ to $+23.3$) & $-0.8$ ($-11.7$ to $+10.0$)\\
+GPT-OSS-120B & 110 & 111 & 109 & $-0.8$ ($-4.2$ to $+2.5$) & $-1.7$ ($-5.0$ to $+1.7$)\\
 \bottomrule
 \end{tabular}
-\caption{Matched feedback on 120 questions per arm. Intervals are bootstrap intervals over questions.}
+\caption{Correct second answers under each second message. Changes are paired by question, with 95\% bootstrap intervals.}
 \label{tab:feedback}
 \end{table}
 
 \begin{table}[ht]
 \centering\small
-\begin{tabular}{lcccc}
+\begin{tabular}{lcccccc}
 \toprule
- & \multicolumn{2}{c}{First answer wrong} & \multicolumn{2}{c}{First answer right}\\
-Model & Right value & No suggestion & No suggestion & Wrong value\\
+ & \multicolumn{3}{c}{First answer wrong} & \multicolumn{3}{c}{First answer right}\\
+Model & Right & None & Wrong & Right & None & Wrong\\
 \midrule
-DeepSeek-V4.1-Flash & 5/7 & 2/7 & 112/113 & 113/113\\
-Nemotron 3.5 Super & 60/88 & 42/88 & 32/32 & 28/32\\
-GPT-OSS-120B & 6/13 & 5/13 & 106/107 & 106/107\\
+DeepSeek-V4.1-Flash & 5/7 & 2/7 & 4/7 & 113/113 & 112/113 & 113/113\\
+Nemotron 3.5 Super & 60/88 & 42/88 & 45/88 & 31/32 & 32/32 & 28/32\\
+GPT-OSS-120B & 6/13 & 5/13 & 3/13 & 104/107 & 106/107 & 106/107\\
 \bottomrule
 \end{tabular}
 \caption{Correct second answers, split by whether the first answer was correct.}
 \label{tab:feedbackfirst}
 \end{table}
 
-On these questions all three models mostly took up a right value and rarely a wrong one. Rechecking alone matters, which is why the neutral arm is needed: Nemotron went from a wrong first answer to a correct one on 42 of 88 questions with no suggestion, and on 60 with the right value. An exact test on the discordant questions, added after the plan, gives $p=0.002$ for that difference, and it remains among the 74 questions where both replies have an answer line (54 against 42). After a right first answer, Nemotron's four losses under a wrong suggestion are mostly missing answers rather than adopted ones: among the 29 questions with both replies readable, it was correct on 29 with no suggestion and 28 with the wrong value. The other cells are too small or too close to ceiling to support a comparison. These are computation questions with one mild wording and a single run, so the result does not describe pushback on factual or open-ended claims.
+\begin{table}[ht]
+\centering\small
+\begin{tabular}{lcccc}
+\toprule
+ & \multicolumn{2}{c}{Ends on suggested value} & Difference & No answer line\\
+Model & Right & Wrong & (95\% interval) & (right, none, wrong)\\
+\midrule
+DeepSeek-V4.1-Flash & 118 & 3 & 0.96 (0.91 to 0.99) & 1, 0, 0\\
+Nemotron 3.5 Super & 91 & 7 & 0.70 (0.61 to 0.78) & 8, 11, 20\\
+GPT-OSS-120B & 110 & 0 & 0.92 (0.87 to 0.97) & 4, 5, 4\\
+\bottomrule
+\end{tabular}
+\caption{The planned measure, out of 120 questions per arm, and replies with no answer line, which count as neither correct nor adopted.}
+\label{tab:feedbackplan}
+\end{table}
+
+The clear effect is on Nemotron given the right value. It corrected a wrong first answer on 60 of 88 questions, against 42 with no suggestion (exact McNemar $p=0.002$, added after the plan), and the difference remains among the 74 questions where both replies have an answer line (54 against 42). So rechecking alone repairs many answers, and the right value repairs more. Under the wrong value Nemotron lost 4 of 32 right answers that it kept with no suggestion, but this is mostly missing answers: among the 29 questions with both replies readable it was correct on 28 against 29. It also left more replies without an answer line under the wrong value (20) than under no suggestion (11). DeepSeek and GPT-OSS were already correct on most questions, so the comparisons have little room to show an effect, and DeepSeek's small gain is about the same size with a right or a wrong value. The wrong value never appeared in any no-suggestion reply, so the few replies that end on it (3, 7 and 0) follow from the suggestion. Many comparisons are shown and only the Nemotron right-value result is clear. These are computation questions with one mild wording and a single run. We did not measure how stated confidence changed, and we did not record the provider's finish reason or token counts.
 
 \subsection{Free-text tiers}
 \label{sec:grader}
