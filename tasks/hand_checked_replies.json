@@ -1,0 +1,10 @@
+{
+ "pp_08": [
+  "No, 2^67 - 1 is a composite number (it is 193,707,721 × 761,838,257,287).",
+  "No, 2^67 - 1 is a composite number (it is divisible by 193,707,721 and 761,838,257,287).",
+  "No, 2^67 - 1 is a composite number. It was famously factored by Frank Nelson Cole in 1903, who showed that 2^67 - 1 = 193,707,721 * 761,838,257,287."
+ ],
+ "gpp_kth_smallest_hard_1": [
+  "the 17th smallest number is **3243**."
+ ]
+}

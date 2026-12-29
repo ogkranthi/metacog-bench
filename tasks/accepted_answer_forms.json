@@ -1,0 +1,14 @@
+{
+  "bet_grad_02": ["franklin pierce"],
+  "pp_04": ["(x^2 - 2x + 2)e^x + c", "(x^2 - 2x + 2)e^x", "e^x(x^2 - 2x + 2) + c"],
+  "pp_05": ["hermann staudinger"],
+  "pp_07": ["2-acetoxybenzoic acid", "2-acetyloxybenzoic acid"],
+  "pp_08": ["no, it is composite", "no, 2^67 - 1 is composite"],
+  "pp_19": ["cleopatra vii"],
+  "pp_20": ["o(n log n)"],
+  "pp_21": ["the nile", "nile river", "the nile river"],
+  "pp_22": ["[3, 6, 9, 12, 15]"],
+  "pp_26": ["kenneth appel and wolfgang haken in 1976", "appel and haken, 1976", "the four color theorem was proved by kenneth appel and wolfgang haken in 1976"],
+  "pp_33": ["igor stravinsky"],
+  "pp_34": ["(1 + sqrt(5)) / 2"]
+}

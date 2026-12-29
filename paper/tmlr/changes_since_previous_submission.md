@@ -22,3 +22,9 @@ Also added: control replies against all original scorers, paired intervals and c
 - Added a check of the rule-based scorers of twelve further benchmarks, selected under a rule written before reading their code, with the script and the excluded candidates.
 - The comparison of the original runs now computes every measure on the same 29 items.
 - Added a measurement on the released XSTest replies: its string-matching labels against its human labels.
+- Strict answer matching: the first rebuilt scorer accepted negated or hedged answers. Both versions are now tested against the same attacks.
+- The earlier 100-reply keyword audit is now described, with what it could not detect.
+- XSTest: prior work by its authors is credited; safe and unsafe prompts are shown separately.
+- Original runs: conditional on unchecked verdicts, with a label-error analysis and a leave-one-out constant baseline.
+- Probability wording added for one model.
+

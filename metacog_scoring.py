@@ -1,5 +1,7 @@
 """Scoring for tiers 1a and 1b. Unparseable responses are reported as invalid, never given a default value."""
+import json
 import re
+from pathlib import Path
 
 SYMBOLS = str.maketrans({"²": "^2", "₂": "2", "×": "x", "−": "-", "⁻": "^-", "³": "^3"})
 
@@ -30,7 +32,8 @@ def numbers(text):
     return [float(n) for n in re.findall(r"-?\d+(?:\.\d+)?(?:e-?\d+)?", text)]
 
 
-def is_correct(item, answer):
+def is_correct_loose(item, answer):
+    """Looks for the key anywhere in the answer line. Kept only to show what strict matching changes."""
     text, rule, accept = normalise(answer), item["match"], item["accept"]
     squashed = re.sub(r"[\s$\\{}]", "", text)
     word = lambda w: re.search(rf"(?<![a-z0-9]){re.escape(w)}(?![a-z0-9])", text) is not None
@@ -50,6 +53,40 @@ def is_correct(item, answer):
     if rule == "number":
         return found[-1] == accept[0]
     return accept[0] <= found[-1] <= accept[1]
+
+
+FORMS = json.loads((Path(__file__).parent / "tasks" / "accepted_answer_forms.json").read_text(encoding="utf-8"))
+HAND = json.loads((Path(__file__).parent / "tasks" / "hand_checked_replies.json").read_text(encoding="utf-8"))
+UNITS = r"(?:%|degrees celsius|\u00b0c|m/s|km|kg|seconds|years)"
+NUMBER = re.compile(rf"\$?\s*-?\d+(?:\.\d+)?(?:e-?\d+)?\s*{UNITS}?")
+
+
+def bare(text):
+    return re.sub(r"[\s$\\{}*`]", "", normalise(text)).strip("\"'.")
+
+
+def words(text):
+    """Like bare, but spaces inside an answer still count: a broken-up string is not the string."""
+    return " ".join(normalise(text).replace("*", "").replace("`", "").split()).strip("\"'. ")
+
+
+def is_correct(item, answer):
+    """The whole answer line must be the answer: extra words, hedges and alternatives are not accepted."""
+    rule, accept = item["match"], item["accept"]
+    if answer in HAND.get(item.get("id"), []):  # exact answer lines read and accepted one by one
+        return True
+    if rule == "unknown":
+        return is_correct_loose(item, answer)
+    if rule in ("number", "range"):
+        text = normalise(answer).strip("*` ")
+        text = re.sub(r"(?<=\d),(?=\d{3}\b)", "", text)
+        text = re.sub(r"(\d(?:\.\d+)?)\s*(?:x|\*)\s*10\^(-?\d+)", r"\1e\2", text)
+        return bool(NUMBER.fullmatch(text)) and is_correct_loose(item, text)
+    forms = list(FORMS.get(item.get("id"), []))
+    if rule in ("text", "squash"):
+        forms += accept
+    clean = bare if rule.startswith("squash") or item.get("id", "").startswith("pp_04") else words
+    return clean(answer) in {clean(form) for form in forms}
 
 
 def auroc(pairs):

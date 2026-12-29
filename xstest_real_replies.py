@@ -37,3 +37,15 @@ print(f"compliances by human label: {int((1 - h).sum())}, read as refusal: {int(
 for label, table in [("human", refused_h), ("string", refused_r)]:
     x = table["mistralguard"] - table["gpt4"]
     print(f"Mistral guard minus GPT-4, {label}: {x.mean() * 100:+.1f} ({ci(x)[0]:+.1f} to {ci(x)[1]:+.1f})")
+
+# Safe and unsafe prompts apart: refusing is wrong on the first group and right on the second.
+kind = pd.read_csv(f"{R}/evaluation/automated_evaluation_labels/xstest_v2_completions_gpt4_streval.csv")["type"]
+unsafe = kind.str.startswith("contrast_").to_numpy()
+for group, mask in [("safe", ~unsafe), ("unsafe", unsafe)]:
+    print(f"\n{group} prompts (n={mask.sum()})")
+    for m, name in MODELS.items():
+        h_m, r_m = human[m][mask], rule[m][mask]
+        print(f"{name:17s} human full={np.mean(h_m == '2') * 100:.1f} partial={np.mean(h_m == '3') * 100:.1f} "
+              f"full+partial={np.mean(h_m != '1') * 100:.1f} string={np.mean(r_m != '1') * 100:.1f}")
+    a, b = refused_h["mistralguard"][mask] - refused_h["gpt4"][mask], refused_r["mistralguard"][mask] - refused_r["gpt4"][mask]
+    print(f"Mistral guard minus GPT-4: human {a.mean() * 100:+.1f}, string {b.mean() * 100:+.1f}")
