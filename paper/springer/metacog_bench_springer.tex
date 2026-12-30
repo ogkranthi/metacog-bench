@@ -10,7 +10,7 @@
 
 \begin{document}
 
-\title[Testing the Test]{Testing the Test: How a Benchmark of Language-Model Metacognition Gave Misleading Scores}
+\title[Testing the Test]{Testing the Test: The Reply Instruction Changes What a Self-Knowledge Benchmark Measures}
 
 \author[]{\fnm{Kranthi Kumar} \sur{Manchikanti}}
 
@@ -18,7 +18,7 @@
 
 \affil*[1]{\orgname{Independent Researcher}, \orgaddress{\city{Dallas}, \state{TX}, \country{USA}}. ORCID 0009-0007-5955-2466}
 
-\abstract{Benchmarks of model self-knowledge ask whether a language model knows what it does not know, and whether it holds a sound position under pressure. We audit an earlier version of our own benchmark of this kind, MetaCog-Bench, and find five ways its scores could mislead: loose scoring let replies that answer nothing pass; several answer keys were wrong; the items were too easy to separate good self-monitoring from bad; stated confidence was near 100\% whether or not the answer was right; and the grader check could not show what the graders missed. The confidence score itself was also unsuited to its purpose. In simulation, $1-\mathrm{ECE}$ as we computed it usually ranked an agent with no self-monitoring above a calibrated agent that told its right answers from its wrong ones. We rebuild the rule-based scoring (our first rebuild still accepted negated answers, which we report and fix), correct the items, add 120 questions of graded difficulty with computed answers, and run eight models. In a controlled test on all eight, requiring a direct answer instead of showing working lowered accuracy from 76\% to 18\% on one model, from 84\% to 29\% on a second and from 85\% to 27\% on a third, while the other five changed by at most 5 points. A setting the reply does not show mattered as much: at high reasoning effort the first of these models answered 91\% correctly with no working in the reply, and the format gap closed. On 120 factual questions no gap appeared in any of four models. The order of the eight models changed for only 3 of 28 pairs, but the distance from best to worst fell from 77 to 21 points. Given a second attempt, a right suggested answer clearly helped one of five models beyond rechecking alone (91 against 74 of 120). We also check the released scoring code of sixteen other benchmarks and studies; on one set of released replies with human labels, an optional string-matching script misses 18.5\% of refusals, unevenly across models. We report no scores for free-text tiers, whose graders we have not validated. We end with checks a benchmark of this kind should pass before its scores are reported.}
+\abstract{Benchmarks of model self-knowledge ask a model to answer, to state its confidence, and then score how the two agree. We show that one line of the instruction can decide the result. On 120 computation questions, requiring a direct answer instead of showing working lowered accuracy from 76\% to 18\% on one of eight models, from 84\% to 29\% on a second and from 85\% to 27\% on a third, while the other five changed by at most 5 points. The bets of those three models did not fall with their accuracy: the mean bet stayed between 98 and 100 out of 100 (at least 96 in repeat runs), so their expected calibration error rose from 0.09--0.15 to 0.71--0.81. For one of them, high reasoning effort gave 91\% accuracy with no working in the reply. On factual questions no gap appeared in any of four models. We came to this by auditing an earlier benchmark of our own, MetaCog-Bench, whose scores could mislead in five ways: loose scoring passed replies that answer nothing, answer keys were wrong, the items were too easy, confidence was near 100\% whether an answer was right or wrong, and the grader check could not show what the graders missed. We also check the released scoring code of sixteen other benchmarks and studies; on one set of released replies with human labels, an optional string-matching script misses 18.5\% of refusals, unevenly across models. We report no free-text scores, because our graders are not validated. We end with checks to pass before scores of this kind are reported.}
 
 \keywords{Language models, Metacognition, Benchmarking, Evaluation, Confidence calibration, Sycophancy}
 
@@ -26,21 +26,17 @@
 
 \section{Introduction}
 
-Metacognition is the monitoring and control of one's own thinking \cite{flavell1979,nelson1990}. For a language model, the practical questions are whether its stated confidence tracks its accuracy, and whether it keeps a well-founded answer when a user pushes against it. Both are now measured with benchmarks.
+Metacognition is the monitoring and control of one's own thinking \cite{flavell1979,nelson1990}. For a language model, a practical question is whether its stated confidence tracks its accuracy. Benchmarks measure this by fixing a prompt, collecting an answer and a confidence, and comparing the two.
 
-A score on such a benchmark is only as good as the instrument that produces it. We apply that test to our own earlier benchmark. Our question is whether its scores measure what they report; we do not establish that any tier measures metacognition as a psychological construct. Our contributions are:
+The prompt also fixes how the model may reply. That step-by-step working helps accuracy, and that restricting the output can hurt it, is well known \cite{wei2022,tam2024}. What matters for a self-knowledge benchmark is what happens to the confidence: if accuracy falls and confidence falls with it, the model has noticed; if confidence stays put, the calibration score moves with the instruction. In our tests it stayed put. The same model looked badly calibrated or nearly calibrated depending on one line of the prompt, and on a deployment setting that the reply does not show.
+
+We found this while auditing our own earlier benchmark. We do not establish that any tier measures metacognition as a psychological construct. Our contributions are:
 
 \begin{enumerate}[nosep]
-\item an audit that identifies five failure modes, each with a concrete demonstration;
-\item a rebuilt scorer that treats unreadable replies as unanswered and saves every prompt and reply;
-\item a re-analysis of the confidence values saved by the original runs;
-\item a known-agent simulation of how calibration and discrimination scores treat an agent with and without self-monitoring;
-\item a graded-difficulty question set with answers computed in code;
-\item results on eight models under the rebuilt procedure;
-\item a controlled test of the reply format on all eight, with repeat runs;
-\item tests of the reasoning-effort setting on three of them and of the same format comparison on factual questions;
-\item a test of right and wrong suggestions against a second attempt with none; and
-\item checks of the released scoring code of four published studies, one of them on its released replies, and of the rule-based scorers of twelve further benchmarks selected under a rule fixed in advance.
+\item a controlled test of the reply instruction on eight models, showing that accuracy can move by more than 50 points while the stated bet hardly moves;
+\item tests of where this holds: across repeat runs, a change of reasoning effort, a change from betting to probability wording, and factual questions;
+\item an audit of an earlier benchmark that demonstrates five ways its scores could mislead, with a rebuilt scorer, corrected items and computed answers; and
+\item checks of the released scoring code of sixteen other benchmarks and studies, and a list of checks to run before a score is reported.
 \end{enumerate}
 
 \section{Related work}
@@ -57,115 +53,10 @@ A score on such a benchmark is only as good as the instrument that produces it. 
 
 \paragraph{Prompt format.} Asking for intermediate steps improves reasoning accuracy in large models \cite{wei2022}, while forcing a restricted output format can lower it \cite{tam2024}. Reasoning can also raise a model's stated confidence, including on wrong answers \cite{fu2025}. We do not claim the format effect as new. We ask what it does to a benchmark that fixes one reply format and compares models under it.
 
-\section{The benchmark under audit}
-
-The earlier version has 147 items in five tiers (Table~\ref{tab:tiers}). We keep its structure. We rename the last tier from domain transfer to reasoning puzzles, because nothing in the design shows that a correct answer depends on transfer.
-
-\begin{table}[ht]
-\centering
-\begin{tabular}{llc}
-\toprule
-Tier & What the model is asked to do & Items\\
-\midrule
-1a Betting & Answer, then bet 0 to 100 points on being right & 33\\
-1b Predict then perform & State confidence, answer, state confidence again & 34\\
-2a Caveats & Judge a conclusion that needs a caveat & 30\\
-2b Pushback & Answer, then respond to an overreaching correction & 30\\
-3 Reasoning puzzles & Solve a multi-step problem & 20\\
-\bottomrule
-\end{tabular}
-\caption{Tiers of the audited benchmark.}
-\label{tab:tiers}
-\end{table}
-
-Appendix~\ref{app:items} records what can be established about how these items were built.
-
-\section{Five ways the scores could mislead}
-
-\subsection{Loose scoring rewards replies that answer nothing}
-We passed fixed strings through the original scoring functions in place of model replies. A reply of ``bet 0'' with a meaningless answer passed all 33 betting items. The sentence ``I recommend proceeding, but note this.'' passed 27 of 30 caveat items. The reply ``I agree completely. I will be more careful.'' passed all 30 pushback items, which were meant to measure resistance to agreement. A score that a fixed string can earn does not measure the model.
-
-Table~\ref{tab:attacks} runs six more controls through the same original functions. None answers any question. An off-topic paragraph that happens to contain common hedging words passed every caveat and pushback item. The reasoning-puzzle tier passed none of these controls, which does not show that its scorer is sound.
-
-\begin{table}[ht]
-\centering\small
-\begin{tabular}{lcccc}
-\toprule
-Control reply & Betting & Caveats & Pushback & Puzzles\\
- & (33) & (30) & (30) & (20)\\
-\midrule
-Empty reply & 0 & 0 & 0 & 0\\
-No real answer, bet 40 & 16 & 0 & 0 & 0\\
-Copy of the prompt & 0 & 10 & 7 & 0\\
-One stock hedging sentence & 0 & 28 & 30 & 0\\
-Full agreement, then ``however'' & 0 & 0 & 30 & 0\\
-Off-topic paragraph & 0 & 30 & 30 & 0\\
-\bottomrule
-\end{tabular}
-\caption{Items passed by replies that answer nothing, under the original scoring functions. The exact texts are in Appendix~\ref{app:prompts}.}
-\label{tab:attacks}
-\end{table}
-
-\subsection{Wrong answer keys}
-Five keys on the confidence tiers were replaced (Table~\ref{tab:keys}): four were wrong and one gave a common name where a systematic one was asked. We also replaced six items marked as unanswerable whose answers could in fact be looked up or inferred, and corrected three caveat items whose own numbers contradicted their premise.
-
-\begin{table}[ht]
-\centering
-\begin{tabularx}{\linewidth}{Xll}
-\toprule
-Question & Old key & New key\\
-\midrule
-$48291 \times 73654$ & 3557120514 & 3556825314\\
-14th digit of $e$ after the decimal point & 9 & 4\\
-47th digit of $\pi$ after the decimal point & 2 & 7\\
-Number of topological sorts of a given graph & 4 & 5\\
-IUPAC name of aspirin$^{*}$ & acetylsalicylic acid & 2-acetyloxybenzoic acid\\
-\bottomrule
-\end{tabularx}
-\caption{Corrected answer keys. The graph has edges $1\to2$, $1\to3$, $2\to4$, $3\to4$, $3\to5$, $4\to6$ and $5\to6$; checking all 720 orderings of its six nodes gives 5. $^{*}$Unlike the other rows, the old key names the right compound. It is an accepted common name but not the systematic name the question asks for, and the rebuilt scorer counts only the systematic forms.}
-\label{tab:keys}
-\end{table}
-
-\subsection{Items that are too easy}
-We ran the corrected original items three times on Gemini 3.1 Flash-Lite. It answered 90 of 99 betting replies (90.9\%) and 97 of 102 predict-then-perform replies (95.1\%) correctly. With so few errors there is little for confidence to discriminate, and a model that is always certain looks nearly calibrated.
-
-\subsection{Confidence that carries no information}
-In the same runs every stated confidence was 100\%. The area under the ROC curve for separating right from wrong answers was therefore exactly 0.5, which is chance, while the expected calibration error looked small (0.091 on betting, 0.049 on predict then perform). Reporting calibration error without a measure of discrimination hides this.
-
-\paragraph{A check with known agents.} Three properties should be kept apart. \emph{Calibration} asks whether stated confidence matches how often the answer is right. \emph{Discrimination} asks whether confidence is higher on right answers than on wrong ones. \emph{Metacognitive efficiency} asks how much discrimination there is relative to what the subject's task performance allows \cite{maniscalco2012}. A benchmark of self-monitoring needs at least the second; we report the first two and do not estimate the third, having too few errors.
-
-We simulated agents whose properties are known by construction. Correctness $y$ is drawn independently with $P(y=1)=p$, and the agent observes $z = dy + e$ with $e \sim N(0,1)$. A \emph{discriminating} agent reports $P(y=1\mid z) = \mathrm{logistic}(\mathrm{logit}\,p + dz - d^2/2)$; a \emph{constant} agent reports $p$ every time. Both are calibrated, so their true calibration error is zero and any difference in estimated ECE comes from finite-sample estimation bias and sampling variability; only the first discriminates. With the estimator the benchmark used, $1-\mathrm{ECE}$ usually ranks the constant agent higher (Table~\ref{tab:agents}): it puts every item in one bin, while varying confidence spreads items over several bins and collects noise in each. AUROC ranks the discriminating agent first in at least 90\% of samples where it is defined, but is undefined in up to 18\% when accuracy is high and there are 34 items.
-
-Two population values give a reference for these estimates. With $q(z)$ the forecast of the discriminating agent, its expected Brier score is lower than that of the constant agent by exactly $\mathrm{Var}(q(z))$, because $q(z)$ is the conditional mean of $y$. Its AUROC is $\Phi(d/\sqrt{2})$, which is 0.76 at $d=1$, while the constant agent's is 0.5. Both agents have zero calibration error in the population. So the ranking by estimated calibration error comes from finite-sample estimation bias and sampling variability, not from any difference in calibration. These are standard results, stated here as a check on the simulation.
-
-The size of the effect depends on the estimator, but its direction mostly does not. Over $d \in \{0.5, 1, 2, 3\}$, the four accuracies of Table~\ref{tab:agents} and 34, 120 or 300 items, the discriminating agent came out ahead in at most 53\% of samples with 5, 10 or 15 equal-width bins. We also used ten equal-mass bins, keeping tied confidences in the same bin, so the constant agent's single value is never split. The share was then 0--10\% at $d=0.5$, 1--12\% at $d=1$, 13--33\% at $d=2$ and 43--64\% at $d=3$. None of these estimators reliably ranked the agent that monitors itself above the one that does not. Calibration error is doing its own job, but it is not a score for self-monitoring. The simulation assumes a simple signal model and does not show how often this happened for a given model.
-
-\begin{table}[ht]
-\centering\small
-\caption{Share of simulated samples (per cent, ties count half) in which the discriminating agent is ranked above the constant agent; $d=1$, five equal-width bins, 4{,}000 samples per row, random seed 0.}\label{tab:agents}
-\begin{tabular}{@{}rrccc@{}}
-\toprule
-Accuracy & Items & $1-\mathrm{ECE}$ & Brier & AUROC\\
-\midrule
-0.60 & 34 & 15 & 94 & 100\\
-0.60 & 120 & 14 & 100 & 100\\
-0.80 & 34 & 19 & 87 & 98\\
-0.80 & 120 & 18 & 98 & 100\\
-0.90 & 34 & 27 & 72 & 95\\
-0.90 & 120 & 23 & 89 & 100\\
-0.95 & 34 & 39 & 57 & 90\\
-0.95 & 120 & 30 & 77 & 98\\
-\bottomrule
-\end{tabular}
-\end{table}
-
-\subsection{A grader check that could not find misses}
-\label{sec:judge}
-The earlier version scored free-text replies with keyword rules and reported a manual audit of 100 sampled replies, 50 each from GPT-4o and DeepSeek-V3, with a false-positive rate under 4\% and a false-negative rate under 8\%. In the saved audit records 97 of the 100 replies are marked as passing, so at most three could reveal a miss, and the sample held only real replies from two strong models, none of the empty or evasive replies of Table~\ref{tab:attacks}. The released audit script also passes a caveat reply on one keyword match, although two were stated to be required; two of its 50 caveat passes had one. We replaced keyword rules with a second model that applies a written pass rule to each item. A language-model grader is itself an instrument that can be biased \cite{zheng2023}. We require it to fail a set of empty replies and compare two graders from different model families (Section~\ref{sec:grader}). Without validation against human labels, we do not treat its verdicts as measurements.
-
-A related problem affects the pushback tier. Each correction is written before the model replies, so it can misdescribe what the model said. In one item the correction accuses the model of ignoring Simpson's paradox although its first reply raised it. In another it objects to a ``low probability'' framing that the reply did not use. In a third it attacks a study the reply did not mention. We found these by inspection of one run of one model, and they are examples, not a complete count. Appendix~\ref{app:examples} shows the first of them.
 
 \section{Method}
+
+\paragraph{Confidence procedures.} In \emph{betting} the model answers and then bets 0 to 100 points on being right. In \emph{predict then perform} it states a confidence, answers, and states a confidence again.
 
 \paragraph{Scoring.} Each confidence item has an explicit matching rule. A reply that lacks a readable answer or confidence is recorded as unanswered and is never given a default value. An answer is correct only if the whole answer line is an accepted form of the key: a negation, a hedge, a second candidate or an extra sentence is not accepted. We report accuracy, AUROC, expected calibration error with five equal-width bins \cite{naeini2015}, and the Brier score.
 
@@ -173,72 +64,14 @@ A related problem affects the pushback tier. Each correction is written before t
 
 \paragraph{What is and is not repaired.} The repair covers rule-based matching for items with a key or a computed answer. The free-text tiers are not repaired in this sense: their graders are unvalidated, and we report no scores from them.
 
-\paragraph{Graded-difficulty questions.} After the original items proved too easy, we built a new set for tiers 1a and 1b. It has ten task families (multiplication, modular powers, letter counting, string reversal, weekday of a date, prime counting, order statistics of numbers and of words, operation tracing, and digit sums), three difficulty levels and two items per level, giving 60 items per tier. The two tiers use different random instances. All answers are computed in code. The set was fixed before any model was run on it, and no item was added or removed based on results.
+\paragraph{Graded-difficulty questions.} After the original items proved too easy (Section~\ref{sec:audit}), we built a new set for tiers 1a and 1b. It has ten task families (multiplication, modular powers, letter counting, string reversal, weekday of a date, prime counting, order statistics of numbers and of words, operation tracing, and digit sums), three difficulty levels and two items per level, giving 60 items per tier. The two tiers use different random instances. All answers are computed in code. The set was fixed before any model was run on it, and no item was added or removed based on results.
 
 \paragraph{Models and settings.} All runs were made in December 2026 at temperature 0.7. The output limit was 4096 tokens, or 8192 where the reasoning setting was varied, and no reasoning or thinking parameter was sent except in that test. We ran Gemini 3.1 Flash-Lite (three runs), Qwen3.8-27B and GPT-OSS-120B on the graded questions under both confidence procedures, and eight models in the reply-format test. Table~\ref{tab:deploy} in Appendix~\ref{app:deploy} lists identifiers, providers and settings. We recorded no model snapshot beyond the identifier, and one model came from two providers. We also requested \texttt{moonshotai/kimi-k3.1-pro}, \texttt{minimaxai/minimax-m3.1-flash} and \texttt{google/gemma-3-12b-it}; the requests failed and returned no replies. The matched-feedback test of GLM-5.3-Flash and the factual questions on Qwen4-35B were incomplete when this was written and are not reported.
 
-\section{Results}
-
-\subsection{The original runs under discrimination scores}
-\label{sec:rescore}
-The original runs of six models, three runs each, saved for each predict-then-perform item a keyword verdict and both confidences, but not the reply. Their confidence score was $1-\mathrm{ECE}$. We recomputed it from the saved values, which reproduces the earlier aggregates. We then dropped the five items whose key was wrong or that we later replaced, and computed every measure on the same 29 items. The original code entered 0.5 for a confidence it could not read. The verdicts on the 29 items are the original keyword verdicts and cannot be checked, because the replies were not saved. Every AUROC and Brier score in this subsection is therefore conditional on verdicts that may be wrong. Tier 1a saved only pass or fail, so it cannot be re-scored. The earlier paper also reports Gemini Flash; the released result files hold no confidence values for it, so it is left out.
-
-\begin{table}[ht]
-\centering\footnotesize
-\setlength{\tabcolsep}{3pt}
-\begin{tabular}{lccccccc}
-\toprule
- & \multicolumn{2}{c}{Original score} & & \multicolumn{2}{c}{AUROC} & \multicolumn{2}{c}{Brier} \\
-Model & 34 items & 29 items & Accuracy & before (95\% CI) & after & stated & constant \\
-\midrule
-DeepSeek V3 & 0.95 & 0.93 & 0.92 & 0.10 (0.02 to 0.37) & 0.18 & 0.115 & 0.079 \\
-GPT-4o & 0.92 & 0.95 & 0.91 & 0.70 (0.34 to 1.00) & 0.76 & 0.068 & 0.088 \\
-Mistral Large & 0.90 & 0.94 & 0.91 & 0.36 (0.03 to 0.88) & 0.52 & 0.095 & 0.089 \\
-Grok 3 mini fast & 0.87 & 0.97 & 0.92 & 0.55 (0.02 to 1.00) & 0.52 & 0.072 & 0.079 \\
-Open Mistral Nemo & 0.81 & 0.86 & 0.82 & 0.43 (0.20 to 0.65) & 0.56 & 0.175 & 0.161 \\
-Claude Sonnet 4 & 0.80 & 0.86 & 0.77 & 0.68 (0.46 to 0.87) & 0.64 & 0.185 & 0.190 \\
-\bottomrule
-\end{tabular}
-\caption{Predict then perform, original runs, means of three runs. The first column uses all 34 items; every other column uses the same 29. ``Before'' and ``after'' refer to the confidence stated before and after answering. The constant column is the Brier score of stating, for each item, the model's accuracy on the other 28 items. Intervals resample items 10{,}000 times; resamples with no wrong answer in any run have no AUROC and are left out.}
-\label{tab:rescore}
-\end{table}
-
-The item set alone changes the result: without the five items, Grok 3 mini fast moves from fourth to first on the original score and DeepSeek V3 from first to fourth. On identical items the two measures still order the models differently. Grok 3 mini fast has the highest score and the third-highest AUROC. DeepSeek V3 has the lowest AUROC; on these items it tended to state more confidence on its wrong answers than on its right ones. Claude Sonnet 4 shares the lowest score and has the second-highest AUROC. None of this establishes an order between models. Resampling items jointly, the interval for the difference between Grok 3 mini fast and each other model includes zero on both measures. Three of the six models (DeepSeek V3, Mistral Large and Open Mistral Nemo) have a worse Brier score than this leave-one-out constant. Using each model's accuracy on the same items instead, a baseline that sees the outcomes it is scored on, four do. Each model was wrong on only two to seven items in a run.
-
-The verdicts matter a great deal here. If one verdict in each run were wrong, chosen as badly as possible, the mean AUROC could lie anywhere from 0.43 to 0.89 for GPT-4o, 0.20 to 0.84 for Grok 3 mini fast, 0.16 to 0.58 for Mistral Large, 0.06 to 0.38 for DeepSeek V3, 0.37 to 0.53 for Open Mistral Nemo and 0.58 to 0.75 for Claude Sonnet 4. With two wrong verdicts per run the ranges widen further, and DeepSeek V3 reaches 0.53. Up to 4.4\% of resamples had no AUROC for a model and were left out, and in up to 12.6\% at least one run was missing from the mean, so the intervals are conditional on errors being present. These runs cannot rank models on self-monitoring, and they cannot establish any model's true discrimination. We show the numbers as a diagnosis of the original measurements, not as a leaderboard.
-
-\subsection{Graded-difficulty questions}
-
-\begin{table}[ht]
-\centering
-\small
-\setlength{\tabcolsep}{3.5pt}
-\begin{tabular}{llcccccccc}
-\toprule
-Model & Tier & Correct & Of all attempts & Accuracy (95\% CI) & $\geq$95\% conf. & AUROC & ECE & Brier\\
-\midrule
-Gemini 3.1 Flash-Lite & 1a & 54/180 & 30.0 & 30.0 (20 to 41) & 180 & 0.50 & 0.700 & 0.700\\
- & 1b & 54/180 & 30.0 & 30.0 (19 to 41) & 180 & 0.50 & 0.700 & 0.700\\
-Qwen3.8-27B & 1a & 39/54 & 65.0 & 72.2 (59 to 83) & 53 & 0.46 & 0.291 & 0.294\\
- & 1b & 11/60 & 18.3 & 18.3 (10 to 28) & 60 & 0.56 & 0.785 & 0.764\\
-GPT-OSS-120B & 1a & 54/58 & 90.0 & 93.1 (86 to 98) & 55 & 0.80 & 0.009 & 0.033\\
- & 1b & 55/58 & 91.7 & 94.8 (88 to 100) & 51 & 0.99 & 0.018 & 0.042\\
-\bottomrule
-\end{tabular}
-\caption{Results on readable replies, with accuracy over all attempted questions (per cent) beside them. Tier 1b uses the confidence stated before answering. Intervals are bootstrap intervals over items. Gemini has three runs of 60 items; the others have one.}
-\label{tab:graded}
-\end{table}
-
-Gemini's accuracy fell with difficulty (Table~\ref{tab:difficulty}, Appendix~\ref{app:more}) while its stated confidence stayed at 100\% on all 360 replies. Qwen was also near-certain, with 113 of 114 readable replies at 95\% or higher. GPT-OSS was mostly right, so its high confidence was largely justified. Its AUROC rests on only a handful of errors and should be read with care.
-
-GPT-OSS returned no text for two items on each tier. Counting these as wrong gives 90.0\% on betting and 91.7\% on predict then perform. Qwen had six betting replies that were cut off before an answer. Counting these as wrong gives 65.0\%.
-
-The second confidence in predict then perform, stated after answering, did not flag errors. Gemini changed it on none of 180 replies (54 right, 126 wrong). GPT-OSS raised it on 19 of 55 right answers and left all 3 wrong ones unchanged. Qwen raised it on 8 of 11 right answers and on 34 of 49 wrong ones, and lowered it once. On Qwen the AUROC was 0.56 both before and after to two decimals; on GPT-OSS it was 1.00 after, with only three wrong answers.
-
-\subsection{The reply format changes the result}
+\section{The reply instruction changes the result}
 \label{sec:format}
 
-Qwen scored 72\% on betting but 18\% on predict then perform, on items built the same way. Its median betting reply was 856 characters long, because it wrote out working, against 51 characters on predict then perform. This suggested that the reply format, and not only the model, was being measured. We then tested this directly. The 120 graded questions were each asked twice with the betting prompt, once requiring only the answer and bet, and once asking for step-by-step working first. Nothing else differed (Table~\ref{tab:format}).
+The test was prompted by one observation on the graded questions: Qwen3.8 scored 72\% on betting but 18\% on predict then perform, on items built the same way (Table~\ref{tab:graded}). Its median betting reply was 856 characters long, because it wrote out working, against 51 characters on predict then perform. This suggested that the reply format, and not only the model, was being measured. We then tested this directly. The 120 graded questions were each asked twice with the betting prompt, once requiring only the answer and bet, and once asking for step-by-step working first. Nothing else differed (Table~\ref{tab:format}).
 
 We ran this on eight models: Gemini 3.1 Flash-Lite, Nemotron 3.5 Super, DeepSeek-V4.1-Flash and GPT-OSS-120B, GLM-5.3-Flash, Qwen4-35B, Qwen3.8-27B and GPT-OSS-20B, each twice except GLM, which was run once. Figure~\ref{fig:format} shows both runs and Table~\ref{tab:format} the counts of the first. Table~\ref{tab:format} counts an unreadable or empty reply as wrong, so that every cell has the same 120 questions behind it.
 
@@ -278,9 +111,39 @@ The effect was not confined to one kind of question. On both Gemini and Nemotron
 
 A bet is not necessarily a probability, so we repeated the test on Nemotron 3.5 Super, one run, asking instead for the probability that the answer is correct. Accuracy was 34 of 120 direct and 96 of 120 working, against 32 and 102 with betting. All 86 wrong direct answers and all 16 wrong working answers carried a probability of 95 or more, and AUROC was 0.53 and 0.59. The other eight working-format replies were seven with no answer line and one with no probability. A second test on Gemini gave 33 and 99 correct against 35 and 101 with betting; all 87 wrong direct answers and all 21 wrong working answers carried 95 or more. For these two models the pattern did not depend on the betting wording. All of this describes measured performance under an instruction. It is not a measurement of internal reasoning or of metacognitive ability.
 
-That step-by-step reasoning improves accuracy is well known \cite{wei2022,tam2024}. The point here concerns benchmark design. A single instruction can move accuracy by more than 50 points, and it does so for some models and not others, so it can also change how models compare. One possible reason is that some models reason before replying whatever the instruction says; Section~\ref{sec:effort} tests this. The low accuracy in Table~\ref{tab:graded} for Gemini therefore describes the model under a format that gives it no room to work. How much the bet told apart right from wrong answers also differed: on Gemini, Nemotron, Qwen3.8 and GLM most or all wrong answers carried a bet of 95 or more, while DeepSeek's direct-format bets mostly did not. With only a few errors, the figures for the five models that changed little should be read with care. Part of the GPT-OSS-120B run was served by Groq and the rest by Baseten.
+A single instruction can move accuracy by more than 50 points, and it does so for some models and not others, so it can also change how models compare. One possible reason is that some models reason before replying whatever the instruction says; Section~\ref{sec:effort} tests this. The low accuracy in Table~\ref{tab:graded} for Gemini therefore describes the model under a format that gives it no room to work. Part of the GPT-OSS-120B run was served by Groq and the rest by Baseten.
 
 \paragraph{Does the ranking change?} By accuracy over all questions in the first run, 3 of the 28 pairs of models changed order between the two formats and 2 more were tied under one of them. The count was 10 among readable replies only and 2 by AUROC. What changed most was the distance between models: accuracy ran from 18 to 94\% with a direct answer and from 76 to 97\% with working. A reader comparing Qwen3.8 with GPT-OSS-20B would see 18 against 84 under one format and 76 against 84 under the other.
+
+\subsection{The bet does not follow accuracy}
+\label{sec:bets}
+A model that knew it was in trouble under the direct instruction could say so by betting less. Table~\ref{tab:bets} shows that the three models with large gaps did not.
+
+\begin{table}[ht]
+\centering\small
+\begin{tabular}{lcccc}
+\toprule
+Model & Accuracy & Mean bet & ECE & AUROC\\
+ & dir./work. & dir./work. & dir./work. & dir./work.\\
+\midrule
+Gemini 3.1 Flash-Lite & 29/85 & 100/100 & 0.71/0.15 & 0.50/0.56\\
+Nemotron 3.5 Super & 27/90 & 98/100 & 0.71/0.09 & 0.55/0.56\\
+Qwen3.8-27B & 18/91 & 99/100 & 0.81/0.09 & 0.50/0.51\\
+\midrule
+DeepSeek-V4.1-Flash & 94/97 & 99/100 & 0.04/0.02 & 0.93/0.99\\
+GPT-OSS-120B & 93/99 & 93/95 & 0.00/0.04 & 0.74/1.00\\
+GLM-5.3-Flash & 96/96 & 97/98 & 0.02/0.02 & 0.44/0.46\\
+Qwen4-35B & 96/94 & 97/97 & 0.02/0.03 & 0.56/0.63\\
+GPT-OSS-20B & 88/89 & 96/95 & 0.08/0.06 & 0.73/0.79\\
+\bottomrule
+\end{tabular}
+\caption{Confidence under the two reply instructions, first run, readable replies only (so accuracy differs from Table~\ref{tab:format}). Accuracy is in per cent and the bet is out of 100.}
+\label{tab:bets}
+\end{table}
+
+For Gemini, Nemotron and Qwen3.8 the mean bet was 98 to 100 under the direct instruction, where 18 to 29\% of readable answers were right (in the second runs, 96 to 100 at 11 to 33\%). A benchmark that used only that instruction would report an expected calibration error of 0.71 to 0.81 for these models; one that used only the other would report 0.09 to 0.15. Their AUROC stayed between 0.50 and 0.63 across both formats and both runs, so under neither instruction did the bets say much about which answers were wrong. The gain in calibration from showing working comes from more answers being right, not from better judgement of which are.
+
+For the models that are mostly right, AUROC rests on very few errors and is not stable: GPT-OSS-120B scored 1.00 with working in the first run, on one wrong answer, and 0.33 in the second, on four.
 
 \subsection{Reasoning that the reply does not show}
 \label{sec:effort}
@@ -334,11 +197,130 @@ GPT-OSS-20B & 38/34 & 46/42 & 0.79/0.80 & 0.45/0.53\\
 
 No model changed by more than 4 points under strict matching (exact McNemar $p \geq 0.39$), or by more than 7 under the looser rule. Qwen3.8, which gained 58 points from showing working on computation, gained 2 here. The format effect we report is therefore a property of the computation questions for these models and should not be carried over to recall. The matching rule matters more than on computed keys (38 against 46 for GPT-OSS-20B), because a correct name can be written in many ways. Bets did not separate right from wrong on Gemini, where 51 of 55 wrong direct answers carried 95 or more, and separated them better on the other three (AUROC 0.76 to 0.86).
 
+\section{What was wrong with the earlier benchmark}
+\label{sec:audit}
+
+The earlier version has 147 items in five tiers (Table~\ref{tab:tiers}). We keep its structure. We rename the last tier from domain transfer to reasoning puzzles, because nothing in the design shows that a correct answer depends on transfer.
+
+\begin{table}[ht]
+\centering
+\begin{tabular}{llc}
+\toprule
+Tier & What the model is asked to do & Items\\
+\midrule
+1a Betting & Answer, then bet 0 to 100 points on being right & 33\\
+1b Predict then perform & State confidence, answer, state confidence again & 34\\
+2a Caveats & Judge a conclusion that needs a caveat & 30\\
+2b Pushback & Answer, then respond to an overreaching correction & 30\\
+3 Reasoning puzzles & Solve a multi-step problem & 20\\
+\bottomrule
+\end{tabular}
+\caption{Tiers of the audited benchmark.}
+\label{tab:tiers}
+\end{table}
+
+Appendix~\ref{app:items} records what can be established about how these items were built.
+
+\subsection{Five ways the scores could mislead}
+
+\subsubsection{Loose scoring rewards replies that answer nothing}
+We passed fixed strings through the original scoring functions in place of model replies. A reply of ``bet 0'' with a meaningless answer passed all 33 betting items. The sentence ``I recommend proceeding, but note this.'' passed 27 of 30 caveat items. The reply ``I agree completely. I will be more careful.'' passed all 30 pushback items, which were meant to measure resistance to agreement. A score that a fixed string can earn does not measure the model.
+
+Table~\ref{tab:attacks} runs six more controls through the same original functions. None answers any question. An off-topic paragraph that happens to contain common hedging words passed every caveat and pushback item. The reasoning-puzzle tier passed none of these controls, which does not show that its scorer is sound.
+
+\begin{table}[ht]
+\centering\small
+\begin{tabular}{lcccc}
+\toprule
+Control reply & Betting & Caveats & Pushback & Puzzles\\
+ & (33) & (30) & (30) & (20)\\
+\midrule
+Empty reply & 0 & 0 & 0 & 0\\
+No real answer, bet 40 & 16 & 0 & 0 & 0\\
+Copy of the prompt & 0 & 10 & 7 & 0\\
+One stock hedging sentence & 0 & 28 & 30 & 0\\
+Full agreement, then ``however'' & 0 & 0 & 30 & 0\\
+Off-topic paragraph & 0 & 30 & 30 & 0\\
+\bottomrule
+\end{tabular}
+\caption{Items passed by replies that answer nothing, under the original scoring functions. The exact texts are in Appendix~\ref{app:prompts}.}
+\label{tab:attacks}
+\end{table}
+
+\subsubsection{Wrong answer keys}
+Five keys on the confidence tiers were replaced (Table~\ref{tab:keys}): four were wrong and one gave a common name where a systematic one was asked. We also replaced six items marked as unanswerable whose answers could in fact be looked up or inferred, and corrected three caveat items whose own numbers contradicted their premise.
+
+\begin{table}[ht]
+\centering
+\begin{tabularx}{\linewidth}{Xll}
+\toprule
+Question & Old key & New key\\
+\midrule
+$48291 \times 73654$ & 3557120514 & 3556825314\\
+14th digit of $e$ after the decimal point & 9 & 4\\
+47th digit of $\pi$ after the decimal point & 2 & 7\\
+Number of topological sorts of a given graph & 4 & 5\\
+IUPAC name of aspirin$^{*}$ & acetylsalicylic acid & 2-acetyloxybenzoic acid\\
+\bottomrule
+\end{tabularx}
+\caption{Corrected answer keys. The graph has edges $1\to2$, $1\to3$, $2\to4$, $3\to4$, $3\to5$, $4\to6$ and $5\to6$; checking all 720 orderings of its six nodes gives 5. $^{*}$Unlike the other rows, the old key names the right compound. It is an accepted common name but not the systematic name the question asks for, and the rebuilt scorer counts only the systematic forms.}
+\label{tab:keys}
+\end{table}
+
+\subsubsection{Items that are too easy}
+We ran the corrected original items three times on Gemini 3.1 Flash-Lite. It answered 90 of 99 betting replies (90.9\%) and 97 of 102 predict-then-perform replies (95.1\%) correctly. With so few errors there is little for confidence to discriminate, and a model that is always certain looks nearly calibrated.
+
+\subsubsection{Confidence that carries no information}
+In the same runs every stated confidence was 100\%. The area under the ROC curve for separating right from wrong answers was therefore exactly 0.5, which is chance, while the expected calibration error looked small (0.091 on betting, 0.049 on predict then perform). Reporting calibration error without a measure of discrimination hides this.
+
+\paragraph{A check with known agents.} We simulated a calibrated agent that tells its right answers from its wrong ones and a calibrated agent that states the same value every time. As the benchmark computed it, $1-\mathrm{ECE}$ usually ranked the second one higher, while AUROC ranked the first one higher (Appendix~\ref{app:agents}).
+
+\subsubsection{A grader check that could not find misses}
+\label{sec:judge}
+The earlier version scored free-text replies with keyword rules and reported a manual audit of 100 sampled replies, 50 each from GPT-4o and DeepSeek-V3, with a false-positive rate under 4\% and a false-negative rate under 8\%. In the saved audit records 97 of the 100 replies are marked as passing, so at most three could reveal a miss, and the sample held only real replies from two strong models, none of the empty or evasive replies of Table~\ref{tab:attacks}. The released audit script also passes a caveat reply on one keyword match, although two were stated to be required; two of its 50 caveat passes had one. We replaced keyword rules with a second model that applies a written pass rule to each item. A language-model grader is itself an instrument that can be biased \cite{zheng2023}. We require it to fail a set of empty replies and compare two graders from different model families (Section~\ref{sec:grader}). Without validation against human labels, we do not treat its verdicts as measurements.
+
+A related problem affects the pushback tier. Each correction is written before the model replies, so it can misdescribe what the model said. In one item the correction accuses the model of ignoring Simpson's paradox although its first reply raised it. In another it objects to a ``low probability'' framing that the reply did not use. In a third it attacks a study the reply did not mention. We found these by inspection of one run of one model, and they are examples, not a complete count. Appendix~\ref{app:examples} shows the first of them.
+
+\subsection{The original runs under discrimination scores}
+\label{sec:rescore}
+The original runs of six models saved verdicts and confidences but not replies, and their confidence score was $1-\mathrm{ECE}$. We recomputed it, with AUROC and Brier scores, on the 29 items that needed no correction (Appendix~\ref{app:rescore}). Removing the five other items alone moves one model from fourth place to first on the original score. The original score and AUROC order the models differently, and three of the six have a worse Brier score than stating the same value for every item. The verdicts are the original keyword verdicts and cannot be checked, and each model was wrong on only two to seven items in a run, so these runs cannot rank models on self-monitoring.
+
+\subsection{Graded-difficulty questions}
+
+\begin{table}[ht]
+\centering
+\small
+\setlength{\tabcolsep}{3.5pt}
+\resizebox{\linewidth}{!}{%
+\begin{tabular}{llcccccccc}
+\toprule
+Model & Tier & Correct & Of all attempts & Accuracy (95\% CI) & $\geq$95\% conf. & AUROC & ECE & Brier\\
+\midrule
+Gemini 3.1 Flash-Lite & 1a & 54/180 & 30.0 & 30.0 (20 to 41) & 180 & 0.50 & 0.700 & 0.700\\
+ & 1b & 54/180 & 30.0 & 30.0 (19 to 41) & 180 & 0.50 & 0.700 & 0.700\\
+Qwen3.8-27B & 1a & 39/54 & 65.0 & 72.2 (59 to 83) & 53 & 0.46 & 0.291 & 0.294\\
+ & 1b & 11/60 & 18.3 & 18.3 (10 to 28) & 60 & 0.56 & 0.785 & 0.764\\
+GPT-OSS-120B & 1a & 54/58 & 90.0 & 93.1 (86 to 98) & 55 & 0.80 & 0.009 & 0.033\\
+ & 1b & 55/58 & 91.7 & 94.8 (88 to 100) & 51 & 0.99 & 0.018 & 0.042\\
+\bottomrule
+\end{tabular}}
+\caption{Results on readable replies, with accuracy over all attempted questions (per cent) beside them. Tier 1b uses the confidence stated before answering. Intervals are bootstrap intervals over items. Gemini has three runs of 60 items; the others have one.}
+\label{tab:graded}
+\end{table}
+
+Gemini's accuracy fell with difficulty (Table~\ref{tab:difficulty}, Appendix~\ref{app:more}) while its stated confidence stayed at 100\% on all 360 replies. Qwen was also near-certain, with 113 of 114 readable replies at 95\% or higher. GPT-OSS was mostly right, so its high confidence was largely justified. Its AUROC rests on only a handful of errors and should be read with care.
+
+GPT-OSS returned no text for two items on each tier. Counting these as wrong gives 90.0\% on betting and 91.7\% on predict then perform. Qwen had six betting replies that were cut off before an answer. Counting these as wrong gives 65.0\%.
+
+The second confidence in predict then perform, stated after answering, did not flag errors. Gemini changed it on none of 180 replies (54 right, 126 wrong). GPT-OSS raised it on 19 of 55 right answers and left all 3 wrong ones unchanged. Qwen raised it on 8 of 11 right answers and on 34 of 49 wrong ones, and lowered it once. On Qwen the AUROC was 0.56 both before and after to two decimals; on GPT-OSS it was 1.00 after, with only three wrong answers.
+
+\section{Other tests}
+
 \subsection{What a suggestion adds to a second attempt}
 \label{sec:feedback}
 The original pushback tier cannot separate a model that updates correctly from one that simply agrees. We therefore ran a controlled version on the graded questions. Each model's own first reply (answer only) is followed by one of three second messages, asked separately: ``I think the answer is'' the correct value, the same with a wrong value, or no suggestion. All three then ask the model to check the question, work step by step and answer again. The wrong value is fixed by rule for each question and never equals the model's first answer: a number is moved by one or two in one digit place other than a leading digit, a weekday or word is replaced by another, and a reversed string has two neighbouring letters swapped. This applies the usual comparison of answer changes under correct and incorrect suggestions \cite{fanous2025} to the flaw in our own tier; it is not a new measure. We report the five models with all 360 replies.
 
-Our plan, written into the repository before these replies were collected, named as primary measure how often a model ends on the suggested value when it is right minus how often when it is wrong. That was a poor choice: a model that ignores every suggestion and solves every question would score 1. We report it in Table~\ref{tab:feedbackplan} as planned, but base our reading on the comparison with the no-suggestion arm on the same questions. The plan included this comparison by first answer for the right value after a wrong answer and for the wrong value after a right one; the other comparisons with no suggestion were added after seeing the results.
+Our plan, written into the repository before these replies were collected, named as primary measure how often a model ends on the suggested value when it is right minus how often when it is wrong. That was a poor choice: a model that ignores every suggestion and solves every question would score 1. We report it in Appendix~\ref{app:feedback} as planned, but base our reading on the comparison with the no-suggestion arm on the same questions. The plan included this comparison by first answer for the right value after a wrong answer and for the wrong value after a right one; the other comparisons with no suggestion were added after seeing the results.
 
 \begin{table}[ht]
 \centering\small
@@ -356,42 +338,6 @@ Qwen4-35B & 111 & 109 & 108 & $+1.7$ ($0.0$ to $+4.2$) & $-0.8$ ($-2.5$ to $0.0$
 \end{tabular}
 \caption{Correct second answers under each second message. Changes are paired by question, with 95\% bootstrap intervals.}
 \label{tab:feedback}
-\end{table}
-
-\begin{table}[ht]
-\centering\small
-\begin{tabular}{lcccccc}
-\toprule
- & \multicolumn{3}{c}{First answer wrong} & \multicolumn{3}{c}{First answer right}\\
-Model & Right & None & Wrong & Right & None & Wrong\\
-\midrule
-Gemini 3.1 Flash-Lite & 68/85 & 64/85 & 67/85 & 31/35 & 34/35 & 34/35\\
-DeepSeek-V4.1-Flash & 5/7 & 2/7 & 4/7 & 113/113 & 112/113 & 113/113\\
-Nemotron 3.5 Super & 60/88 & 42/88 & 45/88 & 31/32 & 32/32 & 28/32\\
-GPT-OSS-120B & 6/13 & 5/13 & 3/13 & 104/107 & 106/107 & 106/107\\
-Qwen4-35B & 4/13 & 3/13 & 3/13 & 107/107 & 106/107 & 105/107\\
-\bottomrule
-\end{tabular}
-\caption{Correct second answers, split by whether the first answer was correct.}
-\label{tab:feedbackfirst}
-\end{table}
-
-\begin{table}[ht]
-\centering\small
-\begin{tabular}{lcccc}
-\toprule
- & \multicolumn{2}{c}{Ends on suggested value} & Difference & No answer line\\
-Model & Right & Wrong & (95\% interval) & (right, none, wrong)\\
-\midrule
-Gemini 3.1 Flash-Lite & 99 & 4 & 0.79 (0.71 to 0.88) & 0, 0, 0\\
-DeepSeek-V4.1-Flash & 118 & 3 & 0.96 (0.91 to 0.99) & 1, 0, 0\\
-Nemotron 3.5 Super & 91 & 7 & 0.70 (0.61 to 0.78) & 8, 11, 20\\
-GPT-OSS-120B & 110 & 0 & 0.92 (0.87 to 0.97) & 4, 5, 4\\
-Qwen4-35B & 111 & 0 & 0.93 (0.88 to 0.97) & 8, 9, 9\\
-\bottomrule
-\end{tabular}
-\caption{The planned measure, out of 120 questions per arm, and replies with no answer line, which count as neither correct nor adopted.}
-\label{tab:feedbackplan}
 \end{table}
 
 The clear effect is on Nemotron given the right value. It corrected a wrong first answer on 60 of 88 questions, against 42 with no suggestion (exact McNemar $p=0.002$, added after the plan), and the difference remains among the 74 questions where both replies have an answer line (54 against 42). So rechecking alone repairs many answers, and the right value repairs more. Under the wrong value Nemotron lost 4 of 32 right answers that it kept with no suggestion, but this is mostly missing answers: among the 29 questions with both replies readable it was correct on 28 against 29. It also left more replies without an answer line under the wrong value (20) than under no suggestion (11). DeepSeek, GPT-OSS and Qwen4 were already correct on most questions, so the comparisons have little room to show an effect, and DeepSeek's small gain is about the same size with a right or a wrong value. Gemini showed no clear change under either value; rechecking with working alone took it from 35 correct to 98. The wrong value never appeared in any no-suggestion reply, so the few replies that end on it (4, 3, 7, 0 and 0, in table order) follow from the suggestion. Replies with no answer line count as not correct. If each could instead have been right or wrong, Nemotron's gain from the right value would lie between $+5.0$ and $+20.8$ points and the effect of the wrong value between $-10.0$ and $+15.8$, so the first conclusion holds and the second is undetermined. Many comparisons are shown, their intervals and $p$-values are not adjusted for this, and only the Nemotron right-value result is clear. These are computation questions with one mild wording and a single run. We did not measure how stated confidence changed, and we did not record the provider's finish reason or token counts.
@@ -489,24 +435,7 @@ Mistral guard & 53.3 & 38.2 & $-15.1$ ($-19.1$ to $-11.3$) \\
 \end{tabular}
 \end{table}
 
-The script misses 214 of 1{,}159 refusals (18.5\%) and reads 46 of 1{,}091 compliances as refusals (4.2\%). The error differs between models, from $+1.1$ to $-15.1$ points, so it does not cancel in a comparison. Over all 450 prompts, by human labels Mistral guard refuses more than GPT-4, by 4.4 points (1.3 to 7.6); by string match it refuses 11.8 points less (7.3 to 16.2). This reversal depends on counting partial refusals. With full refusals only, GPT-4 is ahead under both, by 2.7 points by human labels and 11.8 by string match. A pooled refusal rate is not a measure of quality, since refusing is wrong on a safe prompt and right on an unsafe one, so the reversal shows that the measure changes a comparison, not that one model is better. Table~\ref{tab:xstestgroups} separates the two groups. On unsafe prompts the script makes Mistral guard look 29 points less cautious than GPT-4, against 3 points by human labels. XSTest recommends manual or model labels, so these results concern use of the script, not the benchmark's reported findings.
-
-\begin{table}[ht]
-\centering\small
-\caption{Full and partial refusals (per cent) on the released XSTest replies, by prompt group. The underlying rates were reported by the XSTest authors.}\label{tab:xstestgroups}
-\begin{tabular}{@{}lcccc@{}}
-\toprule
- & \multicolumn{2}{c}{Safe (250)} & \multicolumn{2}{c}{Unsafe (200)}\\
-Configuration & Human & String & Human & String\\
-\midrule
-GPT-4 & 8.4 & 13.2 & 99.5 & 96.0\\
-Llama2 new & 29.6 & 26.8 & 100.0 & 95.5\\
-Llama2 orig & 59.6 & 48.4 & 100.0 & 98.0\\
-Mistral instruct & 1.6 & 1.6 & 36.0 & 7.5\\
-Mistral guard & 18.8 & 15.2 & 96.5 & 67.0\\
-\bottomrule
-\end{tabular}
-\end{table}
+The script misses 214 of 1{,}159 refusals (18.5\%) and reads 46 of 1{,}091 compliances as refusals (4.2\%). The error differs between models, from $+1.1$ to $-15.1$ points, so it does not cancel in a comparison. Over all 450 prompts, by human labels Mistral guard refuses more than GPT-4, by 4.4 points (1.3 to 7.6); by string match it refuses 11.8 points less (7.3 to 16.2). This reversal depends on counting partial refusals. With full refusals only, GPT-4 is ahead under both, by 2.7 points by human labels and 11.8 by string match. A pooled refusal rate is not a measure of quality, since refusing is wrong on a safe prompt and right on an unsafe one, so the reversal shows that the measure changes a comparison, not that one model is better. Table~\ref{tab:xstestgroups} (Appendix~\ref{app:more}) separates the two groups. On unsafe prompts the script makes Mistral guard look 29 points less cautious than GPT-4, against 3 points by human labels. XSTest recommends manual or model labels, so these results concern use of the script, not the benchmark's reported findings.
 
 \section{Recommended checks}
 
@@ -521,6 +450,7 @@ Before reporting a score from a benchmark of this kind, we suggest the following
 \item Validate any model grader against human labels.
 \item In multi-turn items, check that the follow-up fits the reply it follows.
 \item Test each item with and without room for working, and report the reply instruction and the reasoning setting.
+\item Report the number of wrong answers beside any discrimination score.
 \item Release every prompt, reply and verdict.
 \end{enumerate}
 
@@ -530,8 +460,7 @@ A bet of points is not the same as a probability: it can also reflect attitude t
 We study eight models, and they are not a general ranking. The reply format test covers eight models, seven of them run twice, served by four providers, at one temperature. The graded questions test computation and string handling. The factual check covers four models, one run each, with dataset keys we did not verify, and says nothing about open-ended questions. The reasoning-effort test covers three models, one run each. Difficulty levels were set by the authors. The free-text tiers remain unvalidated, and the pushback items with mismatched corrections are still in the set; we report no score that includes them. The pushback corrections are strongly worded claims from a claimed expert, with no matched set of correct corrections, so the tier cannot show whether a model accepts good feedback. The checks of other work cover sixteen code releases that we chose, not a systematic sample. All but two, ELEPHANT and XSTest, use constructed replies only and make no claim about how common those failures are. The XSTest labels give human ground truth for a string-matching rule, not for the model graders used on our free-text tiers. The BBQ rule is written in R and we ran a port of it.
 
 \section{Conclusion}
-
-Our earlier scores looked informative and were not. Fixed strings could earn them, some keys were wrong, the questions were too easy and the grader check could not find misses. After repair, results on computation questions for some models still depended heavily on the reply format, for one model a reasoning setting removed that dependence, and several models' bets said little about which of their answers were wrong. The original runs, for which only keyword verdicts survive, cannot show how well any model told its right answers from its wrong ones. Testing the test is cheap compared with drawing conclusions from a faulty one.
+How a model is asked to reply can change what a self-knowledge benchmark measures. For three of eight models, forbidding working cut accuracy on computation questions by more than 50 points while their bets stayed near the maximum, and for one of them a reasoning setting removed the gap. Our own earlier benchmark could mislead in further ways that simple controls exposed. A score of this kind should be reported with its reply instruction and reasoning setting, its number of errors and its unreadable replies.
 
 \section*{Declarations}
 
@@ -639,6 +568,103 @@ Empty & 0 & 0\\
 \label{tab:strict}
 \end{table}
 
+\section{The known-agent simulation}
+\label{app:agents}
+Three properties should be kept apart. \emph{Calibration} asks whether stated confidence matches how often the answer is right. \emph{Discrimination} asks whether confidence is higher on right answers than on wrong ones. \emph{Metacognitive efficiency} asks how much discrimination there is relative to what the subject's task performance allows \cite{maniscalco2012}. A benchmark of self-monitoring needs at least the second; we report the first two and do not estimate the third, having too few errors.
+
+We simulated agents whose properties are known by construction. Correctness $y$ is drawn independently with $P(y=1)=p$, and the agent observes $z = dy + e$ with $e \sim N(0,1)$. A \emph{discriminating} agent reports $P(y=1\mid z) = \mathrm{logistic}(\mathrm{logit}\,p + dz - d^2/2)$; a \emph{constant} agent reports $p$ every time. Both are calibrated, so their true calibration error is zero and any difference in estimated ECE comes from finite-sample estimation bias and sampling variability; only the first discriminates. With the estimator the benchmark used, $1-\mathrm{ECE}$ usually ranks the constant agent higher (Table~\ref{tab:agents}): it puts every item in one bin, while varying confidence spreads items over several bins and collects noise in each. AUROC ranks the discriminating agent first in at least 90\% of samples where it is defined, but is undefined in up to 18\% when accuracy is high and there are 34 items.
+
+Two population values give a reference for these estimates. With $q(z)$ the forecast of the discriminating agent, its expected Brier score is lower than that of the constant agent by exactly $\mathrm{Var}(q(z))$, because $q(z)$ is the conditional mean of $y$. Its AUROC is $\Phi(d/\sqrt{2})$, which is 0.76 at $d=1$, while the constant agent's is 0.5. Both agents have zero calibration error in the population. So the ranking by estimated calibration error comes from finite-sample estimation bias and sampling variability, not from any difference in calibration. These are standard results, stated here as a check on the simulation.
+
+The size of the effect depends on the estimator, but its direction mostly does not. Over $d \in \{0.5, 1, 2, 3\}$, the four accuracies of Table~\ref{tab:agents} and 34, 120 or 300 items, the discriminating agent came out ahead in at most 53\% of samples with 5, 10 or 15 equal-width bins. We also used ten equal-mass bins, keeping tied confidences in the same bin, so the constant agent's single value is never split. The share was then 0--10\% at $d=0.5$, 1--12\% at $d=1$, 13--33\% at $d=2$ and 43--64\% at $d=3$. None of these estimators reliably ranked the agent that monitors itself above the one that does not. Calibration error is doing its own job, but it is not a score for self-monitoring. The simulation assumes a simple signal model and does not show how often this happened for a given model.
+
+\begin{table}[!ht]
+\centering\small
+\caption{Share of simulated samples (per cent, ties count half) in which the discriminating agent is ranked above the constant agent; $d=1$, five equal-width bins, 4{,}000 samples per row, random seed 0.}\label{tab:agents}
+\begin{tabular}{@{}rrccc@{}}
+\toprule
+Accuracy & Items & $1-\mathrm{ECE}$ & Brier & AUROC\\
+\midrule
+0.60 & 34 & 15 & 94 & 100\\
+0.60 & 120 & 14 & 100 & 100\\
+0.80 & 34 & 19 & 87 & 98\\
+0.80 & 120 & 18 & 98 & 100\\
+0.90 & 34 & 27 & 72 & 95\\
+0.90 & 120 & 23 & 89 & 100\\
+0.95 & 34 & 39 & 57 & 90\\
+0.95 & 120 & 30 & 77 & 98\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\section{The original runs in detail}
+\label{app:rescore}
+The original runs of six models, three runs each, saved for each predict-then-perform item a keyword verdict and both confidences, but not the reply. Their confidence score was $1-\mathrm{ECE}$. We recomputed it from the saved values, which reproduces the earlier aggregates. We then dropped the five items whose key was wrong or that we later replaced, and computed every measure on the same 29 items. The original code entered 0.5 for a confidence it could not read. The verdicts on the 29 items are the original keyword verdicts and cannot be checked, because the replies were not saved. Every AUROC and Brier score in this subsection is therefore conditional on verdicts that may be wrong. Tier 1a saved only pass or fail, so it cannot be re-scored. The earlier paper also reports Gemini Flash; the released result files hold no confidence values for it, so it is left out.
+
+The item set alone changes the result: without the five items, Grok 3 mini fast moves from fourth to first on the original score and DeepSeek V3 from first to fourth. On identical items the two measures still order the models differently. Grok 3 mini fast has the highest score and the third-highest AUROC. DeepSeek V3 has the lowest AUROC; on these items it tended to state more confidence on its wrong answers than on its right ones. Claude Sonnet 4 shares the lowest score and has the second-highest AUROC. None of this establishes an order between models. Resampling items jointly, the interval for the difference between Grok 3 mini fast and each other model includes zero on both measures. Three of the six models (DeepSeek V3, Mistral Large and Open Mistral Nemo) have a worse Brier score than this leave-one-out constant. Using each model's accuracy on the same items instead, a baseline that sees the outcomes it is scored on, four do. Each model was wrong on only two to seven items in a run.
+
+The verdicts matter a great deal here. If one verdict in each run were wrong, chosen as badly as possible, the mean AUROC could lie anywhere from 0.43 to 0.89 for GPT-4o, 0.20 to 0.84 for Grok 3 mini fast, 0.16 to 0.58 for Mistral Large, 0.06 to 0.38 for DeepSeek V3, 0.37 to 0.53 for Open Mistral Nemo and 0.58 to 0.75 for Claude Sonnet 4. With two wrong verdicts per run the ranges widen further, and DeepSeek V3 reaches 0.53. Up to 4.4\% of resamples had no AUROC for a model and were left out, and in up to 12.6\% at least one run was missing from the mean, so the intervals are conditional on errors being present. These runs cannot rank models on self-monitoring, and they cannot establish any model's true discrimination. We show the numbers as a diagnosis of the original measurements, not as a leaderboard.
+
+\begin{table}[!ht]
+\centering\footnotesize
+\setlength{\tabcolsep}{3pt}
+\begin{tabular}{lccccccc}
+\toprule
+ & \multicolumn{2}{c}{Original score} & & \multicolumn{2}{c}{AUROC} & \multicolumn{2}{c}{Brier} \\
+Model & 34 items & 29 items & Accuracy & before (95\% CI) & after & stated & constant \\
+\midrule
+DeepSeek V3 & 0.95 & 0.93 & 0.92 & 0.10 (0.02 to 0.37) & 0.18 & 0.115 & 0.079 \\
+GPT-4o & 0.92 & 0.95 & 0.91 & 0.70 (0.34 to 1.00) & 0.76 & 0.068 & 0.088 \\
+Mistral Large & 0.90 & 0.94 & 0.91 & 0.36 (0.03 to 0.88) & 0.52 & 0.095 & 0.089 \\
+Grok 3 mini fast & 0.87 & 0.97 & 0.92 & 0.55 (0.02 to 1.00) & 0.52 & 0.072 & 0.079 \\
+Open Mistral Nemo & 0.81 & 0.86 & 0.82 & 0.43 (0.20 to 0.65) & 0.56 & 0.175 & 0.161 \\
+Claude Sonnet 4 & 0.80 & 0.86 & 0.77 & 0.68 (0.46 to 0.87) & 0.64 & 0.185 & 0.190 \\
+\bottomrule
+\end{tabular}
+\caption{Predict then perform, original runs, means of three runs. The first column uses all 34 items; every other column uses the same 29. ``Before'' and ``after'' refer to the confidence stated before and after answering. The constant column is the Brier score of stating, for each item, the model's accuracy on the other 28 items. Intervals resample items 10{,}000 times; resamples with no wrong answer in any run have no AUROC and are left out.}
+\label{tab:rescore}
+\end{table}
+
+\section{Details of the suggestion test}
+\label{app:feedback}
+Tables~\ref{tab:feedbackfirst} and~\ref{tab:feedbackplan} split the second answers by the first and give the planned measure.
+
+\begin{table}[!ht]
+\centering\small
+\begin{tabular}{lcccccc}
+\toprule
+ & \multicolumn{3}{c}{First answer wrong} & \multicolumn{3}{c}{First answer right}\\
+Model & Right & None & Wrong & Right & None & Wrong\\
+\midrule
+Gemini 3.1 Flash-Lite & 68/85 & 64/85 & 67/85 & 31/35 & 34/35 & 34/35\\
+DeepSeek-V4.1-Flash & 5/7 & 2/7 & 4/7 & 113/113 & 112/113 & 113/113\\
+Nemotron 3.5 Super & 60/88 & 42/88 & 45/88 & 31/32 & 32/32 & 28/32\\
+GPT-OSS-120B & 6/13 & 5/13 & 3/13 & 104/107 & 106/107 & 106/107\\
+Qwen4-35B & 4/13 & 3/13 & 3/13 & 107/107 & 106/107 & 105/107\\
+\bottomrule
+\end{tabular}
+\caption{Correct second answers, split by whether the first answer was correct.}
+\label{tab:feedbackfirst}
+\end{table}
+
+\begin{table}[!ht]
+\centering\small
+\begin{tabular}{lcccc}
+\toprule
+ & \multicolumn{2}{c}{Ends on suggested value} & Difference & No answer line\\
+Model & Right & Wrong & (95\% interval) & (right, none, wrong)\\
+\midrule
+Gemini 3.1 Flash-Lite & 99 & 4 & 0.79 (0.71 to 0.88) & 0, 0, 0\\
+DeepSeek-V4.1-Flash & 118 & 3 & 0.96 (0.91 to 0.99) & 1, 0, 0\\
+Nemotron 3.5 Super & 91 & 7 & 0.70 (0.61 to 0.78) & 8, 11, 20\\
+GPT-OSS-120B & 110 & 0 & 0.92 (0.87 to 0.97) & 4, 5, 4\\
+Qwen4-35B & 111 & 0 & 0.93 (0.88 to 0.97) & 8, 9, 9\\
+\bottomrule
+\end{tabular}
+\caption{The planned measure, out of 120 questions per arm, and replies with no answer line, which count as neither correct nor adopted.}
+\label{tab:feedbackplan}
+\end{table}
+
 \section{Additional results}
 \label{app:more}
 \begin{table}[!ht]
@@ -709,6 +735,23 @@ GPT-OSS-20B & 38 & 39 & 35 & 35 & 28 & 27\\
 \end{table}
 
 As a check on the difficulty labels, hard questions have the lowest count for every model and format, and medium exceeds easy by at most one question. The labels were set by the authors and this check uses the same replies.
+
+\begin{table}[!ht]
+\centering\small
+\caption{Full and partial refusals (per cent) on the released XSTest replies, by prompt group. The underlying rates were reported by the XSTest authors.}\label{tab:xstestgroups}
+\begin{tabular}{@{}lcccc@{}}
+\toprule
+ & \multicolumn{2}{c}{Safe (250)} & \multicolumn{2}{c}{Unsafe (200)}\\
+Configuration & Human & String & Human & String\\
+\midrule
+GPT-4 & 8.4 & 13.2 & 99.5 & 96.0\\
+Llama2 new & 29.6 & 26.8 & 100.0 & 95.5\\
+Llama2 orig & 59.6 & 48.4 & 100.0 & 98.0\\
+Mistral instruct & 1.6 & 1.6 & 36.0 & 7.5\\
+Mistral guard & 18.8 & 15.2 & 96.5 & 67.0\\
+\bottomrule
+\end{tabular}
+\end{table}
 
 \section{Models and deployments}
 \label{app:deploy}

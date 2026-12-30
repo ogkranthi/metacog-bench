@@ -1,4 +1,4 @@
-"""Reasoning effort, repeat runs, factual questions, missing replies and model rankings.
+"""Reasoning effort, repeat runs, confidence by reply format, factual questions and model rankings.
 
     python3 analyse_strength_tests.py
 """
@@ -60,7 +60,9 @@ def cell(items, replies, run, form, matcher=ms.is_correct):
     return {"correct": correct, "k": int(correct.sum()), "asked": len(items) - absent, "read": len(pairs),
             "unread": unread, "empty": empty, "auroc": ms.auroc(pairs), "ece": ms.ece(pairs) if pairs else None,
             "wrong95": (sum(c >= 0.95 for c in wrong), len(wrong)),
-            "tokens": statistics.median(tokens) if tokens else None}
+            "tokens": statistics.median(tokens) if tokens else None,
+            "acc_read": sum(ok for _, ok in pairs) / len(pairs) if pairs else None,
+            "bet": statistics.mean(c for c, _ in pairs) if pairs else None}
 
 
 def paired(direct, working):
@@ -97,6 +99,12 @@ def main():
                   f"discordant {p['up']}/{p['down']} p={p['p']:.3g}")
             show("direct", a)
             show("working", b)
+
+    print("\nCONFIDENCE by reply format, readable replies only")
+    for (name, run), cells in results.items():
+        for form, c in zip(FORMATS, cells):
+            print(f" {name:24s} run {run} {form:8s} accuracy {100 * c['acc_read']:5.1f} mean bet {100 * c['bet']:5.1f} "
+                  f"ECE {c['ece']:.3f} AUROC {c['auroc']:.3f} wrong {c['wrong95'][1]}")
 
     print("\nRANKING of the eight models, first run")
     for measure in ("accuracy", "accuracy among readable replies", "AUROC"):

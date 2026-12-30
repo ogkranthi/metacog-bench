@@ -43,3 +43,5 @@ Also added: control replies against all original scorers, paired intervals and c
 - Added how the ranking of models changes between formats, one figure, every run with counts and paired intervals, missing replies shown apart from wrong ones, and a table of deployments.
 - Matched-feedback results now cover five models; probability wording covers two.
 - Moved matcher tests and difficulty tables to appendices; added the checksum of the audited runner script.
+- The paper now leads with the effect of the reply instruction, under a new title. A new table shows confidence under both instructions: for the three models with large gaps the mean bet did not fall with accuracy.
+- Method now comes before results, and the audit of the earlier benchmark follows the main result. The known-agent simulation and several detailed tables moved to appendices.
