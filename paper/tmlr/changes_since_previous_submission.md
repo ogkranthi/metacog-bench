@@ -49,3 +49,5 @@ Also added: control replies against all original scorers, paired intervals and c
 - Stated that the output limit differed between efforts and bounded its effect, that empty high-effort replies had exhausted the limit, and that empty replies were retried.
 - Related work on reasoning budgets and calibration added. The factual result is worded as no large difference observed, not as equivalence.
 - Added three controlled checks on Qwen3.8 (same output limit on the same day, probability wording, thinking without visible working), with conditions written down before the runs.
+- Added paired bets on the questions that are wrong with a direct answer and right with working, the effect of a fixed acceptance rule under each instruction, the interaction of reasoning effort with the instruction at one output limit, first-attempt counts at high effort, and readable denominators.
+- Corrected one confidence interval in the text and the statement on difficulty levels, and updated five references to their published versions.

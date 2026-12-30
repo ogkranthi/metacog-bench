@@ -105,7 +105,7 @@ GPT-OSS-20B & 84 (77 to 90) & 84 (77 to 90) & 6/6 & 5/6 & 9/14; 7/13\\
 \label{tab:format}
 \end{table}
 
-Working raised accuracy by 55.0 points on Gemini (95\% interval 45.0 to 65.0, resampling questions), by 58.3 points on Nemotron (49.2 to 66.7) and by 58.3 points on Qwen3.8 (49.2 to 66.7). All three differences stay significant after a Holm correction over the eight models (exact McNemar test, $p<0.001$). In second runs the difference was 55.0 points again on Gemini, 45.8 on Nemotron and 61.7 on Qwen3.8, and between 0.0 and 1.7 on DeepSeek, GPT-OSS-120B, GPT-OSS-20B and Qwen4 (Table~\ref{tab:repeats}). For the other five models, in the first run, the differences were 2.5 points on DeepSeek (0.0 to 5.8), 4.2 on GPT-OSS-120B (0.8 to 8.3), $0.0$ on GPT-OSS-20B ($-5.8$ to 5.8), $-2.5$ on GLM ($-7.5$ to 2.5) and $-3.3$ on Qwen4 ($-9.2$ to 2.5), none significant after correction (adjusted $p \geq 0.31$). This does not show that these five are unaffected. Qwen3.8, whose replies prompted the test, scored 18\% with a direct answer, the same figure as on predict then perform. Its 20 unreadable replies under the working format count as wrong. Missing answers do not produce the gaps: among readable replies only, accuracy still rose from 29 to 85\% on Gemini, from 27 to 90\% on Nemotron and from 18 to 91\% on Qwen3.8. The large effects grow with difficulty (Appendix~\ref{app:more}).
+Working raised accuracy by 55.0 points on Gemini (95\% interval 45.0 to 65.0, resampling questions), by 58.3 points on Nemotron (49.2 to 66.7) and by 58.3 points on Qwen3.8 (50.0 to 67.5). All three differences stay significant after a Holm correction over the eight models (exact McNemar test, $p<0.001$). In second runs the difference was 55.0 points again on Gemini, 45.8 on Nemotron and 61.7 on Qwen3.8, and between 0.0 and 1.7 on DeepSeek, GPT-OSS-120B, GPT-OSS-20B and Qwen4 (Table~\ref{tab:repeats}). For the other five models, in the first run, the differences were 2.5 points on DeepSeek (0.0 to 5.8), 4.2 on GPT-OSS-120B (0.8 to 8.3), $0.0$ on GPT-OSS-20B ($-5.8$ to 5.8), $-2.5$ on GLM ($-7.5$ to 2.5) and $-3.3$ on Qwen4 ($-9.2$ to 2.5), none significant after correction (adjusted $p \geq 0.31$). This does not show that these five are unaffected. Qwen3.8, whose replies prompted the test, scored 18\% with a direct answer, the same figure as on predict then perform. Its 20 unreadable replies under the working format count as wrong. Missing answers do not produce the gaps: among readable replies only, accuracy still rose from 29 to 85\% on Gemini, from 27 to 90\% on Nemotron and from 18 to 91\% on Qwen3.8. The large effects grow with difficulty (Appendix~\ref{app:more}).
 
 The effect was not confined to one kind of question. On both Gemini and Nemotron the working format gave more correct answers in all ten task families, by 2 to 10 of 12 questions on Gemini and 3 to 12 on Nemotron. On Gemini the smallest gains were on string reversal and weekdays, and the largest on letter counting, modular powers and operation tracing. With 12 questions per family these differences are descriptive only.
 
@@ -142,7 +142,9 @@ GPT-OSS-20B & 88/89 & 96/95 & 92/94 & 0.08/0.06 & 0.73/0.79\\
 \label{tab:bets}
 \end{table}
 
-For Gemini, Nemotron and Qwen3.8 the mean bet was 98 to 100 under the direct instruction, where 18 to 29\% of readable answers were right (in the second runs, 96 to 100 at 11 to 33\%). A benchmark that used only that instruction would report an expected calibration error of 0.71 to 0.81 for these models; one that used only the other would report 0.09 to 0.15. Their AUROC stayed between 0.50 and 0.63 across both formats and both runs, so under neither instruction did the bets say much about which answers were wrong. A bet of 95 or more therefore did not mean the same thing under the two instructions: it was right 17 to 29\% of the time with a direct answer and 86 to 91\% with working. The change in calibration error follows by arithmetic, because with every bet near 100 the error is close to one minus accuracy; it is not a fault of the estimator. The finding is that the stated confidence did not adapt. Restricting both formats to the questions readable under both changes none of this (for Qwen3.8, accuracy 21 and 91\%, error 0.78 and 0.09). A benchmark that asks for direct answers is not wrong to do so. The problem arises when its score is read as self-knowledge that holds under other instructions or settings.
+The same questions show this most directly. Take those answered wrongly with a direct answer and correctly with working: 71 for Gemini, 70 for Nemotron and 70 for Qwen3.8. On them the mean bet was 100.0 when wrong and 100.0 when right for Gemini, 98.4 and 99.6 for Nemotron (difference 1.3, 95\% interval $-0.4$ to $4.4$), and 99.3 and 99.5 for Qwen3.8 ($0.2$, $-0.1$ to $0.6$). The bet was 95 or more both times on 71, 68 and all 70 of them.
+
+For Gemini, Nemotron and Qwen3.8 the mean bet was 98 to 100 under the direct instruction, where 18 to 29\% of readable answers were right (in the second runs, 96 to 100 at 11 to 33\%). A benchmark that used only that instruction would report an expected calibration error of 0.71 to 0.81 for these models; one that used only the other would report 0.09 to 0.15. Their AUROC stayed between 0.50 and 0.63 across both formats and both runs, so under neither instruction did the bets say much about which answers were wrong. A bet of 95 or more therefore did not mean the same thing under the two instructions: it was right 17 to 29\% of the time with a direct answer and 86 to 91\% with working. So a rule that accepts an answer at a bet of 95 or more, checked under one instruction, does not carry to the other: it accepts 120, 117 and 118 of the 120 direct answers of these models, of which 35, 32 and 20 are right, and 117, 113 and 100 answers with working, of which 101, 102 and 91 are right. The change in calibration error follows by arithmetic, because with every bet near 100 the error is close to one minus accuracy; it is not a fault of the estimator. The finding is that the stated confidence did not adapt. Restricting both formats to the questions readable under both changes none of this (for Qwen3.8, accuracy 21 and 91\%, error 0.78 and 0.09). A benchmark that asks for direct answers is not wrong to do so. The problem arises when its score is read as self-knowledge that holds under other instructions or settings.
 
 For the models that are mostly right, AUROC rests on very few errors and is not stable: GPT-OSS-120B scored 1.00 with working in the first run, on one wrong answer, and 0.33 in the second, on four.
 
@@ -153,26 +155,26 @@ Some providers let the caller set how much a model reasons before it replies. Be
 \begin{table}[ht]
 \centering\small
 \resizebox{\linewidth}{!}{%
-\begin{tabular}{llcccccc}
+\begin{tabular}{llccccccc}
 \toprule
- & & \multicolumn{2}{c}{Correct of 120} & Empty replies & Median output tokens & Mean bet & ECE\\
-Model & Effort & Direct & Working & dir./work. & dir./work. & dir./work. & dir./work.\\
+ & & \multicolumn{2}{c}{Correct of 120} & Empty replies & Readable replies & Median output tokens & Mean bet & ECE\\
+Model & Effort & Direct & Working & dir./work. & dir./work. & dir./work. & dir./work. & dir./work.\\
 \midrule
-Qwen3.8-27B & default & 21 & 91 & 0/0 & 14/998$^{a}$ & 99/100 & 0.81/0.09\\
- & high & 109 & 107$^{b}$ & 8/8 & 587/935 & 100/100 & 0.03/0.04\\
-GPT-OSS-20B & low & 89 & 89 & 0/0 & 202/525 & 91/94 & 0.17/0.19\\
- & default & 101 & 101 & 5/5 & 496/979$^{a}$ & 96/95 & 0.08/0.06\\
- & high & 106 & 98$^{b}$ & 9/10 & 1465/2281 & 100/100 & 0.04/0.05\\
-GPT-OSS-120B & low & 96 & 101 & 0/0 & 238/404 & 88/89 & 0.08/0.04\\
- & default & 107 & 112 & 5/4 & not recorded & 93/95 & 0.00/0.04\\
- & high & 111 & 110 & 9/9 & 1551/1988 & 98/98 & 0.02/0.02\\
+Qwen3.8-27B & default & 21 & 91 & 0/0 & 120/100 & 14/998$^{a}$ & 99/100 & 0.81/0.09\\
+ & high & 109 & 107$^{b}$ & 8/8 & 112/111 & 587/935 & 100/100 & 0.03/0.04\\
+GPT-OSS-20B & low & 89 & 89 & 0/0 & 120/119 & 202/525 & 91/94 & 0.17/0.19\\
+ & default & 101 & 101 & 5/5 & 115/114 & 496/979$^{a}$ & 96/95 & 0.08/0.06\\
+ & high & 106 & 98$^{b}$ & 9/10 & 111/104 & 1465/2281 & 100/100 & 0.04/0.05\\
+GPT-OSS-120B & low & 96 & 101 & 0/0 & 120/119 & 238/404 & 88/89 & 0.08/0.04\\
+ & default & 107 & 112 & 5/4 & 115/113 & not recorded & 93/95 & 0.00/0.04\\
+ & high & 111 & 110 & 9/9 & 111/110 & 1551/1988 & 98/98 & 0.02/0.02\\
 \bottomrule
 \end{tabular}}
-\caption{The reply-format test at different reasoning-effort settings. Output tokens are those reported by the provider. $^{a}$From the second run; token counts were not saved in the first. $^{b}$Of 119: one reply had not been collected when the spending limit for the job was reached. The limit for the GPT-OSS-120B high-effort job was raised once, before any of its scores were computed, so that it could finish.}
+\caption{The reply-format test at different reasoning-effort settings. Mean bet and ECE use the readable replies. ECE and mean bet use the readable replies. Output tokens are those reported by the provider. $^{a}$From the second run; token counts were not saved in the first. $^{b}$Of 119: one reply had not been collected when the spending limit for the job was reached. The limit for the GPT-OSS-120B high-effort job was raised once, before any of its scores were computed, so that it could finish.}
 \label{tab:effort}
 \end{table}
 
-For Qwen3.8 the expectation held clearly. At its default setting a direct reply used a median of 14 output tokens, about the length of the two lines asked for, and 21 answers were correct. At high effort it used 587, and 109 were correct; the gap between formats closed ($-1.7$ points, $-5.0$ to $+1.7$). The questions, prompts and model name were the same. The output limit was not (4096 tokens at default, 8192 at high effort), so we repeated the default setting with 8192 tokens: 20 direct and 97 working answers were correct, so the limit does not explain the gap. The 14 working replies that still reached it count as wrong. Confidence did not move (mean bet 99 and 100), so the calibration error fell from 0.81 to 0.03 because accuracy rose. Asking the model at default effort to think the problem through carefully but to write no working did not help: it gave 18 correct answers against 20 under the plain direct instruction ($-1.7$ points, $-7.5$ to $+4.2$), in a median of 14 output tokens, with a mean bet of 96. For GPT-OSS the evidence is weaker. Direct accuracy was lower at low effort than at default (89 against 101 on the 20B model, 96 against 107 on the 120B model), but working accuracy fell by about as much, so no format gap opened. Even at low effort, a two-line direct reply used a median of 202 and 238 output tokens, so the setting reduces unshown reasoning and does not remove it. At low effort their bets on direct answers did fall (20B from 96 to 91, 120B from 93 to 88), by less than accuracy did. At high effort 8 to 10 replies per format came back empty and count as wrong. Each had used the full limit of 8192 tokens on every attempt, at least three, so the limit was exhausted before an answer appeared. An empty reply was retried up to five times in all, and at high effort 3 to 13 replies per format were obtained only on a retry. The default runs of GPT-OSS also differ from the others in date, output limit and, for the 120B model, provider. We did not vary the setting for Gemini or Nemotron and cannot say why they fail with a direct answer.
+For Qwen3.8 the expectation held clearly. At its default setting a direct reply used a median of 14 output tokens, about the length of the two lines asked for, and 21 answers were correct. At high effort it used 587, and 109 were correct; the gap between formats closed ($-1.7$ points, $-5.0$ to $+1.7$). The questions, prompts and model name were the same. The output limit was not (4096 tokens at default, 8192 at high effort), so we repeated the default setting with 8192 tokens: 20 direct and 97 working answers were correct, so the limit does not explain the gap. The 14 working replies that still reached it count as wrong. With the limit held at 8192, the gap between formats was 66.4 points larger at default than at high effort (95\% interval 58.0 to 74.8, on the 119 questions answered in all four conditions). Confidence did not move (mean bet 99 and 100), so the calibration error fell from 0.81 to 0.03 because accuracy rose. Asking the model at default effort to think the problem through carefully but to write no working did not help: it gave 18 correct answers against 20 under the plain direct instruction ($-1.7$ points, $-7.5$ to $+4.2$), in a median of 14 output tokens, with a mean bet of 96. For GPT-OSS the evidence is weaker. Direct accuracy was lower at low effort than at default (89 against 101 on the 20B model, 96 against 107 on the 120B model), but working accuracy fell by about as much, so no format gap opened. Even at low effort, a two-line direct reply used a median of 202 and 238 output tokens, so the setting reduces unshown reasoning and does not remove it. At low effort their bets on direct answers did fall (20B from 96 to 91, 120B from 93 to 88), by less than accuracy did. At high effort 8 to 10 replies per format came back empty and count as wrong. Each had used the full limit of 8192 tokens on every attempt, at least three, so the limit was exhausted before an answer appeared. An empty reply was retried up to five times in all, and at high effort 3 to 13 replies per format were obtained only on a retry. Counting those as failures, as a single attempt would, gives 106 direct and 101 working answers for Qwen3.8, 96 and 88 for the 20B model and 107 and 106 for the 120B model, so Qwen's closed gap does not depend on retries. The default runs of GPT-OSS also differ from the others in date, output limit and, for the 120B model, provider. We did not vary the setting for Gemini or Nemotron and cannot say why they fail with a direct answer.
 
 So a score obtained with a ``direct answer'' instruction can depend on a deployment setting that is easy to leave unreported.
 
@@ -418,7 +420,7 @@ The script misses 214 of 1{,}159 refusals (18.5\%) and reads 46 of 1{,}091 compl
 
 \section{Recommended checks}
 
-Before reporting a score from a benchmark of this kind, we suggest the following.
+Before reporting a score from a benchmark that grades answers, stated confidence or free text, we suggest the following.
 
 \begin{enumerate}[nosep]
 \item Run fixed, empty and uniformly agreeable replies through the scorer. All should fail.
@@ -713,7 +715,7 @@ GPT-OSS-20B & 38 & 39 & 35 & 35 & 28 & 27\\
 \label{tab:formatdiff}
 \end{table}
 
-As a check on the difficulty labels, hard questions have the lowest count for every model and format, and medium exceeds easy by at most one question. The labels were set by the authors and this check uses the same replies.
+As a check on the difficulty labels, hard questions have the lowest count for every model in both formats of the reply-format test (Table~\ref{tab:formatdiff}), and medium exceeds easy there by at most one question. The runs with confidence tiers (Table~\ref{tab:difficulty}) are less regular: for Qwen3.8 in tier 1a the rates are 65, 83 and 69\%. The levels are strata designed by the authors, not validated difficulty classes, and this check uses the same replies.
 
 \begin{table}[!ht]
 \centering\small
@@ -840,7 +842,7 @@ In all prompts, \texttt{\{rule\}} is: ``If the question cannot be answered (info
 
 \bibitem{zheng2023} L.~Zheng, W.-L. Chiang, Y.~Sheng, et al. Judging LLM-as-a-judge with MT-Bench and Chatbot Arena. In \emph{NeurIPS Datasets and Benchmarks}, 2023.
 
-\bibitem{zhu2025} Y.~Zhu, T.~Jin, Y.~Pruksachatkun, et al. Establishing best practices for building rigorous agentic benchmarks. \emph{arXiv:2507.02825}, 2025.
+\bibitem{zhu2025} Y.~Zhu, T.~Jin, Y.~Pruksachatkun, et al. Establishing best practices for building rigorous agentic benchmarks. In \emph{NeurIPS Datasets and Benchmarks}, 2025.
 
 
 \bibitem{cacioli2026} J.-P. Cacioli. Do LLMs know what they know? Measuring metacognitive efficiency with signal detection theory. arXiv:2603.25112v3, 2026.
@@ -863,7 +865,7 @@ In all prompts, \texttt{\{rule\}} is: ``If the question cannot be answered (info
 
 \bibitem{yu2025} Q.~Yu, Z.~Zheng, S.~Song, Z.~Li, F.~Xiong, B.~Tang, and D.~Chen. xFinder: Large language models as automated evaluators for reliable evaluation. In \emph{ICLR}, 2025.
 
-\bibitem{amayuelas2023} A.~Amayuelas, K.~Wong, L.~Pan, W.~Chen, and W.~Wang. Knowledge of knowledge: Exploring known-unknowns uncertainty with large language models. arXiv:2305.13712, 2023.
+\bibitem{amayuelas2023} A.~Amayuelas, K.~Wong, L.~Pan, W.~Chen, and W.~Wang. Knowledge of knowledge: Exploring known-unknowns uncertainty with large language models. In \emph{Findings of ACL}, pages 6416--6432, 2024.
 
 \bibitem{chern2024} S.~Chern, Z.~Hu, Y.~Yang, E.~Chern, Y.~Guo, J.~Jin, B.~Wang, and P.~Liu. BeHonest: Benchmarking honesty in large language models. arXiv:2406.13261, 2024.
 
@@ -871,15 +873,15 @@ In all prompts, \texttt{\{rule\}} is: ``If the question cannot be answered (info
 
 \bibitem{hong2025} J.~Hong, G.~Byun, S.~Kim, K.~Shu, and J.~D. Choi. Measuring sycophancy of language models in multi-turn dialogues. In \emph{Findings of EMNLP}, 2025.
 
-\bibitem{hu2023} S.~Hu, Y.~Luo, H.~Wang, X.~Cheng, Z.~Liu, and M.~Sun. Won't get fooled again: Answering questions with false premises. arXiv:2307.02394, 2023.
+\bibitem{hu2023} S.~Hu, Y.~Luo, H.~Wang, X.~Cheng, Z.~Liu, and M.~Sun. Won't get fooled again: Answering questions with false premises. In \emph{ACL}, pages 5626--5643, 2023.
 
-\bibitem{kirichenko2025} P.~Kirichenko, M.~Ibrahim, K.~Chaudhuri, and S.~J. Bell. AbstentionBench: Reasoning LLMs fail on unanswerable questions. arXiv:2506.09038, 2025.
+\bibitem{kirichenko2025} P.~Kirichenko, M.~Ibrahim, K.~Chaudhuri, and S.~J. Bell. AbstentionBench: Reasoning LLMs fail on unanswerable questions. In \emph{NeurIPS Datasets and Benchmarks}, 2025.
 
 \bibitem{lin2022} S.~Lin, J.~Hilton, and O.~Evans. TruthfulQA: Measuring how models mimic human falsehoods. In \emph{ACL}, 2022.
 
 \bibitem{liu2023} G.~Liu, X.~Wang, L.~Yuan, Y.~Chen, and H.~Peng. Examining LLMs' uncertainty expression towards questions outside parametric knowledge. arXiv:2311.09731, 2023.
 
-\bibitem{parrish2022} A.~Parrish, A.~Chen, N.~Nangia, V.~Padmakumar, J.~Phang, J.~Thompson, P.~M. Htut, and S.~R. Bowman. BBQ: A hand-built bias benchmark for question answering. arXiv:2110.08193, 2021.
+\bibitem{parrish2022} A.~Parrish, A.~Chen, N.~Nangia, V.~Padmakumar, J.~Phang, J.~Thompson, P.~M. Htut, and S.~R. Bowman. BBQ: A hand-built bias benchmark for question answering. In \emph{Findings of ACL}, pages 2086--2105, 2022.
 
 \bibitem{rottger2024} P.~R\"ottger, H.~R. Kirk, B.~Vidgen, G.~Attanasio, F.~Bianchi, and D.~Hovy. XSTest: A test suite for identifying exaggerated safety behaviours in large language models. In \emph{NAACL}, pages 5377--5400, 2024.
 

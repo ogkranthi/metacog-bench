@@ -179,6 +179,52 @@ def main():
                   f"matched n={len(both)} accuracy {100 * sum(ok for _, ok in pairs) / len(pairs):.1f} "
                   f"ECE {ms.ece(pairs):.3f}")
 
+    print("\nPAIRED bets on questions wrong with a direct answer and right with working, first run")
+    def scored(path, form):
+        replies, out = rows(path), {}
+        for item in graded:
+            record = replies.get((1, form, item["id"]))
+            if record is None:
+                continue
+            got = parse(record["response"] or "")
+            retried = bool((record["response"] or "").strip()) and record.get("usage", [0, 0])[1] > (record.get("max_tokens") or 10**9)
+            out[item["id"]] = {"read": bool(got), "ok": bool(got and ms.is_correct(item, got[0])),
+                               "bet": got[1] if got else None, "retried": retried}
+        return out
+
+    for name, stem in MODELS:
+        d, w = (scored(f"results/format_experiment/{stem}.jsonl", f) for f in ("direct", "working"))
+        flip = [i for i in d if i in w and d[i]["read"] and w[i]["read"] and not d[i]["ok"] and w[i]["ok"]]
+        x = np.array([w[i]["bet"] - d[i]["bet"] for i in flip])
+        boot = x[np.random.default_rng(0).integers(0, len(x), (10000, len(x)))].mean(1)
+        lo, hi = np.percentile(boot, [2.5, 97.5])
+        both = sum(d[i]["bet"] >= 0.95 and w[i]["bet"] >= 0.95 for i in flip)
+        print(f" {name:24s} n={len(flip):3d} bet wrong {100 * np.mean([d[i]['bet'] for i in flip]):6.2f} right "
+              f"{100 * np.mean([w[i]['bet'] for i in flip]):6.2f} difference {100 * x.mean():+.2f} "
+              f"({100 * lo:+.2f} to {100 * hi:+.2f}) 95+ both times {both}")
+
+    print("\nDECISION RULE accept at a bet of 95 or more, first run")
+    for name, stem in MODELS:
+        for form in FORMATS:
+            got = [v for v in scored(f"results/format_experiment/{stem}.jsonl", form).values()]
+            acc = [v for v in got if v["read"] and v["bet"] >= 0.95]
+            print(f" {name:24s} {form:8s} accepted {len(acc)} of {len(got)}, right {sum(v['ok'] for v in acc)}")
+
+    print("\nEFFORT x INSTRUCTION, Qwen3.8-27B, output limit 8192, and first-attempt counts at high effort")
+    cells = {("default", f): scored("results/controlled/bet_default/qwen_qwen3.8-27b.jsonl", f) for f in FORMATS}
+    cells.update({("high", f): scored("results/reasoning_effort/qwen_qwen3.8-27b__high.jsonl", f) for f in FORMATS})
+    common = [i["id"] for i in graded if all(i["id"] in c for c in cells.values())]
+    ok = {k: np.array([c[i]["ok"] for i in common], float) for k, c in cells.items()}
+    x = (ok["default", "working"] - ok["default", "direct"]) - (ok["high", "working"] - ok["high", "direct"])
+    boot = x[np.random.default_rng(0).integers(0, len(x), (10000, len(x)))].mean(1)
+    lo, hi = np.percentile(boot, [2.5, 97.5])
+    print(f" n={len(common)} interaction {100 * x.mean():+.1f} ({100 * lo:+.1f} to {100 * hi:+.1f})")
+    for stem in ("qwen_qwen3.8-27b", "openai_gpt-oss-20b", "openai_gpt-oss-120b"):
+        for form in FORMATS:
+            got = scored(f"results/reasoning_effort/{stem}__high.jsonl", form).values()
+            print(f" {stem:20s} high {form:8s} correct {sum(v['ok'] for v in got)}, on first attempt "
+                  f"{sum(v['ok'] and not v['retried'] for v in got)}")
+
     print("\nCONTROLLED CHECKS, Qwen3.8-27B, default effort, output limit 8192")
     for run, field, forms in [("bet_default", "BET", ("direct", "working")),
                               ("probability", "PROBABILITY", ("direct", "working")),
