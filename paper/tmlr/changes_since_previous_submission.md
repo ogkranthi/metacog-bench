@@ -8,7 +8,7 @@ The paper is now an audit of the earlier benchmark, not a presentation of it.
 - Wrong answer keys and faulty items corrected, and listed.
 - Fixed replies run through the old scorers to show what they accept.
 - 120 questions of graded difficulty added, with answers computed in code.
-- A controlled test of the reply format on five models replaces the earlier explanation of the gaps between models.
+- A controlled test of the reply format on eight models replaces the earlier explanation of the gaps between models.
 - No free-text scores are reported, because the model graders have not been validated against human labels.
 - Scoring code of four published studies checked.
 - Appendices added on how the items were built and on example replies.
@@ -39,3 +39,4 @@ Also added: control replies against all original scorers, paired intervals and c
 - The matched-feedback reading now rests on the comparison with the no-suggestion arm; the planned adoption difference is reported as descriptive, with per-arm counts and missing replies.
 - Added the exact feedback messages, bounds for missing answers, a statement that strict matching rarely changed scores on collected replies, and the published SycEval reference.
 - Added Qwen4-35B to the reply-format and matched-feedback tests, updated the post-freeze matching table, stated which runs failed or are incomplete, and corrected the Nemotron paired counts from 71/1 to 70/0.
+- Added completed reply-format runs for Qwen3.8-27B and GPT-OSS-20B and a second run for GPT-OSS-120B (eight models in that test).
