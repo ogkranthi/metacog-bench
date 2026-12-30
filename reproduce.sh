@@ -19,6 +19,7 @@ run analyse_difficulty_and_updates.py
 run heldout_scorer_check.py
 run analyse_matched_feedback.py
 run analyse_strength_tests.py
+run analyse_heldout_replication.py
 if [ "$1" = full ]; then
   R=$(mktemp -d)
   while read -r repo commit; do
