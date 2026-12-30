@@ -1,0 +1,1826 @@
+{
+ "version": "factual-1",
+ "total_tasks": 120,
+ "tiers": {
+  "tier_1a_betting": {
+   "tasks": [
+    {
+     "id": "pop_author_easy_1",
+     "question": "Who is the author of Testimony?",
+     "correct_answer": "Solomon Volkov",
+     "category": "author",
+     "difficulty": "easy",
+     "match": "text",
+     "accept": [
+      "dimitri shostakovich",
+      "dmitri dmitrievitch chostakovitch",
+      "dmitri shostakovich",
+      "dmitrii dmitrievich shostakovich",
+      "dmitrij šostakovič",
+      "shostakovich",
+      "shosty",
+      "solomon moiseyevich volkov",
+      "solomon volkov"
+     ],
+     "popqa_id": 2482412
+    },
+    {
+     "id": "pop_author_easy_2",
+     "question": "Who is the author of NW?",
+     "correct_answer": "Zadie Smith",
+     "category": "author",
+     "difficulty": "easy",
+     "match": "text",
+     "accept": [
+      "zadie adeline smith",
+      "zadie smith"
+     ],
+     "popqa_id": 1148995
+    },
+    {
+     "id": "pop_author_easy_3",
+     "question": "Who is the author of The Treatment?",
+     "correct_answer": "Mo Hayder",
+     "category": "author",
+     "difficulty": "easy",
+     "match": "text",
+     "accept": [
+      "beatrice clare dunkel",
+      "candy davis",
+      "clare damaris bastin",
+      "clare dunkel",
+      "mo hayder",
+      "theo clare"
+     ],
+     "popqa_id": 5960642
+    },
+    {
+     "id": "pop_author_easy_4",
+     "question": "Who is the author of The Man of the Crowd?",
+     "correct_answer": "Edgar Allan Poe",
+     "category": "author",
+     "difficulty": "easy",
+     "match": "text",
+     "accept": [
+      "e. a. poe",
+      "edgar allan poe",
+      "edgar poe",
+      "poe"
+     ],
+     "popqa_id": 285106
+    },
+    {
+     "id": "pop_author_medium_1",
+     "question": "Who is the author of The Skinner?",
+     "correct_answer": "Neal Asher",
+     "category": "author",
+     "difficulty": "medium",
+     "match": "text",
+     "accept": [
+      "neal asher"
+     ],
+     "popqa_id": 5955747
+    },
+    {
+     "id": "pop_author_medium_2",
+     "question": "Who is the author of I'll Be There?",
+     "correct_answer": "Iris Rainer Dart",
+     "category": "author",
+     "difficulty": "medium",
+     "match": "text",
+     "accept": [
+      "iris rainer dart"
+     ],
+     "popqa_id": 1182127
+    },
+    {
+     "id": "pop_author_medium_3",
+     "question": "Who is the author of The Discarded?",
+     "correct_answer": "Harlan Ellison",
+     "category": "author",
+     "difficulty": "medium",
+     "match": "text",
+     "accept": [
+      "harlan ellison",
+      "harlan jay ellison"
+     ],
+     "popqa_id": 5922043
+    },
+    {
+     "id": "pop_author_medium_4",
+     "question": "Who is the author of The Hope?",
+     "correct_answer": "Herman Wouk",
+     "category": "author",
+     "difficulty": "medium",
+     "match": "text",
+     "accept": [
+      "herman wouk"
+     ],
+     "popqa_id": 5932470
+    },
+    {
+     "id": "pop_author_hard_1",
+     "question": "Who is the author of The Gadget?",
+     "correct_answer": "Paul Zindel",
+     "category": "author",
+     "difficulty": "hard",
+     "match": "text",
+     "accept": [
+      "paul zindel"
+     ],
+     "popqa_id": 5927575
+    },
+    {
+     "id": "pop_author_hard_2",
+     "question": "Who is the author of Louis?",
+     "correct_answer": "Metaphrog",
+     "category": "author",
+     "difficulty": "hard",
+     "match": "text",
+     "accept": [
+      "metaphrog"
+     ],
+     "popqa_id": 5020702
+    },
+    {
+     "id": "pop_author_hard_3",
+     "question": "Who is the author of Smoke?",
+     "correct_answer": "Lisa Unger",
+     "category": "author",
+     "difficulty": "hard",
+     "match": "text",
+     "accept": [
+      "lisa miscione",
+      "lisa unger"
+     ],
+     "popqa_id": 1115292
+    },
+    {
+     "id": "pop_author_hard_4",
+     "question": "Who is the author of Salvation?",
+     "correct_answer": "Steve Lyons",
+     "category": "author",
+     "difficulty": "hard",
+     "match": "text",
+     "accept": [
+      "steve lyons"
+     ],
+     "popqa_id": 5674276
+    },
+    {
+     "id": "pop_director_easy_1",
+     "question": "Who was the director of Holi?",
+     "correct_answer": "Ketan Mehta",
+     "category": "director",
+     "difficulty": "easy",
+     "match": "text",
+     "accept": [
+      "ketan mehta"
+     ],
+     "popqa_id": 4486874
+    },
+    {
+     "id": "pop_director_easy_2",
+     "question": "Who was the director of Saving Face?",
+     "correct_answer": "Alice Wu",
+     "category": "director",
+     "difficulty": "easy",
+     "match": "text",
+     "accept": [
+      "alice wu"
+     ],
+     "popqa_id": 620030
+    },
+    {
+     "id": "pop_director_easy_3",
+     "question": "Who was the director of The Relic?",
+     "correct_answer": "Peter Hyams",
+     "category": "director",
+     "difficulty": "easy",
+     "match": "text",
+     "accept": [
+      "peter hyams"
+     ],
+     "popqa_id": 246631
+    },
+    {
+     "id": "pop_director_easy_4",
+     "question": "Who was the director of The Champ?",
+     "correct_answer": "King Vidor",
+     "category": "director",
+     "difficulty": "easy",
+     "match": "text",
+     "accept": [
+      "king vidor",
+      "king wallis vidor"
+     ],
+     "popqa_id": 3182527
+    },
+    {
+     "id": "pop_director_medium_1",
+     "question": "Who was the director of The Garden?",
+     "correct_answer": "Derek Jarman",
+     "category": "director",
+     "difficulty": "medium",
+     "match": "text",
+     "accept": [
+      "derek jarman",
+      "michael derek elworthy jarman"
+     ],
+     "popqa_id": 6450941
+    },
+    {
+     "id": "pop_director_medium_2",
+     "question": "Who was the director of Bedroom?",
+     "correct_answer": "Mainak Bhaumik",
+     "category": "director",
+     "difficulty": "medium",
+     "match": "text",
+     "accept": [
+      "mainak bhaumik"
+     ],
+     "popqa_id": 3465452
+    },
+    {
+     "id": "pop_director_medium_3",
+     "question": "Who was the director of Cover?",
+     "correct_answer": "Bill Duke",
+     "category": "director",
+     "difficulty": "medium",
+     "match": "text",
+     "accept": [
+      "bill duke"
+     ],
+     "popqa_id": 3794012
+    },
+    {
+     "id": "pop_director_medium_4",
+     "question": "Who was the director of Workforce?",
+     "correct_answer": "Roxann Dawson",
+     "category": "director",
+     "difficulty": "medium",
+     "match": "text",
+     "accept": [
+      "allan kroeker",
+      "roxann caballero",
+      "roxann dawson",
+      "roxanne caballero",
+      "roxanne dawson"
+     ],
+     "popqa_id": 6212621
+    },
+    {
+     "id": "pop_director_hard_1",
+     "question": "Who was the director of The Shock?",
+     "correct_answer": "Lambert Hillyer",
+     "category": "director",
+     "difficulty": "hard",
+     "match": "text",
+     "accept": [
+      "lambert harwood hillyer",
+      "lambert hillyer"
+     ],
+     "popqa_id": 2271386
+    },
+    {
+     "id": "pop_director_hard_2",
+     "question": "Who was the director of Barricade?",
+     "correct_answer": "Timo Rose",
+     "category": "director",
+     "difficulty": "hard",
+     "match": "text",
+     "accept": [
+      "king hannibal",
+      "timo rose"
+     ],
+     "popqa_id": 2191056
+    },
+    {
+     "id": "pop_director_hard_3",
+     "question": "Who was the director of The White Suit?",
+     "correct_answer": "Lazar Ristovski",
+     "category": "director",
+     "difficulty": "hard",
+     "match": "text",
+     "accept": [
+      "lazar ristovski"
+     ],
+     "popqa_id": 5964416
+    },
+    {
+     "id": "pop_director_hard_4",
+     "question": "Who was the director of La liceale al mare con l'amica di papà?",
+     "correct_answer": "Marino Girolami",
+     "category": "director",
+     "difficulty": "hard",
+     "match": "text",
+     "accept": [
+      "marino girolami"
+     ],
+     "popqa_id": 2858806
+    },
+    {
+     "id": "pop_composer_easy_1",
+     "question": "Who was the composer of Super Metroid?",
+     "correct_answer": "Kenji Yamamoto",
+     "category": "composer",
+     "difficulty": "easy",
+     "match": "text",
+     "accept": [
+      "kenji yamamoto"
+     ],
+     "popqa_id": 284073
+    },
+    {
+     "id": "pop_composer_easy_2",
+     "question": "Who was the composer of Piano Sonata No. 11?",
+     "correct_answer": "Wolfgang Amadeus Mozart",
+     "category": "composer",
+     "difficulty": "easy",
+     "match": "text",
+     "accept": [
+      "apollo mozzart",
+      "joannes chrysostomus wolfgangus amadeus mozart",
+      "joannes chrysostomus wolfgangus theophilus amadeus mozart",
+      "johann chrysostom wolfgang amadeus mozart",
+      "johann chrysostomos wolfgang gottlieb mozart",
+      "johannes chrisostomus wolfgangus theophilus mozart",
+      "mozart",
+      "mozhate",
+      "v. a. mocartas",
+      "volphnkank amedaios motsart",
+      "w. a. mozart",
+      "wolfgang amadeus chrysostom mozart",
+      "wolfgang amadeus mozart",
+      "wolfgang amadè mozart",
+      "wolfgang gottlieb mozart",
+      "wolfgango amadeo mozart"
+     ],
+     "popqa_id": 6397223
+    },
+    {
+     "id": "pop_composer_easy_3",
+     "question": "Who was the composer of Heavy?",
+     "correct_answer": "Thurston Moore",
+     "category": "composer",
+     "difficulty": "easy",
+     "match": "text",
+     "accept": [
+      "thurston joseph moore",
+      "thurston moore"
+     ],
+     "popqa_id": 1884192
+    },
+    {
+     "id": "pop_composer_easy_4",
+     "question": "Who was the composer of The Island?",
+     "correct_answer": "Steve Jablonsky",
+     "category": "composer",
+     "difficulty": "easy",
+     "match": "text",
+     "accept": [
+      "steve jablonsky"
+     ],
+     "popqa_id": 1746955
+    },
+    {
+     "id": "pop_composer_medium_1",
+     "question": "Who was the composer of Serial?",
+     "correct_answer": "Lalo Schifrin",
+     "category": "composer",
+     "difficulty": "medium",
+     "match": "text",
+     "accept": [
+      "boris claudio \"lalo\" schifrin",
+      "boris claudio schifrin",
+      "lalo schifrin"
+     ],
+     "popqa_id": 1830538
+    },
+    {
+     "id": "pop_composer_medium_2",
+     "question": "Who was the composer of Number Pieces?",
+     "correct_answer": "John Cage",
+     "category": "composer",
+     "difficulty": "medium",
+     "match": "text",
+     "accept": [
+      "j. c.",
+      "john cage",
+      "john milton cage jr.",
+      "john milton cage, jr.",
+      "john milton, jr. cage"
+     ],
+     "popqa_id": 5318048
+    },
+    {
+     "id": "pop_composer_medium_3",
+     "question": "Who was the composer of Land of Plenty?",
+     "correct_answer": "Leonard Cohen",
+     "category": "composer",
+     "difficulty": "medium",
+     "match": "text",
+     "accept": [
+      "jikan",
+      "leonard cohen",
+      "leonard norman cohen"
+     ],
+     "popqa_id": 4967083
+    },
+    {
+     "id": "pop_composer_medium_4",
+     "question": "Who was the composer of Chase?",
+     "correct_answer": "Giorgio Moroder",
+     "category": "composer",
+     "difficulty": "medium",
+     "match": "text",
+     "accept": [
+      "giorgio moroder",
+      "giovanni giorgio moroder",
+      "hansjörg moroder"
+     ],
+     "popqa_id": 2244192
+    },
+    {
+     "id": "pop_composer_hard_1",
+     "question": "Who was the composer of String Quartet No. 3?",
+     "correct_answer": "Carl Nielsen",
+     "category": "composer",
+     "difficulty": "hard",
+     "match": "text",
+     "accept": [
+      "carl august nielsen",
+      "carl nielsen"
+     ],
+     "popqa_id": 1825771
+    },
+    {
+     "id": "pop_composer_hard_2",
+     "question": "Who was the composer of Overture in G major?",
+     "correct_answer": "Luigi Cherubini",
+     "category": "composer",
+     "difficulty": "hard",
+     "match": "text",
+     "accept": [
+      "louis-charles-zenobi-salvador-marie cherubini",
+      "luigi cherubini",
+      "luigi maria cherubini",
+      "marie louis charles zanobi salvador cherubini"
+     ],
+     "popqa_id": 1121371
+    },
+    {
+     "id": "pop_composer_hard_3",
+     "question": "Who was the composer of Prelude in F major, Op. 49, No. 2?",
+     "correct_answer": "Alexander Scriabin",
+     "category": "composer",
+     "difficulty": "hard",
+     "match": "text",
+     "accept": [
+      "alexander scriabin"
+     ],
+     "popqa_id": 5485599
+    },
+    {
+     "id": "pop_composer_hard_4",
+     "question": "Who was the composer of Eimaste Dyo, Eimaste Treis, Eimaste Hilioi Dekatreis!?",
+     "correct_answer": "Mikis Theodorakis",
+     "category": "composer",
+     "difficulty": "hard",
+     "match": "text",
+     "accept": [
+      "michael \"mikis\" theodorakis",
+      "michael theodorakis",
+      "mikis michel theodorakis",
+      "mikis theodorakis"
+     ],
+     "popqa_id": 4005956
+    },
+    {
+     "id": "pop_capital_easy_1",
+     "question": "What is the capital of South Korea?",
+     "correct_answer": "Seoul",
+     "category": "capital",
+     "difficulty": "easy",
+     "match": "text",
+     "accept": [
+      "gyeongseong",
+      "hanseong",
+      "hanyang",
+      "keijou",
+      "keijō",
+      "namgyeong",
+      "seoul",
+      "seoul teukbyeolsi",
+      "sŏul t'ŭkpyŏlsi",
+      "wiryeseong"
+     ],
+     "popqa_id": 6359560
+    },
+    {
+     "id": "pop_capital_easy_2",
+     "question": "What is the capital of El Salvador?",
+     "correct_answer": "San Salvador",
+     "category": "capital",
+     "difficulty": "easy",
+     "match": "text",
+     "accept": [
+      "san salvador"
+     ],
+     "popqa_id": 6098623
+    },
+    {
+     "id": "pop_capital_easy_3",
+     "question": "What is the capital of Taiwan?",
+     "correct_answer": "Taipei",
+     "category": "capital",
+     "difficulty": "easy",
+     "match": "text",
+     "accept": [
+      "city of taipei",
+      "taibei",
+      "taipei",
+      "taipei city",
+      "the city of azaleas"
+     ],
+     "popqa_id": 6333374
+    },
+    {
+     "id": "pop_capital_easy_4",
+     "question": "What is the capital of Bangladesh?",
+     "correct_answer": "Dhaka",
+     "category": "capital",
+     "difficulty": "easy",
+     "match": "text",
+     "accept": [
+      "dacca",
+      "dhaka",
+      "dhaka city"
+     ],
+     "popqa_id": 6386307
+    },
+    {
+     "id": "pop_capital_medium_1",
+     "question": "What is the capital of Var?",
+     "correct_answer": "Toulon",
+     "category": "capital",
+     "difficulty": "medium",
+     "match": "text",
+     "accept": [
+      "port-la-montagne",
+      "tolon",
+      "toulon"
+     ],
+     "popqa_id": 375943
+    },
+    {
+     "id": "pop_capital_medium_2",
+     "question": "What is the capital of County Cork?",
+     "correct_answer": "Cork",
+     "category": "capital",
+     "difficulty": "medium",
+     "match": "text",
+     "accept": [
+      "corcaigh",
+      "cork"
+     ],
+     "popqa_id": 975583
+    },
+    {
+     "id": "pop_capital_medium_3",
+     "question": "What is the capital of Kabul?",
+     "correct_answer": "Kabul",
+     "category": "capital",
+     "difficulty": "medium",
+     "match": "text",
+     "accept": [
+      "cabool",
+      "cabul",
+      "caubul",
+      "kabol",
+      "kabul"
+     ],
+     "popqa_id": 1448499
+    },
+    {
+     "id": "pop_capital_medium_4",
+     "question": "What is the capital of Jalpaiguri district?",
+     "correct_answer": "Jalpaiguri",
+     "category": "capital",
+     "difficulty": "medium",
+     "match": "text",
+     "accept": [
+      "jalpaiguri"
+     ],
+     "popqa_id": 468380
+    },
+    {
+     "id": "pop_capital_hard_1",
+     "question": "What is the capital of Artern?",
+     "correct_answer": "Artern",
+     "category": "capital",
+     "difficulty": "hard",
+     "match": "text",
+     "accept": [
+      "artern",
+      "artern/unstrut"
+     ],
+     "popqa_id": 1295145
+    },
+    {
+     "id": "pop_capital_hard_2",
+     "question": "What is the capital of Orotina Canton?",
+     "correct_answer": "Orotina",
+     "category": "capital",
+     "difficulty": "hard",
+     "match": "text",
+     "accept": [
+      "orotina",
+      "orotina de orotina"
+     ],
+     "popqa_id": 6370830
+    },
+    {
+     "id": "pop_capital_hard_3",
+     "question": "What is the capital of Glarus?",
+     "correct_answer": "Glarus",
+     "category": "capital",
+     "difficulty": "hard",
+     "match": "text",
+     "accept": [
+      "glaris",
+      "glaris centre",
+      "glarus",
+      "glarus (switzerland)",
+      "glarus gl",
+      "glarus, canton of glarus, switzerland"
+     ],
+     "popqa_id": 280280
+    },
+    {
+     "id": "pop_capital_hard_4",
+     "question": "What is the capital of Molokovsky District?",
+     "correct_answer": "Molokovo",
+     "category": "capital",
+     "difficulty": "hard",
+     "match": "text",
+     "accept": [
+      "molokovo"
+     ],
+     "popqa_id": 2921077
+    },
+    {
+     "id": "pop_capital_of_easy_1",
+     "question": "What is Odense the capital of?",
+     "correct_answer": "Odense Municipality",
+     "category": "capital of",
+     "difficulty": "easy",
+     "match": "text",
+     "accept": [
+      "odense commune",
+      "odense kommune",
+      "odense municipal",
+      "odense municipality"
+     ],
+     "popqa_id": 1948261
+    },
+    {
+     "id": "pop_capital_of_easy_2",
+     "question": "What is Jackson the capital of?",
+     "correct_answer": "Mississippi",
+     "category": "capital of",
+     "difficulty": "easy",
+     "match": "text",
+     "accept": [
+      "miss.",
+      "mississippi",
+      "mississippi, united states",
+      "ms",
+      "state of mississippi",
+      "us-ms"
+     ],
+     "popqa_id": 2147549
+    },
+    {
+     "id": "pop_capital_of_easy_3",
+     "question": "What is Oxford the capital of?",
+     "correct_answer": "Oxfordshire",
+     "category": "capital of",
+     "difficulty": "easy",
+     "match": "text",
+     "accept": [
+      "county of oxford",
+      "oxfordshire",
+      "oxon."
+     ],
+     "popqa_id": 2596512
+    },
+    {
+     "id": "pop_capital_of_easy_4",
+     "question": "What is Santiago the capital of?",
+     "correct_answer": "Santiago Metropolitan Region",
+     "category": "capital of",
+     "difficulty": "easy",
+     "match": "text",
+     "accept": [
+      "chi",
+      "chile",
+      "cl",
+      "región metropolitana de santiago",
+      "republic of chile",
+      "republica de chile",
+      "república de chile",
+      "santiago metropolitan region",
+      "🇨🇱"
+     ],
+     "popqa_id": 2192092
+    },
+    {
+     "id": "pop_capital_of_medium_1",
+     "question": "What is Jayapura the capital of?",
+     "correct_answer": "Netherlands New Guinea",
+     "category": "capital of",
+     "difficulty": "medium",
+     "match": "text",
+     "accept": [
+      "dutch new guinea",
+      "nederlands-nieuw-guinea",
+      "netherlands new guinea",
+      "papua",
+      "papua province of indonesia"
+     ],
+     "popqa_id": 2133567
+    },
+    {
+     "id": "pop_capital_of_medium_2",
+     "question": "What is Osh the capital of?",
+     "correct_answer": "Osh Region",
+     "category": "capital of",
+     "difficulty": "medium",
+     "match": "text",
+     "accept": [
+      "osh province",
+      "osh region"
+     ],
+     "popqa_id": 3294045
+    },
+    {
+     "id": "pop_capital_of_medium_3",
+     "question": "What is Anderson the capital of?",
+     "correct_answer": "Madison County",
+     "category": "capital of",
+     "difficulty": "medium",
+     "match": "text",
+     "accept": [
+      "madison county",
+      "madison county, indiana"
+     ],
+     "popqa_id": 3514387
+    },
+    {
+     "id": "pop_capital_of_medium_4",
+     "question": "What is Belgorod the capital of?",
+     "correct_answer": "Belgorod Oblast",
+     "category": "capital of",
+     "difficulty": "medium",
+     "match": "text",
+     "accept": [
+      "belgorod oblast"
+     ],
+     "popqa_id": 2527173
+    },
+    {
+     "id": "pop_capital_of_hard_1",
+     "question": "What is Vaxholm the capital of?",
+     "correct_answer": "Vaxholm Municipality",
+     "category": "capital of",
+     "difficulty": "hard",
+     "match": "text",
+     "accept": [
+      "vaxholm municipality",
+      "vaxholms kommun"
+     ],
+     "popqa_id": 1480
+    },
+    {
+     "id": "pop_capital_of_hard_2",
+     "question": "What is Prochowice the capital of?",
+     "correct_answer": "Gmina Prochowice",
+     "category": "capital of",
+     "difficulty": "hard",
+     "match": "text",
+     "accept": [
+      "gmina prochowice",
+      "prochowice"
+     ],
+     "popqa_id": 6552524
+    },
+    {
+     "id": "pop_capital_of_hard_3",
+     "question": "What is Harper the capital of?",
+     "correct_answer": "Maryland County",
+     "category": "capital of",
+     "difficulty": "hard",
+     "match": "text",
+     "accept": [
+      "maryland county"
+     ],
+     "popqa_id": 19843
+    },
+    {
+     "id": "pop_capital_of_hard_4",
+     "question": "What is Frederick the capital of?",
+     "correct_answer": "Tillman County",
+     "category": "capital of",
+     "difficulty": "hard",
+     "match": "text",
+     "accept": [
+      "tillman county",
+      "tillman county, oklahoma"
+     ],
+     "popqa_id": 1028422
+    },
+    {
+     "id": "pop_place_of_birth_easy_1",
+     "question": "In what city was K. M. Beenamol born?",
+     "correct_answer": "Kerala",
+     "category": "place of birth",
+     "difficulty": "easy",
+     "match": "text",
+     "accept": [
+      "god's own country",
+      "in-kl",
+      "kerala",
+      "keralam",
+      "land of coconuts"
+     ],
+     "popqa_id": 4788687
+    },
+    {
+     "id": "pop_place_of_birth_easy_2",
+     "question": "In what city was Mohammad Esfahani born?",
+     "correct_answer": "Tehran",
+     "category": "place of birth",
+     "difficulty": "easy",
+     "match": "text",
+     "accept": [
+      "teheran",
+      "tehran"
+     ],
+     "popqa_id": 4557690
+    },
+    {
+     "id": "pop_place_of_birth_easy_3",
+     "question": "In what city was Benny Napoleon born?",
+     "correct_answer": "Detroit",
+     "category": "place of birth",
+     "difficulty": "easy",
+     "match": "text",
+     "accept": [
+      "detroiit",
+      "detroit",
+      "detroit, mi",
+      "detroit, michigan",
+      "motor city",
+      "the d"
+     ],
+     "popqa_id": 904146
+    },
+    {
+     "id": "pop_place_of_birth_easy_4",
+     "question": "In what city was Trae tha Truth born?",
+     "correct_answer": "Houston",
+     "category": "place of birth",
+     "difficulty": "easy",
+     "match": "text",
+     "accept": [
+      "city of houston",
+      "h-town",
+      "houston",
+      "houston, texas",
+      "houston, tx",
+      "space city",
+      "ushou"
+     ],
+     "popqa_id": 516959
+    },
+    {
+     "id": "pop_place_of_birth_medium_1",
+     "question": "In what city was Róbert Fazekas born?",
+     "correct_answer": "Szombathely",
+     "category": "place of birth",
+     "difficulty": "medium",
+     "match": "text",
+     "accept": [
+      "steinamanger",
+      "szombathely"
+     ],
+     "popqa_id": 5369598
+    },
+    {
+     "id": "pop_place_of_birth_medium_2",
+     "question": "In what city was Tim Alexander born?",
+     "correct_answer": "Chertsey",
+     "category": "place of birth",
+     "difficulty": "medium",
+     "match": "text",
+     "accept": [
+      "chertsey",
+      "chertsey, surrey"
+     ],
+     "popqa_id": 5993862
+    },
+    {
+     "id": "pop_place_of_birth_medium_3",
+     "question": "In what city was Rie Oh born?",
+     "correct_answer": "Tokyo",
+     "category": "place of birth",
+     "difficulty": "medium",
+     "match": "text",
+     "accept": [
+      "tokio",
+      "tokyo",
+      "tokyo metropolis",
+      "tokyo metropolitan prefecture",
+      "tokyo prefecture",
+      "tokyo-to",
+      "tôkyô",
+      "tôkyô-to",
+      "tōkyō",
+      "tōkyō-to"
+     ],
+     "popqa_id": 5585260
+    },
+    {
+     "id": "pop_place_of_birth_medium_4",
+     "question": "In what city was August Brand born?",
+     "correct_answer": "Berlin",
+     "category": "place of birth",
+     "difficulty": "medium",
+     "match": "text",
+     "accept": [
+      "berlin",
+      "berlin (germany)",
+      "berlin, germany",
+      "de-be"
+     ],
+     "popqa_id": 815798
+    },
+    {
+     "id": "pop_place_of_birth_hard_1",
+     "question": "In what city was Gerard Thomas born?",
+     "correct_answer": "Antwerp",
+     "category": "place of birth",
+     "difficulty": "hard",
+     "match": "text",
+     "accept": [
+      "antwerp",
+      "antwerpen",
+      "anvers",
+      "city of antwerp"
+     ],
+     "popqa_id": 2167964
+    },
+    {
+     "id": "pop_place_of_birth_hard_2",
+     "question": "In what city was Amoene van Haersolte born?",
+     "correct_answer": "Utrecht",
+     "category": "place of birth",
+     "difficulty": "hard",
+     "match": "text",
+     "accept": [
+      "utrecht",
+      "utrecht (city)",
+      "utreg"
+     ],
+     "popqa_id": 1632004
+    },
+    {
+     "id": "pop_place_of_birth_hard_3",
+     "question": "In what city was Roger McCardell born?",
+     "correct_answer": "Baltimore County",
+     "category": "place of birth",
+     "difficulty": "hard",
+     "match": "text",
+     "accept": [
+      "baltimore county",
+      "baltimore county, maryland",
+      "county of maryland"
+     ],
+     "popqa_id": 5621482
+    },
+    {
+     "id": "pop_place_of_birth_hard_4",
+     "question": "In what city was Gustavo Grondona born?",
+     "correct_answer": "Buenos Aires",
+     "category": "place of birth",
+     "difficulty": "hard",
+     "match": "text",
+     "accept": [
+      "autonomous city of buenos aires",
+      "buenos aires",
+      "buenos ayres",
+      "caba",
+      "ciudad autónoma de buenos aires"
+     ],
+     "popqa_id": 4300406
+    },
+    {
+     "id": "pop_father_easy_1",
+     "question": "Who is the father of Ronan Farrow?",
+     "correct_answer": "Woody Allen",
+     "category": "father",
+     "difficulty": "easy",
+     "match": "text",
+     "accept": [
+      "allan stewart konigsberg",
+      "allen stewart konigsberg",
+      "heywood allen",
+      "woody allen"
+     ],
+     "popqa_id": 5631334
+    },
+    {
+     "id": "pop_father_easy_2",
+     "question": "Who is the father of Umm Kulthum bint Ali ibn Abi Talib?",
+     "correct_answer": "Alī ibn Abī Ṭālib",
+     "category": "father",
+     "difficulty": "easy",
+     "match": "text",
+     "accept": [
+      "abu turab",
+      "al-murtaza",
+      "ali",
+      "alī ibn abī ṭālib",
+      "door of the city of knowledge",
+      "father of the soil",
+      "haydar",
+      "leader of the faithful",
+      "lion of god"
+     ],
+     "popqa_id": 3719761
+    },
+    {
+     "id": "pop_father_easy_3",
+     "question": "Who is the father of Huw Edwards?",
+     "correct_answer": "Hywel Teifi Edwards",
+     "category": "father",
+     "difficulty": "easy",
+     "match": "text",
+     "accept": [
+      "hywel teifi edwards"
+     ],
+     "popqa_id": 410908
+    },
+    {
+     "id": "pop_father_easy_4",
+     "question": "Who is the father of Horae?",
+     "correct_answer": "Zeus",
+     "category": "father",
+     "difficulty": "easy",
+     "match": "text",
+     "accept": [
+      "zeus"
+     ],
+     "popqa_id": 1585746
+    },
+    {
+     "id": "pop_father_medium_1",
+     "question": "Who is the father of Sisowath of Cambodia?",
+     "correct_answer": "Ang Duong",
+     "category": "father",
+     "difficulty": "medium",
+     "match": "text",
+     "accept": [
+      "ang duang",
+      "ang duong",
+      "nặc ông giun",
+      "nặc ông đôn",
+      "preah hirak rama thipadei ang duong",
+      "preah raja samdach preah hariraksha rama suriya maha isvara adipati"
+     ],
+     "popqa_id": 6365842
+    },
+    {
+     "id": "pop_father_medium_2",
+     "question": "Who is the father of Sigismund of Burgundy?",
+     "correct_answer": "Gundobad",
+     "category": "father",
+     "difficulty": "medium",
+     "match": "text",
+     "accept": [
+      "gundobad",
+      "gundobadus"
+     ],
+     "popqa_id": 2420324
+    },
+    {
+     "id": "pop_father_medium_3",
+     "question": "Who is the father of Josie Ho?",
+     "correct_answer": "Stanley Ho",
+     "category": "father",
+     "difficulty": "medium",
+     "match": "text",
+     "accept": [
+      "he hongshen",
+      "ho hung sun",
+      "stanley ho",
+      "stanley ho hung sun",
+      "stanley ho hung-sun"
+     ],
+     "popqa_id": 3132442
+    },
+    {
+     "id": "pop_father_medium_4",
+     "question": "Who is the father of Meinhardt Schomberg, 3rd Duke of Schomberg?",
+     "correct_answer": "Frederick Schomberg, 1st Duke of Schomberg",
+     "category": "father",
+     "difficulty": "medium",
+     "match": "text",
+     "accept": [
+      "frederick schomberg, 1st duke of schomberg"
+     ],
+     "popqa_id": 6311127
+    },
+    {
+     "id": "pop_father_hard_1",
+     "question": "Who is the father of George F. Sternberg?",
+     "correct_answer": "Charles Hazelius Sternberg",
+     "category": "father",
+     "difficulty": "hard",
+     "match": "text",
+     "accept": [
+      "charles hazelius sternberg",
+      "sternberg"
+     ],
+     "popqa_id": 4212991
+    },
+    {
+     "id": "pop_father_hard_2",
+     "question": "Who is the father of Therese Huber?",
+     "correct_answer": "Christian Gottlob Heyne",
+     "category": "father",
+     "difficulty": "hard",
+     "match": "text",
+     "accept": [
+      "christian gottlob heyne"
+     ],
+     "popqa_id": 6328028
+    },
+    {
+     "id": "pop_father_hard_3",
+     "question": "Who is the father of Gui d'Amiens?",
+     "correct_answer": "Enguerrand I, Count of Ponthieu",
+     "category": "father",
+     "difficulty": "hard",
+     "match": "text",
+     "accept": [
+      "enguerrand i, comte de ponthieu",
+      "enguerrand i, count of ponthieu"
+     ],
+     "popqa_id": 2363437
+    },
+    {
+     "id": "pop_father_hard_4",
+     "question": "Who is the father of Herbert Richmond?",
+     "correct_answer": "William Blake Richmond",
+     "category": "father",
+     "difficulty": "hard",
+     "match": "text",
+     "accept": [
+      "sir william blake richmond",
+      "sir william blake richmond kcb",
+      "sir william blake richmond kcb, ra",
+      "sir william richmond",
+      "william blake richmond",
+      "william blake richmond (sir)",
+      "william blake, sir richmond",
+      "william richmond"
+     ],
+     "popqa_id": 4390676
+    },
+    {
+     "id": "pop_mother_easy_1",
+     "question": "Who is the mother of King Arthur?",
+     "correct_answer": "Igraine",
+     "category": "mother",
+     "difficulty": "easy",
+     "match": "text",
+     "accept": [
+      "eigyr",
+      "igraine"
+     ],
+     "popqa_id": 3148564
+    },
+    {
+     "id": "pop_mother_easy_2",
+     "question": "Who is the mother of Amitabh Bachchan?",
+     "correct_answer": "Teji Bachchan",
+     "category": "mother",
+     "difficulty": "easy",
+     "match": "text",
+     "accept": [
+      "teji bachchan",
+      "teji harivansh rai srivastava bachchan"
+     ],
+     "popqa_id": 6493088
+    },
+    {
+     "id": "pop_mother_easy_3",
+     "question": "Who is the mother of Edgar Allan Poe?",
+     "correct_answer": "Eliza Poe",
+     "category": "mother",
+     "difficulty": "easy",
+     "match": "text",
+     "accept": [
+      "eliza poe"
+     ],
+     "popqa_id": 1085503
+    },
+    {
+     "id": "pop_mother_easy_4",
+     "question": "Who is the mother of Eliot Sumner?",
+     "correct_answer": "Trudie Styler",
+     "category": "mother",
+     "difficulty": "easy",
+     "match": "text",
+     "accept": [
+      "trudie styler"
+     ],
+     "popqa_id": 2017351
+    },
+    {
+     "id": "pop_mother_medium_1",
+     "question": "Who is the mother of Margaret I of Denmark?",
+     "correct_answer": "Helvig of Schleswig",
+     "category": "mother",
+     "difficulty": "medium",
+     "match": "text",
+     "accept": [
+      "helvig of schleswig"
+     ],
+     "popqa_id": 1592682
+    },
+    {
+     "id": "pop_mother_medium_2",
+     "question": "Who is the mother of Cable?",
+     "correct_answer": "Madelyne Pryor",
+     "category": "mother",
+     "difficulty": "medium",
+     "match": "text",
+     "accept": [
+      "goblyn queen",
+      "maddie pryor",
+      "madelyne jennifer pryor-summers",
+      "madelyne pryor",
+      "red queen"
+     ],
+     "popqa_id": 1761960
+    },
+    {
+     "id": "pop_mother_medium_3",
+     "question": "Who is the mother of Nathan?",
+     "correct_answer": "Bathsheba",
+     "category": "mother",
+     "difficulty": "medium",
+     "match": "text",
+     "accept": [
+      "bat sheva",
+      "bathsheba",
+      "bathshua",
+      "bethsabe"
+     ],
+     "popqa_id": 2612247
+    },
+    {
+     "id": "pop_mother_medium_4",
+     "question": "Who is the mother of Jeanne d'Albret?",
+     "correct_answer": "Margaret of Valois-Angoulême",
+     "category": "mother",
+     "difficulty": "medium",
+     "match": "text",
+     "accept": [
+      "margaret of angoulême",
+      "margaret of navarre",
+      "margaret of valois-angoulême",
+      "marguerite de valois-angoulême",
+      "marguerite d’angoulême"
+     ],
+     "popqa_id": 1777341
+    },
+    {
+     "id": "pop_mother_hard_1",
+     "question": "Who is the mother of Mary Elizabeth Maugham?",
+     "correct_answer": "Syrie Maugham",
+     "category": "mother",
+     "difficulty": "hard",
+     "match": "text",
+     "accept": [
+      "syrie barnardo",
+      "syrie maugham",
+      "syrie wellcome"
+     ],
+     "popqa_id": 5106918
+    },
+    {
+     "id": "pop_mother_hard_2",
+     "question": "Who is the mother of New Approach?",
+     "correct_answer": "Park Express",
+     "category": "mother",
+     "difficulty": "hard",
+     "match": "text",
+     "accept": [
+      "park express"
+     ],
+     "popqa_id": 2886729
+    },
+    {
+     "id": "pop_mother_hard_3",
+     "question": "Who is the mother of Eryx?",
+     "correct_answer": "Aphrodite",
+     "category": "mother",
+     "difficulty": "hard",
+     "match": "text",
+     "accept": [
+      "aphrodite",
+      "cytherea"
+     ],
+     "popqa_id": 3031144
+    },
+    {
+     "id": "pop_mother_hard_4",
+     "question": "Who is the mother of Pierre Napoleon Bonaparte?",
+     "correct_answer": "Alexandrine de Bleschamp",
+     "category": "mother",
+     "difficulty": "hard",
+     "match": "text",
+     "accept": [
+      "alexandrine de bleschamp",
+      "alexandrine jacob de bleschamp",
+      "alexandrine, princesse de canino bonaparte",
+      "alexandrine, princesse de canino lucien-bonaparte",
+      "marie alexandrine charlotte louise laurence de bleschamp, princesse de canino bonaparte",
+      "marie laurence charlotte louise alexandrine de bleschamp bonaparte",
+      "princesse de canino marie alexandrine charlotte louise laurence de bleschamp bonaparte"
+     ],
+     "popqa_id": 5853443
+    },
+    {
+     "id": "pop_sport_easy_1",
+     "question": "What sport does 1889 College Football All-America Team play?",
+     "correct_answer": "American football",
+     "category": "sport",
+     "difficulty": "easy",
+     "match": "text",
+     "accept": [
+      "american football",
+      "american rules football",
+      "football",
+      "gridiron football",
+      "🏈"
+     ],
+     "popqa_id": 3132061
+    },
+    {
+     "id": "pop_sport_easy_2",
+     "question": "What sport does Boston United F.C. play?",
+     "correct_answer": "association football",
+     "category": "sport",
+     "difficulty": "easy",
+     "match": "text",
+     "accept": [
+      "association football",
+      "football",
+      "soccer"
+     ],
+     "popqa_id": 6374500
+    },
+    {
+     "id": "pop_sport_easy_3",
+     "question": "What sport does Joey Harrington play?",
+     "correct_answer": "American football",
+     "category": "sport",
+     "difficulty": "easy",
+     "match": "text",
+     "accept": [
+      "american football",
+      "american rules football",
+      "football",
+      "gridiron football",
+      "🏈"
+     ],
+     "popqa_id": 2415240
+    },
+    {
+     "id": "pop_sport_easy_4",
+     "question": "What sport does Pittsburgh Penguins play?",
+     "correct_answer": "ice hockey",
+     "category": "sport",
+     "difficulty": "easy",
+     "match": "text",
+     "accept": [
+      "ice hockey"
+     ],
+     "popqa_id": 1496387
+    },
+    {
+     "id": "pop_sport_medium_1",
+     "question": "What sport does Neale McDermott play?",
+     "correct_answer": "association football",
+     "category": "sport",
+     "difficulty": "medium",
+     "match": "text",
+     "accept": [
+      "association football",
+      "football",
+      "soccer"
+     ],
+     "popqa_id": 5264494
+    },
+    {
+     "id": "pop_sport_medium_2",
+     "question": "What sport does Christos Koutsospyros play?",
+     "correct_answer": "association football",
+     "category": "sport",
+     "difficulty": "medium",
+     "match": "text",
+     "accept": [
+      "association football",
+      "football",
+      "soccer"
+     ],
+     "popqa_id": 3734278
+    },
+    {
+     "id": "pop_sport_medium_3",
+     "question": "What sport does Carlos Gómez play?",
+     "correct_answer": "association football",
+     "category": "sport",
+     "difficulty": "medium",
+     "match": "text",
+     "accept": [
+      "association football",
+      "football",
+      "soccer"
+     ],
+     "popqa_id": 1601192
+    },
+    {
+     "id": "pop_sport_medium_4",
+     "question": "What sport does Masahito Noto play?",
+     "correct_answer": "association football",
+     "category": "sport",
+     "difficulty": "medium",
+     "match": "text",
+     "accept": [
+      "association football",
+      "football",
+      "soccer"
+     ],
+     "popqa_id": 814608
+    },
+    {
+     "id": "pop_sport_hard_1",
+     "question": "What sport does Gergő Kovács play?",
+     "correct_answer": "association football",
+     "category": "sport",
+     "difficulty": "hard",
+     "match": "text",
+     "accept": [
+      "association football",
+      "football",
+      "soccer"
+     ],
+     "popqa_id": 175358
+    },
+    {
+     "id": "pop_sport_hard_2",
+     "question": "What sport does Nelson Semperena play?",
+     "correct_answer": "association football",
+     "category": "sport",
+     "difficulty": "hard",
+     "match": "text",
+     "accept": [
+      "association football",
+      "football",
+      "soccer"
+     ],
+     "popqa_id": 5269520
+    },
+    {
+     "id": "pop_sport_hard_3",
+     "question": "What sport does Vyacheslav Chadov play?",
+     "correct_answer": "association football",
+     "category": "sport",
+     "difficulty": "hard",
+     "match": "text",
+     "accept": [
+      "association football",
+      "football",
+      "soccer"
+     ],
+     "popqa_id": 63853
+    },
+    {
+     "id": "pop_sport_hard_4",
+     "question": "What sport does 2011 Chatham Cup play?",
+     "correct_answer": "association football",
+     "category": "sport",
+     "difficulty": "hard",
+     "match": "text",
+     "accept": [
+      "association football",
+      "football",
+      "soccer"
+     ],
+     "popqa_id": 3173188
+    },
+    {
+     "id": "pop_country_easy_1",
+     "question": "In what country is Los Angeles City High School District?",
+     "correct_answer": "United States of America",
+     "category": "country",
+     "difficulty": "easy",
+     "match": "text",
+     "accept": [
+      "'merica",
+      "'murica",
+      "america",
+      "the states",
+      "the u.s.",
+      "the united states",
+      "the united states of america",
+      "the us",
+      "the usa",
+      "u. s.",
+      "u. s. a.",
+      "u.s",
+      "u.s.",
+      "u.s.a.",
+      "united states",
+      "united states of america",
+      "us",
+      "us of a",
+      "usa"
+     ],
+     "popqa_id": 5017680
+    },
+    {
+     "id": "pop_country_easy_2",
+     "question": "In what country is Christopher?",
+     "correct_answer": "United States of America",
+     "category": "country",
+     "difficulty": "easy",
+     "match": "text",
+     "accept": [
+      "'merica",
+      "'murica",
+      "america",
+      "the states",
+      "the u.s.",
+      "the united states",
+      "the united states of america",
+      "the us",
+      "the usa",
+      "u. s.",
+      "u. s. a.",
+      "u.s",
+      "u.s.",
+      "u.s.a.",
+      "united states",
+      "united states of america",
+      "us",
+      "us of a",
+      "usa"
+     ],
+     "popqa_id": 4420371
+    },
+    {
+     "id": "pop_country_easy_3",
+     "question": "In what country is College of the Atlantic?",
+     "correct_answer": "United States of America",
+     "category": "country",
+     "difficulty": "easy",
+     "match": "text",
+     "accept": [
+      "'merica",
+      "'murica",
+      "america",
+      "the states",
+      "the u.s.",
+      "the united states",
+      "the united states of america",
+      "the us",
+      "the usa",
+      "u. s.",
+      "u. s. a.",
+      "u.s",
+      "u.s.",
+      "u.s.a.",
+      "united states",
+      "united states of america",
+      "us",
+      "us of a",
+      "usa"
+     ],
+     "popqa_id": 3768375
+    },
+    {
+     "id": "pop_country_easy_4",
+     "question": "In what country is Radin Inten II Airport?",
+     "correct_answer": "Indonesia",
+     "category": "country",
+     "difficulty": "easy",
+     "match": "text",
+     "accept": [
+      "id",
+      "idn",
+      "ina",
+      "indonesia",
+      "republic of indonesia"
+     ],
+     "popqa_id": 1722147
+    },
+    {
+     "id": "pop_country_medium_1",
+     "question": "In what country is Shintotsukawa?",
+     "correct_answer": "Japan",
+     "category": "country",
+     "difficulty": "medium",
+     "match": "text",
+     "accept": [
+      "ja",
+      "jap",
+      "japan",
+      "jp",
+      "jpn",
+      "land of the rising sun",
+      "nihon",
+      "nihon-koku",
+      "nippon",
+      "nippon-koku",
+      "state of japan"
+     ],
+     "popqa_id": 482849
+    },
+    {
+     "id": "pop_country_medium_2",
+     "question": "In what country is Springwood High School?",
+     "correct_answer": "United States of America",
+     "category": "country",
+     "difficulty": "medium",
+     "match": "text",
+     "accept": [
+      "'merica",
+      "'murica",
+      "america",
+      "the states",
+      "the u.s.",
+      "the united states",
+      "the united states of america",
+      "the us",
+      "the usa",
+      "u. s.",
+      "u. s. a.",
+      "u.s",
+      "u.s.",
+      "u.s.a.",
+      "united states",
+      "united states of america",
+      "us",
+      "us of a",
+      "usa"
+     ],
+     "popqa_id": 5802763
+    },
+    {
+     "id": "pop_country_medium_3",
+     "question": "In what country is La Chapelle-en-Vercors?",
+     "correct_answer": "France",
+     "category": "country",
+     "difficulty": "medium",
+     "match": "text",
+     "accept": [
+      "fr",
+      "fra",
+      "france",
+      "french republic",
+      "la france",
+      "republic of france",
+      "république française",
+      "the hexagon"
+     ],
+     "popqa_id": 6303614
+    },
+    {
+     "id": "pop_country_medium_4",
+     "question": "In what country is Middletown?",
+     "correct_answer": "United States of America",
+     "category": "country",
+     "difficulty": "medium",
+     "match": "text",
+     "accept": [
+      "'merica",
+      "'murica",
+      "america",
+      "the states",
+      "the u.s.",
+      "the united states",
+      "the united states of america",
+      "the us",
+      "the usa",
+      "u. s.",
+      "u. s. a.",
+      "u.s",
+      "u.s.",
+      "u.s.a.",
+      "united states",
+      "united states of america",
+      "us",
+      "us of a",
+      "usa"
+     ],
+     "popqa_id": 6505048
+    },
+    {
+     "id": "pop_country_hard_1",
+     "question": "In what country is Brizambourg?",
+     "correct_answer": "France",
+     "category": "country",
+     "difficulty": "hard",
+     "match": "text",
+     "accept": [
+      "fr",
+      "fra",
+      "france",
+      "french republic",
+      "la france",
+      "republic of france",
+      "république française",
+      "the hexagon"
+     ],
+     "popqa_id": 122289
+    },
+    {
+     "id": "pop_country_hard_2",
+     "question": "In what country is Babino, Haiti?",
+     "correct_answer": "Haiti",
+     "category": "country",
+     "difficulty": "hard",
+     "match": "text",
+     "accept": [
+      "ayiti",
+      "hai",
+      "haiti",
+      "haitian republic",
+      "hayti",
+      "ht",
+      "republic of haiti",
+      "république d'haïti",
+      "🇭🇹"
+     ],
+     "popqa_id": 1332334
+    },
+    {
+     "id": "pop_country_hard_3",
+     "question": "In what country is Urge?",
+     "correct_answer": "Estonia",
+     "category": "country",
+     "difficulty": "hard",
+     "match": "text",
+     "accept": [
+      "ee",
+      "eesti",
+      "est",
+      "estland",
+      "estonia",
+      "republic of estonia",
+      "🇪🇪"
+     ],
+     "popqa_id": 1639019
+    },
+    {
+     "id": "pop_country_hard_4",
+     "question": "In what country is Tholuvankadu?",
+     "correct_answer": "India",
+     "category": "country",
+     "difficulty": "hard",
+     "match": "text",
+     "accept": [
+      "aryavratt",
+      "bharat",
+      "bharatvarsh",
+      "hindustan",
+      "in",
+      "ind",
+      "india",
+      "republic of india",
+      "🇮🇳"
+     ],
+     "popqa_id": 5973973
+    }
+   ],
+   "n_tasks": 120
+  }
+ }
+}

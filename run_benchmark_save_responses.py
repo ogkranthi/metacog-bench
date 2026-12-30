@@ -31,13 +31,23 @@ PROMPTS = {
 }
 
 
+EFFORT = os.environ.get("METACOG_REASONING")
+MAX_TOKENS = int(os.environ.get("METACOG_MAX_TOKENS", "4096"))
+USAGE = [0, 0]  # input and output tokens of the latest ask(), all attempts
+
+
 def ask(client, messages):
     """Return the reply text, "" if the model keeps returning no text, or None if the requests fail."""
     empty = 0
+    USAGE[:] = [0, 0]
     for attempt in range(5):
         try:
             reply = client.chat.completions.create(model=MODEL, messages=messages, temperature=TEMPERATURE,
-                                                   max_tokens=4096)
+                                                   max_tokens=MAX_TOKENS,
+                                                   extra_body={"reasoning_effort": EFFORT} if EFFORT else None)
+            if getattr(reply, "usage", None):
+                USAGE[0] += reply.usage.prompt_tokens or 0
+                USAGE[1] += reply.usage.completion_tokens or 0
             if reply.choices[0].message.content:
                 return reply.choices[0].message.content
             empty += 1
