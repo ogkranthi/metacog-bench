@@ -38,3 +38,4 @@ Also added: control replies against all original scorers, paired intervals and c
 - Added the matched-feedback results (three models with complete data), exact model identifiers, and a note that the aspirin key was a naming-standard correction.
 - The matched-feedback reading now rests on the comparison with the no-suggestion arm; the planned adoption difference is reported as descriptive, with per-arm counts and missing replies.
 - Added the exact feedback messages, bounds for missing answers, a statement that strict matching rarely changed scores on collected replies, and the published SycEval reference.
+- Added Qwen4-35B to the reply-format and matched-feedback tests, updated the post-freeze matching table, stated which runs failed or are incomplete, and corrected the Nemotron paired counts from 71/1 to 70/0.
