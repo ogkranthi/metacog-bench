@@ -15,6 +15,6 @@ job() {  # name, cap in dollars, extra settings
   echo "$name finished: $(ls results/controlled/$name)"
 }
 job bet_default 1.20
-job probability 1.00 METACOG_ELICIT=probability
+job probability 1.20 METACOG_ELICIT=probability
 job silent 0.30 METACOG_FORMAT=silent
 echo "ALL DONE"

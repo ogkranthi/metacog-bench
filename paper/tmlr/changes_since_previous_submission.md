@@ -48,3 +48,4 @@ Also added: control replies against all original scorers, paired intervals and c
 - Added how often a bet of 95 or more was right under each instruction, calibration on questions readable under both, and confidence at each reasoning effort.
 - Stated that the output limit differed between efforts and bounded its effect, that empty high-effort replies had exhausted the limit, and that empty replies were retried.
 - Related work on reasoning budgets and calibration added. The factual result is worded as no large difference observed, not as equivalence.
+- Added three controlled checks on Qwen3.8 (same output limit on the same day, probability wording, thinking without visible working), with conditions written down before the runs.

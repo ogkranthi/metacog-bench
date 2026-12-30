@@ -30,16 +30,16 @@ def rows(path):
         return {(r.get("run") or 1, r["format"], r["id"]): r for r in map(json.loads, handle)}
 
 
-def parse(response):
+def parse(response, field="BET"):
     """Answer and bet from the closing lines; None where either cannot be read."""
     text = ms.visible(response)
     start = text.upper().rfind("ANSWER")
     text = text[max(text.rfind("\n", 0, start), 0):] if start >= 0 else ""
-    answer, conf = ms.field(text, "ANSWER"), ms.confidence(text, "BET")
+    answer, conf = ms.field(text, "ANSWER"), ms.confidence(text, field)
     return None if answer is None or conf is None else (answer, conf)
 
 
-def cell(items, replies, run, form, matcher=ms.is_correct):
+def cell(items, replies, run, form, matcher=ms.is_correct, field="BET"):
     """Per-question outcomes. A missing, empty or unreadable reply counts as wrong."""
     correct, pairs, unread, empty, absent, tokens = np.zeros(len(items)), [], 0, 0, 0, []
     for n, item in enumerate(items):
@@ -50,7 +50,7 @@ def cell(items, replies, run, form, matcher=ms.is_correct):
         if record.get("usage") and record["usage"][1]:
             tokens.append(record["usage"][1])
         empty += not (record["response"] or "").strip()
-        parsed = parse(record["response"] or "")
+        parsed = parse(record["response"] or "", field)
         if parsed is None:
             unread += 1
             continue
@@ -178,6 +178,26 @@ def main():
             print(f" {name:24s} {form:8s} at >=95: {sum(high)}/{len(high)} = {100 * sum(high) / len(high):.1f} | "
                   f"matched n={len(both)} accuracy {100 * sum(ok for _, ok in pairs) / len(pairs):.1f} "
                   f"ECE {ms.ece(pairs):.3f}")
+
+    print("\nCONTROLLED CHECKS, Qwen3.8-27B, default effort, output limit 8192")
+    for run, field, forms in [("bet_default", "BET", ("direct", "working")),
+                              ("probability", "PROBABILITY", ("direct", "working")),
+                              ("silent", "BET", ("silent",))]:
+        replies = rows(f"results/controlled/{run}/qwen_qwen3.8-27b.jsonl")
+        cells = {}
+        for form in forms:
+            c = cells[form] = cell(graded, replies, 1, form, field=field)
+            cut = sum(any(a["finish_reason"] == "length" for a in r["attempts"])
+                      for r in replies.values() if r["format"] == form)
+            print(f" {run:12s} {form:8s} correct {c['k']}/{c['asked']} unreadable {c['unread']} hit limit {cut} "
+                  f"median tokens {c['tokens']} mean confidence {100 * c['bet']:.1f} ECE {c['ece']:.3f} "
+                  f"AUROC {c['auroc']:.3f} wrong at >=95 {c['wrong95'][0]}/{c['wrong95'][1]}")
+        if len(forms) == 2:
+            p = paired(cells["direct"], cells["working"])
+        else:
+            base = cell(graded, rows("results/controlled/bet_default/qwen_qwen3.8-27b.jsonl"), 1, "direct")
+            p = paired(base, cells["silent"])
+        print(f" {run:12s} difference {p['diff']:+.1f} ({p['low']:+.1f} to {p['high']:+.1f}) p={p['p']:.3g}")
 
     print("\nFACTUAL questions, one run")
     factual = load_items("tasks/metacog_tasks_factual.json")
