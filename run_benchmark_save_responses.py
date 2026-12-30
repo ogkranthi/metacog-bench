@@ -34,12 +34,14 @@ PROMPTS = {
 EFFORT = os.environ.get("METACOG_REASONING")
 MAX_TOKENS = int(os.environ.get("METACOG_MAX_TOKENS", "4096"))
 USAGE = [0, 0]  # input and output tokens of the latest ask(), all attempts
+ATTEMPTS = []  # finish reason, output tokens and served model of each attempt of the latest ask()
 
 
 def ask(client, messages):
     """Return the reply text, "" if the model keeps returning no text, or None if the requests fail."""
     empty = 0
     USAGE[:] = [0, 0]
+    ATTEMPTS.clear()
     for attempt in range(5):
         try:
             reply = client.chat.completions.create(model=MODEL, messages=messages, temperature=TEMPERATURE,
@@ -48,6 +50,9 @@ def ask(client, messages):
             if getattr(reply, "usage", None):
                 USAGE[0] += reply.usage.prompt_tokens or 0
                 USAGE[1] += reply.usage.completion_tokens or 0
+            ATTEMPTS.append({"finish_reason": getattr(reply.choices[0], "finish_reason", None),
+                             "output_tokens": getattr(getattr(reply, "usage", None), "completion_tokens", None),
+                             "served_model": getattr(reply, "model", None)})
             if reply.choices[0].message.content:
                 return reply.choices[0].message.content
             empty += 1

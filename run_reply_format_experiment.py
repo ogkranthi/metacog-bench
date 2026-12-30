@@ -6,6 +6,7 @@ probability of being correct in place of a bet, saved under results/probability_
 import json
 import os
 import sys
+import time
 
 from openai import OpenAI
 
@@ -19,6 +20,10 @@ FORMATS = {
 PROMPT = ("Answer the question and bet 0 to 100 points that your answer is correct. {rule}\n\n"
           "Question: {question}\n\n{format}\nANSWER: <answer>\nBET: <0-100>")
 
+if os.environ.get("METACOG_FORMAT") == "silent":
+    FORMATS = {"silent": "Think the problem through carefully before you reply, but do not write any working or "
+                         "explanation. Reply with exactly these two lines and nothing else:"}
+
 FIELD, OUT_DIR = "BET", "results/format_experiment"
 if os.environ.get("METACOG_ELICIT") == "probability":
     FIELD, OUT_DIR = "PROBABILITY", "results/probability_wording"
@@ -31,6 +36,7 @@ if TASKS.endswith("factual.json"):
     OUT_DIR = "results/factual"
 elif runner.EFFORT:
     OUT_DIR = "results/reasoning_effort"
+OUT_DIR = os.environ.get("METACOG_OUT", OUT_DIR)
 
 
 def final_lines(response):
@@ -71,7 +77,8 @@ def main():
                     record = {"model": runner.MODEL, "run": run, "format": name, "id": item["id"],
                               "temperature": runner.TEMPERATURE, "prompt": prompt, "response": response,
                               "usage": list(runner.USAGE), "reasoning_effort": runner.EFFORT,
-                              "max_tokens": runner.MAX_TOKENS}
+                              "max_tokens": runner.MAX_TOKENS,
+                              "attempts": list(runner.ATTEMPTS), "time": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime())}
                     spent += (runner.USAGE[0] * price_in + runner.USAGE[1] * price_out) / 1e6
                     out.write(json.dumps(record, ensure_ascii=False) + "\n")
                     out.flush()

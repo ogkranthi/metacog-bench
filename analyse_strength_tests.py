@@ -136,6 +136,49 @@ def main():
             show("direct", a)
             show("working", b)
 
+    print("\nCONFIDENCE under each reasoning effort, readable replies")
+    for name, stem in [("GPT-OSS-20B", "openai_gpt-oss-20b"), ("GPT-OSS-120B", "openai_gpt-oss-120b"),
+                       ("Qwen3.8-27B", "qwen_qwen3.8-27b")]:
+        for effort in ("low", "default", "high"):
+            path = (f"results/format_experiment/{stem}.jsonl" if effort == "default"
+                    else f"results/reasoning_effort/{stem}__{effort}.jsonl")
+            try:
+                replies = rows(path)
+            except FileNotFoundError:
+                continue
+            for form in FORMATS:
+                c = cell(graded, replies, 1, form)
+                line = f" {name:14s} {effort:7s} {form:8s} mean bet {100 * c['bet']:6.2f} ECE {c['ece']:.4f}"
+                if effort == "high":
+                    used = [(item, replies[1, form, item["id"]]) for item in graded if (1, form, item["id"]) in replies]
+                    good = [(r, parse(r["response"] or "")) for i, r in used]
+                    within = sum(bool(p) and ms.is_correct(i, p[0]) and r["usage"][1] <= 4096
+                                 for (i, r), (_, p) in zip(used, good))
+                    exhausted = sum(not r["response"].strip() and r["usage"][1] >= 3 * r["max_tokens"] for _, r in used)
+                    retried = sum(bool(r["response"].strip()) and r["usage"][1] > r["max_tokens"] for _, r in used)
+                    line += (f" correct using <=4096 tokens in all attempts {within}; empty after exhausting the limit "
+                             f"{exhausted}; answered only after a retry {retried}")
+                print(line)
+
+    print("\nACCURACY of replies with a bet of 95 or more, and questions readable under both formats, first run")
+    for name, stem in MODELS:
+        replies = rows(f"results/format_experiment/{stem}.jsonl")
+        seen = {}
+        for form in FORMATS:
+            seen[form] = {}
+            for item in graded:
+                record = replies.get((1, form, item["id"]))
+                got = record and parse(record["response"] or "")
+                if got:
+                    seen[form][item["id"]] = (got[1], bool(ms.is_correct(item, got[0])))
+        both = set(seen["direct"]) & set(seen["working"])
+        for form in FORMATS:
+            high = [ok for c, ok in seen[form].values() if c >= 0.95]
+            pairs = [seen[form][k] for k in sorted(both)]
+            print(f" {name:24s} {form:8s} at >=95: {sum(high)}/{len(high)} = {100 * sum(high) / len(high):.1f} | "
+                  f"matched n={len(both)} accuracy {100 * sum(ok for _, ok in pairs) / len(pairs):.1f} "
+                  f"ECE {ms.ece(pairs):.3f}")
+
     print("\nFACTUAL questions, one run")
     factual = load_items("tasks/metacog_tasks_factual.json")
     for name, stem in MODELS:

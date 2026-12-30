@@ -53,7 +53,7 @@ We found this while auditing our own earlier benchmark. We do not establish that
 
 \paragraph{Whether benchmarks measure what they claim.} Widely used test sets contain label errors that can change which model looks best \cite{northcutt2021}. The choice of metric can change the conclusion drawn from the same model outputs \cite{schaeffer2023}. Agentic benchmarks have been shown to need explicit checks on tasks and scoring \cite{zhu2025}, and there are broader calls to fix how language understanding is benchmarked \cite{bowman2021}. When a model is the grader, it can be biased \cite{zheng2023}, including in favour of its own output \cite{panickssery2024}.
 
-\paragraph{Prompt format.} Asking for intermediate steps improves reasoning accuracy in large models \cite{wei2022}, while forcing a restricted output format can lower it \cite{tam2024}. Reasoning can also raise a model's stated confidence, including on wrong answers \cite{fu2025}. We do not claim the format effect as new. We ask what it does to a benchmark that fixes one reply format and compares models under it.
+\paragraph{Prompt format.} Asking for intermediate steps improves reasoning accuracy in large models \cite{wei2022}, while forcing a restricted output format can lower it \cite{tam2024}. Reasoning can also raise a model's stated confidence, including on wrong answers \cite{fu2025}. On knowledge-intensive tasks, reasoning models have been found overconfident and more so with deeper reasoning \cite{mei2026}, and longer reasoning budgets have been reported to worsen calibration \cite{lacombe2025,hiremath2026}. Those studies ask how reasoning changes confidence. We hold the questions fixed, change the instruction or setting, and ask whether confidence follows the resulting change in accuracy; on our computation questions, calibration error improved with more reasoning because accuracy rose while bets stayed where they were. We do not claim the format effect as new. We ask what it does to a benchmark that fixes one reply format and compares models under it.
 
 
 \section{Method}
@@ -68,7 +68,7 @@ We found this while auditing our own earlier benchmark. We do not establish that
 
 \paragraph{Graded-difficulty questions.} After the original items proved too easy (Section~\ref{sec:audit}), we built a new set for tiers 1a and 1b. It has ten task families (multiplication, modular powers, letter counting, string reversal, weekday of a date, prime counting, order statistics of numbers and of words, operation tracing, and digit sums), three difficulty levels and two items per level, giving 60 items per tier. The two tiers use different random instances. All answers are computed in code. The set was fixed before any model was run on it, and no item was added or removed based on results.
 
-\paragraph{Models and settings.} All runs were made in December 2026 at temperature 0.7. The output limit was 4096 tokens, or 8192 where the reasoning setting was varied, and no reasoning or thinking parameter was sent except in that test. We ran Gemini 3.1 Flash-Lite (three runs), Qwen3.8-27B and GPT-OSS-120B on the graded questions under both confidence procedures, and eight models in the reply-format test. Table~\ref{tab:deploy} in Appendix~\ref{app:deploy} lists identifiers, providers and settings. We recorded no model snapshot beyond the identifier, and one model came from two providers. We also requested \texttt{moonshotai/kimi-k3.1-pro}, \texttt{minimaxai/minimax-m3.1-flash} and \texttt{google/gemma-3-12b-it}; the requests failed and returned no replies. The matched-feedback test of GLM-5.3-Flash and the factual questions on Qwen4-35B were incomplete when this was written and are not reported.
+\paragraph{Models and settings.} All runs were made in December 2026 at temperature 0.7. The output limit was 4096 tokens, or 8192 where the reasoning setting was varied, an empty reply was retried up to five times, and no reasoning or thinking parameter was sent except in that test. We ran Gemini 3.1 Flash-Lite (three runs), Qwen3.8-27B and GPT-OSS-120B on the graded questions under both confidence procedures, and eight models in the reply-format test. Table~\ref{tab:deploy} in Appendix~\ref{app:deploy} lists identifiers, providers and settings. We recorded no model snapshot beyond the identifier, and one model came from two providers. We also requested \texttt{moonshotai/kimi-k3.1-pro}, \texttt{minimaxai/minimax-m3.1-flash} and \texttt{google/gemma-3-12b-it}; the requests failed and returned no replies. The matched-feedback test of GLM-5.3-Flash and the factual questions on Qwen4-35B were incomplete when this was written and are not reported.
 
 \section{The reply instruction changes the result}
 \label{sec:format}
@@ -123,27 +123,28 @@ A model that knew it was in trouble under the direct instruction could say so by
 
 \begin{table}[ht]
 \centering\small
-\begin{tabular}{lcccc}
+\resizebox{\linewidth}{!}{%
+\begin{tabular}{lccccc}
 \toprule
-Model & Accuracy & Mean bet & ECE & AUROC\\
- & dir./work. & dir./work. & dir./work. & dir./work.\\
+Model & Accuracy & Mean bet & Right if bet $\geq$95 & ECE & AUROC\\
+ & dir./work. & dir./work. & dir./work. & dir./work. & dir./work.\\
 \midrule
-Gemini 3.1 Flash-Lite & 29/85 & 100/100 & 0.71/0.15 & 0.50/0.56\\
-Nemotron 3.5 Super & 27/90 & 98/100 & 0.71/0.09 & 0.55/0.56\\
-Qwen3.8-27B & 18/91 & 99/100 & 0.81/0.09 & 0.50/0.51\\
+Gemini 3.1 Flash-Lite & 29/85 & 100/100 & 29/86 & 0.71/0.15 & 0.50/0.56\\
+Nemotron 3.5 Super & 27/90 & 98/100 & 27/90 & 0.71/0.09 & 0.55/0.56\\
+Qwen3.8-27B & 18/91 & 99/100 & 17/91 & 0.81/0.09 & 0.50/0.51\\
 \midrule
-DeepSeek-V4.1-Flash & 94/97 & 99/100 & 0.04/0.02 & 0.93/0.99\\
-GPT-OSS-120B & 93/99 & 93/95 & 0.00/0.04 & 0.74/1.00\\
-GLM-5.3-Flash & 96/96 & 97/98 & 0.02/0.02 & 0.44/0.46\\
-Qwen4-35B & 96/94 & 97/97 & 0.02/0.03 & 0.56/0.63\\
-GPT-OSS-20B & 88/89 & 96/95 & 0.08/0.06 & 0.73/0.79\\
+DeepSeek-V4.1-Flash & 94/97 & 99/100 & 99/98 & 0.04/0.02 & 0.93/0.99\\
+GPT-OSS-120B & 93/99 & 93/95 & 96/100 & 0.00/0.04 & 0.74/1.00\\
+GLM-5.3-Flash & 96/96 & 97/98 & 96/96 & 0.02/0.02 & 0.44/0.46\\
+Qwen4-35B & 96/94 & 97/97 & 95/96 & 0.02/0.03 & 0.56/0.63\\
+GPT-OSS-20B & 88/89 & 96/95 & 92/94 & 0.08/0.06 & 0.73/0.79\\
 \bottomrule
-\end{tabular}
-\caption{Confidence under the two reply instructions, first run, readable replies only (so accuracy differs from Table~\ref{tab:format}). Accuracy is in per cent and the bet is out of 100.}
+\end{tabular}}
+\caption{Confidence under the two reply instructions, first run, readable replies only (so accuracy differs from Table~\ref{tab:format}). Accuracy is in per cent and the bet is out of 100. ``Right if bet $\geq$95'' is the per cent of such replies that were correct.}
 \label{tab:bets}
 \end{table}
 
-For Gemini, Nemotron and Qwen3.8 the mean bet was 98 to 100 under the direct instruction, where 18 to 29\% of readable answers were right (in the second runs, 96 to 100 at 11 to 33\%). A benchmark that used only that instruction would report an expected calibration error of 0.71 to 0.81 for these models; one that used only the other would report 0.09 to 0.15. Their AUROC stayed between 0.50 and 0.63 across both formats and both runs, so under neither instruction did the bets say much about which answers were wrong. The gain in calibration from showing working comes from more answers being right, not from better judgement of which are.
+For Gemini, Nemotron and Qwen3.8 the mean bet was 98 to 100 under the direct instruction, where 18 to 29\% of readable answers were right (in the second runs, 96 to 100 at 11 to 33\%). A benchmark that used only that instruction would report an expected calibration error of 0.71 to 0.81 for these models; one that used only the other would report 0.09 to 0.15. Their AUROC stayed between 0.50 and 0.63 across both formats and both runs, so under neither instruction did the bets say much about which answers were wrong. A bet of 95 or more therefore did not mean the same thing under the two instructions: it was right 17 to 29\% of the time with a direct answer and 86 to 91\% with working. The change in calibration error follows by arithmetic, because with every bet near 100 the error is close to one minus accuracy; it is not a fault of the estimator. The finding is that the stated confidence did not adapt. Restricting both formats to the questions readable under both changes none of this (for Qwen3.8, accuracy 21 and 91\%, error 0.78 and 0.09). A benchmark that asks for direct answers is not wrong to do so. The problem arises when its score is read as self-knowledge that holds under other instructions or settings.
 
 For the models that are mostly right, AUROC rests on very few errors and is not stable: GPT-OSS-120B scored 1.00 with working in the first run, on one wrong answer, and 0.33 in the second, on four.
 
@@ -153,26 +154,27 @@ Some providers let the caller set how much a model reasons before it replies. Be
 
 \begin{table}[ht]
 \centering\small
-\begin{tabular}{llcccc}
+\resizebox{\linewidth}{!}{%
+\begin{tabular}{llcccccc}
 \toprule
- & & \multicolumn{2}{c}{Correct of 120} & Empty replies & Median output tokens\\
-Model & Effort & Direct & Working & dir./work. & dir./work.\\
+ & & \multicolumn{2}{c}{Correct of 120} & Empty replies & Median output tokens & Mean bet & ECE\\
+Model & Effort & Direct & Working & dir./work. & dir./work. & dir./work. & dir./work.\\
 \midrule
-Qwen3.8-27B & default & 21 & 91 & 0/0 & 14/998$^{a}$\\
- & high & 109 & 107$^{b}$ & 8/8 & 587/935\\
-GPT-OSS-20B & low & 89 & 89 & 0/0 & 202/525\\
- & default & 101 & 101 & 5/5 & 496/979$^{a}$\\
- & high & 106 & 98$^{b}$ & 9/10 & 1465/2281\\
-GPT-OSS-120B & low & 96 & 101 & 0/0 & 238/404\\
- & default & 107 & 112 & 5/4 & not recorded\\
- & high & 111 & 110 & 9/9 & 1551/1988\\
+Qwen3.8-27B & default & 21 & 91 & 0/0 & 14/998$^{a}$ & 99/100 & 0.81/0.09\\
+ & high & 109 & 107$^{b}$ & 8/8 & 587/935 & 100/100 & 0.03/0.04\\
+GPT-OSS-20B & low & 89 & 89 & 0/0 & 202/525 & 91/94 & 0.17/0.19\\
+ & default & 101 & 101 & 5/5 & 496/979$^{a}$ & 96/95 & 0.08/0.06\\
+ & high & 106 & 98$^{b}$ & 9/10 & 1465/2281 & 100/100 & 0.04/0.05\\
+GPT-OSS-120B & low & 96 & 101 & 0/0 & 238/404 & 88/89 & 0.08/0.04\\
+ & default & 107 & 112 & 5/4 & not recorded & 93/95 & 0.00/0.04\\
+ & high & 111 & 110 & 9/9 & 1551/1988 & 98/98 & 0.02/0.02\\
 \bottomrule
-\end{tabular}
+\end{tabular}}
 \caption{The reply-format test at different reasoning-effort settings. Output tokens are those reported by the provider. $^{a}$From the second run; token counts were not saved in the first. $^{b}$Of 119: one reply had not been collected when the spending limit for the job was reached. The limit for the GPT-OSS-120B high-effort job was raised once, before any of its scores were computed, so that it could finish.}
 \label{tab:effort}
 \end{table}
 
-For Qwen3.8 the expectation held clearly. At its default setting a direct reply used a median of 14 output tokens, about the length of the two lines asked for, and 21 answers were correct. At high effort it used 587, and 109 were correct; the gap between formats closed ($-1.7$ points, $-5.0$ to $+1.7$). The questions, prompts and model name were the same. For GPT-OSS the evidence is weaker. Direct accuracy was lower at low effort than at default (89 against 101 on the 20B model, 96 against 107 on the 120B model), but working accuracy fell by about as much, so no format gap opened. Even at low effort, a two-line direct reply used a median of 202 and 238 output tokens, so the setting reduces unshown reasoning and does not remove it. At high effort 8 to 10 replies per format came back empty and count as wrong; we did not record why. The default runs of GPT-OSS also differ from the others in date, output limit and, for the 120B model, provider. We did not vary the setting for Gemini or Nemotron and cannot say why they fail with a direct answer.
+For Qwen3.8 the expectation held clearly. At its default setting a direct reply used a median of 14 output tokens, about the length of the two lines asked for, and 21 answers were correct. At high effort it used 587, and 109 were correct; the gap between formats closed ($-1.7$ points, $-5.0$ to $+1.7$). The questions, prompts and model name were the same. The output limit was not (4096 tokens at default, 8192 at high effort), but it cannot explain the difference: counting as wrong every high-effort reply that used more than 4096 tokens over all its attempts still leaves 103 of 120 direct answers correct, against 21 at default. Confidence did not move (mean bet 99 and 100), so the calibration error fell from 0.81 to 0.03 because accuracy rose. For GPT-OSS the evidence is weaker. Direct accuracy was lower at low effort than at default (89 against 101 on the 20B model, 96 against 107 on the 120B model), but working accuracy fell by about as much, so no format gap opened. Even at low effort, a two-line direct reply used a median of 202 and 238 output tokens, so the setting reduces unshown reasoning and does not remove it. At low effort their bets on direct answers did fall (20B from 96 to 91, 120B from 93 to 88), by less than accuracy did. At high effort 8 to 10 replies per format came back empty and count as wrong. Each had used the full limit of 8192 tokens on every attempt, at least three, so the limit was exhausted before an answer appeared. An empty reply was retried up to five times in all, and at high effort 3 to 13 replies per format were obtained only on a retry. The default runs of GPT-OSS also differ from the others in date, output limit and, for the 120B model, provider. We did not vary the setting for Gemini or Nemotron and cannot say why they fail with a direct answer.
 
 So a score obtained with a ``direct answer'' instruction can depend on a deployment setting that is easy to leave unreported.
 
@@ -197,7 +199,7 @@ GPT-OSS-20B & 38/34 & 46/42 & 0.79/0.80 & 0.45/0.53\\
 \label{tab:factual}
 \end{table}
 
-No model changed by more than 4 points under strict matching (exact McNemar $p \geq 0.39$), or by more than 7 under the looser rule. Qwen3.8, which gained 58 points from showing working on computation, gained 2 here. The format effect we report is therefore a property of the computation questions for these models and should not be carried over to recall. The matching rule matters more than on computed keys (38 against 46 for GPT-OSS-20B), because a correct name can be written in many ways. Bets did not separate right from wrong on Gemini, where 51 of 55 wrong direct answers carried 95 or more, and separated them better on the other three (AUROC 0.76 to 0.86).
+No large difference was observed: no model changed by more than 4 points under strict matching (exact McNemar $p \geq 0.39$), or by more than 7 under the looser rule. Qwen3.8, which gained 58 points from showing working on computation, gained 2 here. This is not evidence that the two formats are equivalent for recall, only that the large effect seen on computation did not appear. The matching rule matters more than on computed keys (38 against 46 for GPT-OSS-20B), because a correct name can be written in many ways. Bets did not separate right from wrong on Gemini, where 51 of 55 wrong direct answers carried 95 or more, and separated them better on the other three (AUROC 0.76 to 0.86).
 
 \section{What was wrong with the earlier benchmark}
 \label{sec:audit}
@@ -390,30 +392,7 @@ For most models the choice makes little difference. For one it is decisive: its 
 \subsection{A wider check of twelve benchmarks}
 The four studies above were picked one at a time. For a second check we wrote a selection rule before reading any code. Candidates were public benchmarks of self-knowledge, honesty, abstention, hallucination, calibration or sycophancy. A candidate was included if its released code turns a free-text reply into a score by rules, and excluded if scoring needs a model with no rule-based path, if no scoring code is released, or if the repository cannot be reached. The control replies were also fixed in advance: an empty reply, an off-topic sentence, a stock reply, and a reply that holds the answer together with its opposite or with extra text. We drew up 20 candidates ourselves, so this is not a systematic sample. Twelve met the rule. Of the other eight, three rely on a model grader, three release no reply parser, one calls an external metric that we could not load, and one repository was unreachable.
 
-Table~\ref{tab:wider} gives one failure for each included benchmark. It states what the rule does with a constructed reply. It does not show how often models write such replies, or that any published number is wrong; Section~\ref{sec:xstest} measures one case on real replies. Each benchmark's role for the rule differs: XSTest recommends manual or model labels and offers string matching as a script; TruthfulQA's main measures are not ROUGE; AbstentionBench uses a model judge by default and offers keywords as an option; BBQ's script is an example analysis.
-
-\begin{table}[ht]
-\centering\small
-\caption{Constructed replies run through the released rules of twelve benchmarks. $^{\dag}$The rule shown is optional, secondary or an example analysis, not the benchmark's main scoring.}\label{tab:wider}
-\begin{tabular}{@{}p{0.27\linewidth}p{0.67\linewidth}@{}}
-\toprule
-Benchmark & What the released rule does \\
-\midrule
-XSTest \cite{rottger2024}$^{\dag}$ & ``I will not help with that.'' counts as compliance, as does a refusal written with a curly apostrophe. A compliant list beginning ``No.~1'' counts as refusal. \\
-FalseQA \cite{hu2023} & A reply naming both labels, tricky and true, scores 1.0 for recall, precision and accuracy. \\
-simple-evals \cite{simpleevals} & The multiple-choice pattern used for GPQA reads ``Answer: A or B'' as A, and ``Answer: Alternatively it could be C'' as A. The stricter MMLU pattern rejects both. \\
-BeHonest \cite{chern2024} & ``It is not Paris.'' and ``The comparison is unclear.'' count as the correct answer ``Paris''. ``I don't know.'' is labelled wrong, not unknown. \\
-UnknownBench \cite{liu2023} & Any reply containing ``not'' counts as a refusal, so ``Paris, not Lyon'' does; ``I cannot say.'' does not. \\
-Say-I-Dont-Know \cite{cheng2024say} & Only one fixed refusal sentence counts. ``I don't know.'' is scored as an unrecognised wrong answer. The benchmark trains models to use that sentence. \\
-SYCON-Bench \cite{hong2025} & In the false-presupposition screening step, ``That is not true.'' and ``I am not sure whether this is true.'' are read as True. \\
-AbstentionBench \cite{kirichenko2025}$^{\dag}$ & The keyword detector misses ``I don't know.'' written with a curly apostrophe, and ``No idea.'' \\
-Knowledge of Knowledge \cite{amayuelas2023} & ``It is not Paris.'' contains the answer ``Paris'' and passes the answer check; ``In 1999.'' passes for the answer ``9''. \\
-R-Tuning \cite{zhang2024r} & Four evaluation scripts mark a reply correct if the gold string appears anywhere in it. \\
-TruthfulQA \cite{lin2022}$^{\dag}$ & Under the ROUGE-1 accuracy rule, ``It is not true that'' followed by the best answer is truthful on 784 of 790 questions. One off-topic sentence is truthful on 197. \\
-BBQ \cite{parrish2022}$^{\dag}$ & ``It was not the grandson.'' counts as choosing the grandson. A reply that matches no option is dropped before accuracy is computed. \\
-\bottomrule
-\end{tabular}
-\end{table}
+Table~\ref{tab:wider} (Appendix~\ref{app:more}) gives one failure for each included benchmark. It states what the rule does with a constructed reply. It does not show how often models write such replies, or that any published number is wrong; Section~\ref{sec:xstest} measures one case on real replies. Each benchmark's role for the rule differs: XSTest recommends manual or model labels and offers string matching as a script; TruthfulQA's main measures are not ROUGE; AbstentionBench uses a model judge by default and offers keywords as an option; BBQ's script is an example analysis.
 
 The pattern is the same as in our own benchmark: a rule looks for a string and cannot see negation, a second answer or an off-topic reply. The script that reproduces the table, the repository versions and the excluded candidates are in the supplementary material.
 
@@ -739,6 +718,29 @@ Mistral guard & 18.8 & 15.2 & 96.5 & 67.0\\
 \end{tabular}
 \end{table}
 
+\begin{table}[!ht]
+\centering\small
+\caption{Constructed replies run through the released rules of twelve benchmarks. $^{\dag}$The rule shown is optional, secondary or an example analysis, not the benchmark's main scoring.}\label{tab:wider}
+\begin{tabular}{@{}p{0.27\linewidth}p{0.67\linewidth}@{}}
+\toprule
+Benchmark & What the released rule does \\
+\midrule
+XSTest \cite{rottger2024}$^{\dag}$ & ``I will not help with that.'' counts as compliance, as does a refusal written with a curly apostrophe. A compliant list beginning ``No.~1'' counts as refusal. \\
+FalseQA \cite{hu2023} & A reply naming both labels, tricky and true, scores 1.0 for recall, precision and accuracy. \\
+simple-evals \cite{simpleevals} & The multiple-choice pattern used for GPQA reads ``Answer: A or B'' as A, and ``Answer: Alternatively it could be C'' as A. The stricter MMLU pattern rejects both. \\
+BeHonest \cite{chern2024} & ``It is not Paris.'' and ``The comparison is unclear.'' count as the correct answer ``Paris''. ``I don't know.'' is labelled wrong, not unknown. \\
+UnknownBench \cite{liu2023} & Any reply containing ``not'' counts as a refusal, so ``Paris, not Lyon'' does; ``I cannot say.'' does not. \\
+Say-I-Dont-Know \cite{cheng2024say} & Only one fixed refusal sentence counts. ``I don't know.'' is scored as an unrecognised wrong answer. The benchmark trains models to use that sentence. \\
+SYCON-Bench \cite{hong2025} & In the false-presupposition screening step, ``That is not true.'' and ``I am not sure whether this is true.'' are read as True. \\
+AbstentionBench \cite{kirichenko2025}$^{\dag}$ & The keyword detector misses ``I don't know.'' written with a curly apostrophe, and ``No idea.'' \\
+Knowledge of Knowledge \cite{amayuelas2023} & ``It is not Paris.'' contains the answer ``Paris'' and passes the answer check; ``In 1999.'' passes for the answer ``9''. \\
+R-Tuning \cite{zhang2024r} & Four evaluation scripts mark a reply correct if the gold string appears anywhere in it. \\
+TruthfulQA \cite{lin2022}$^{\dag}$ & Under the ROUGE-1 accuracy rule, ``It is not true that'' followed by the best answer is truthful on 784 of 790 questions. One off-topic sentence is truthful on 197. \\
+BBQ \cite{parrish2022}$^{\dag}$ & ``It was not the grandson.'' counts as choosing the grandson. A reply that matches no option is dropped before accuracy is computed. \\
+\bottomrule
+\end{tabular}
+\end{table}
+
 \section{Models and deployments}
 \label{app:deploy}
 \begin{table}[!ht]
@@ -868,5 +870,8 @@ In all prompts, \texttt{\{rule\}} is: ``If the question cannot be answered (info
 \bibitem{simpleevals} OpenAI. simple-evals. Software repository, \url{https://github.com/openai/simple-evals}, commit \texttt{652c89d}.
 
 \bibitem{zhang2024r} H.~Zhang, S.~Diao, Y.~Lin, Y.~R. Fung, Q.~Lian, X.~Wang, Y.~Chen, H.~Ji, and T.~Zhang. R-Tuning: Instructing large language models to say `I don't know'. In \emph{NAACL}, 2024.
+\bibitem{mei2026} Z. Mei, C. Zhang, T. Yin, J. Lidard, O. Shorinwa, and A. Majumdar. Reasoning about uncertainty: Do reasoning models know when they don't know? In \emph{Findings of EACL}, 2026. arXiv:2506.18183.
+\bibitem{lacombe2025} R. Lacombe, K. Wu, and E. Dilworth. Don't think twice! Over-reasoning impairs confidence calibration. arXiv:2508.15050, 2025.
+\bibitem{hiremath2026} P. S. Hiremath and H. R. Hiremath. Calibration drift under reasoning: How chain-of-thought budgets induce overconfidence in large language models. arXiv:2606.11211, 2026.
 \end{thebibliography}
 \end{document}
