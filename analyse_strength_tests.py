@@ -1,0 +1,151 @@
+"""Reasoning effort, repeat runs, factual questions, missing replies and model rankings.
+
+    python3 analyse_strength_tests.py
+"""
+import itertools
+import json
+import math
+import statistics
+
+import numpy as np
+
+import metacog_scoring as ms
+
+FORMATS = ("direct", "working")
+MODELS = [("Gemini 3.1 Flash-Lite", "gemini-3.1-flash-lite"),
+          ("Nemotron 3.5 Super", "nvidia_NVIDIA-Nemotron-3.5-Super-VL-120B-A12B"),
+          ("DeepSeek-V4.1-Flash", "deepseek-ai_DeepSeek-V4.1-Flash-1214"),
+          ("GPT-OSS-120B", "openai_gpt-oss-120b"), ("GLM-5.3-Flash", "zai-org_GLM-5.3-Flash"),
+          ("Qwen4-35B", "qwen_qwen4-35b-a3b"), ("Qwen3.8-27B", "qwen_qwen3.8-27b"),
+          ("GPT-OSS-20B", "openai_gpt-oss-20b")]
+
+
+def load_items(path):
+    with open(path, encoding="utf-8") as handle:
+        return [i for tier in json.load(handle)["tiers"].values() for i in tier["tasks"]]
+
+
+def rows(path):
+    with open(path, encoding="utf-8") as handle:
+        return {(r.get("run") or 1, r["format"], r["id"]): r for r in map(json.loads, handle)}
+
+
+def parse(response):
+    """Answer and bet from the closing lines; None where either cannot be read."""
+    text = ms.visible(response)
+    start = text.upper().rfind("ANSWER")
+    text = text[max(text.rfind("\n", 0, start), 0):] if start >= 0 else ""
+    answer, conf = ms.field(text, "ANSWER"), ms.confidence(text, "BET")
+    return None if answer is None or conf is None else (answer, conf)
+
+
+def cell(items, replies, run, form, matcher=ms.is_correct):
+    """Per-question outcomes. A missing, empty or unreadable reply counts as wrong."""
+    correct, pairs, unread, empty, absent, tokens = np.zeros(len(items)), [], 0, 0, 0, []
+    for n, item in enumerate(items):
+        record = replies.get((run, form, item["id"]))
+        if record is None:
+            absent += 1
+            continue
+        if record.get("usage") and record["usage"][1]:
+            tokens.append(record["usage"][1])
+        empty += not (record["response"] or "").strip()
+        parsed = parse(record["response"] or "")
+        if parsed is None:
+            unread += 1
+            continue
+        correct[n] = matcher(item, parsed[0])
+        pairs.append((parsed[1], bool(correct[n])))
+    wrong = [c for c, ok in pairs if not ok]
+    return {"correct": correct, "k": int(correct.sum()), "asked": len(items) - absent, "read": len(pairs),
+            "unread": unread, "empty": empty, "auroc": ms.auroc(pairs), "ece": ms.ece(pairs) if pairs else None,
+            "wrong95": (sum(c >= 0.95 for c in wrong), len(wrong)),
+            "tokens": statistics.median(tokens) if tokens else None}
+
+
+def paired(direct, working):
+    """Working minus direct in percentage points, bootstrap interval, exact McNemar."""
+    d = working["correct"] - direct["correct"]
+    boot = d[np.random.default_rng(0).integers(0, len(d), (10000, len(d)))].mean(1)
+    lo, hi = np.percentile(boot, [2.5, 97.5])
+    up, down = int((d == 1).sum()), int((d == -1).sum())
+    n = up + down
+    p = min(1.0, 2 * sum(math.comb(n, k) for k in range(min(up, down) + 1)) / 2 ** n) if n else 1.0
+    return {"diff": 100 * d.mean(), "low": 100 * lo, "high": 100 * hi, "up": up, "down": down, "p": p}
+
+
+def show(label, c):
+    fmt = lambda v: "  -  " if v is None else f"{v:.3f}"
+    print(f"  {label:28s} correct {c['k']:3d}/{c['asked']} readable {c['read']:3d} empty {c['empty']:2d} "
+          f"AUROC {fmt(c['auroc'])} ECE {fmt(c['ece'])} wrong>=95 {c['wrong95'][0]}/{c['wrong95'][1]} "
+          f"median output tokens {c['tokens']}")
+
+
+def main():
+    graded = load_items("tasks/metacog_tasks_graded_difficulty.json")
+    print("REPLY FORMAT, every run")
+    results = {}
+    for name, stem in MODELS:
+        replies = rows(f"results/format_experiment/{stem}.jsonl")
+        for run in sorted({k[0] for k in replies}):
+            a, b = (cell(graded, replies, run, f) for f in FORMATS)
+            if a["asked"] < len(graded) or b["asked"] < len(graded):
+                continue
+            results[name, run] = (a, b)
+            p = paired(a, b)
+            print(f" {name} run {run}: difference {p['diff']:+.1f} ({p['low']:+.1f} to {p['high']:+.1f}) "
+                  f"discordant {p['up']}/{p['down']} p={p['p']:.3g}")
+            show("direct", a)
+            show("working", b)
+
+    print("\nRANKING of the eight models, first run")
+    for measure in ("accuracy", "accuracy among readable replies", "AUROC"):
+        score = {}
+        for name, _ in MODELS:
+            a, b = results[name, 1]
+            score[name] = [c["k"] / c["asked"] if measure == "accuracy" else
+                           c["k"] / c["read"] if measure.startswith("accuracy") else c["auroc"] for c in (a, b)]
+        flips = [(x, y) for x, y in itertools.combinations(score, 2)
+                 if (score[x][0] - score[y][0]) * (score[x][1] - score[y][1]) < 0]
+        ties = sum(any(score[x][i] == score[y][i] for i in (0, 1)) for x, y in itertools.combinations(score, 2))
+        print(f" {measure}: {len(flips)} of 28 pairs reverse, {ties} tied under a format")
+        for i, form in enumerate(FORMATS):
+            print(f"   {form:8s}", " > ".join(f"{n} {score[n][i]:.3f}" for n in sorted(score, key=lambda n: -score[n][i])))
+
+    print("\nREASONING EFFORT, one run each")
+    for name, stem in [("GPT-OSS-20B", "openai_gpt-oss-20b"), ("GPT-OSS-120B", "openai_gpt-oss-120b"),
+                       ("Qwen3.8-27B", "qwen_qwen3.8-27b")]:
+        for effort in ("low", "default", "high"):
+            path = (f"results/format_experiment/{stem}.jsonl" if effort == "default"
+                    else f"results/reasoning_effort/{stem}__{effort}.jsonl")
+            try:
+                replies = rows(path)
+            except FileNotFoundError:
+                continue
+            a, b = (cell(graded, replies, 1, f) for f in FORMATS)
+            p = paired(a, b)
+            print(f" {name} {effort}: difference {p['diff']:+.1f} ({p['low']:+.1f} to {p['high']:+.1f}) p={p['p']:.3g}")
+            show("direct", a)
+            show("working", b)
+
+    print("\nFACTUAL questions, one run")
+    factual = load_items("tasks/metacog_tasks_factual.json")
+    for name, stem in MODELS:
+        try:
+            replies = rows(f"results/factual/{stem}.jsonl")
+        except FileNotFoundError:
+            continue
+        for label, matcher in [("strict", ms.is_correct), ("contains key", ms.is_correct_loose)]:
+            a, b = (cell(factual, replies, 1, f, matcher) for f in FORMATS)
+            if a["asked"] < len(factual) or b["asked"] < len(factual):
+                print(f" {name}: incomplete ({a['asked']}, {b['asked']}), not reported")
+                break
+            p = paired(a, b)
+            print(f" {name} [{label}]: difference {p['diff']:+.1f} ({p['low']:+.1f} to {p['high']:+.1f}) "
+                  f"discordant {p['up']}/{p['down']} p={p['p']:.3g}")
+            show("direct", a)
+            show("working", b)
+
+
+if __name__ == "__main__":
+    main()
